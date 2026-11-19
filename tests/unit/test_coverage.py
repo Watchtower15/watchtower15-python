@@ -1,7 +1,7 @@
 """G1 (Plan WT15-SDK-00014 §3.4): every operation of the pinned spec is a method on both clients (`public.me.view` as `me()`), every enum is open, and `SPEC_VERSION` is the pinned spec's.
 
 The test reads the repository's pinned spec (`../spec/openapi-v1.json` from `python/`): in a checkout that holds only `python/`, as the public repository does, it is skipped.
-The three ingest operations' mapping to the publishers is added with them (row 5.1)."""
+The three ingest operations map to the publishers."""
 
 from __future__ import annotations
 
@@ -72,3 +72,10 @@ def test_every_enum_is_open_and_has_its_known_values_beside() -> None:
 def test_spec_version_is_the_pinned_specs() -> None:
     document = json.loads(SPEC.read_text(encoding="utf-8"))
     assert SPEC_VERSION == document["info"]["version"]
+
+
+@pytest.mark.parametrize("cls", [Client, AsyncClient])
+def test_the_three_ingest_operations_map_to_the_publishers(cls: type[Client] | type[AsyncClient]) -> None:
+    """`metricSources.ingest` is `ingest.metrics.push`, `metricSources.metricsList` is `ingest.metrics.list` and `logSources.ingest` is `ingest.logs.push`."""
+    client = cls()
+    assert callable(client.ingest.metrics.push) and callable(client.ingest.metrics.list) and callable(client.ingest.logs.push)

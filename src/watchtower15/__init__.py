@@ -32,6 +32,7 @@ from watchtower15.errors import (
     WaiterTimeoutError,
     WatchTower15Error,
 )
+from watchtower15.ingest import IngestResult, MetricSourceListing
 
 logging.getLogger("watchtower15").addHandler(logging.NullHandler())  # the library convention: a host application configures logging
 
@@ -47,6 +48,8 @@ __all__ = [
     "APIStatusError",
     "APITimeoutError",
     "AsyncClient",
+    "IngestResult",
+    "MetricSourceListing",
     "AuthenticationError",
     "Client",
     "ConfigurationError",

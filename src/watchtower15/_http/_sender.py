@@ -27,6 +27,13 @@ _NEEDS = {
 }
 
 
+def require_credential(secrets: Secrets, kind: str, operation: str) -> None:
+    """Refuse, naming the argument and the variable, when the credential of the kind is not configured; a callable is called now and its refusal raised."""
+    if not secrets.has(kind):
+        raise ConfigurationError(_NEEDS[kind] + f" ({operation})")
+    secrets.get(kind)
+
+
 @dataclass(frozen=True, slots=True)
 class Answer:
     """A success: the decoded object (`{"data": None}` for a 204), the status and headers, the answer's metadata."""

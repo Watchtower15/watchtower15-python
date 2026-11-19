@@ -21,6 +21,7 @@ from watchtower15._http._response import APIResponse
 from watchtower15._http._sender import AsyncSender, Sender, SenderCore
 from watchtower15._types import RequestOptions
 from watchtower15.errors import ConfigurationError
+from watchtower15.ingest._publishers import AsyncIngestServices, IngestServices
 
 if TYPE_CHECKING:
     import httpx2
@@ -119,6 +120,7 @@ class Client(Resources):
         self._user_agent = UserAgent(self._options.app_info)
         self._sender = Sender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), HttpxTransport(http_client))
         self._runner = SyncOperationsRunner(self._sender, self._options.api_url)
+        self.ingest = IngestServices(self._sender, self._options.ingest_url)
         super().__init__(self._runner)
 
     @classmethod
@@ -186,6 +188,7 @@ class AsyncClient(AsyncResources):
         self._user_agent = UserAgent(self._options.app_info)
         self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), AsyncHttpxTransport(async_http_client))
         self._runner = AsyncOperationsRunner(self._sender, self._options.api_url)
+        self.ingest = AsyncIngestServices(self._sender, self._options.ingest_url)
         super().__init__(self._runner)
 
     @classmethod
