@@ -29,9 +29,9 @@ class OrganisationViewLimitsApiPerDay:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            limit=_decode.optional(_decode.identity)(data["limit"]),
-            resets_at=_decode.instant(data["resets_at"]),
-            used=data["used"],
+            limit=_decode.identity(data.get("limit")),
+            resets_at=_decode.lenient(_decode.instant)(data.get("resets_at")),
+            used=_decode.identity(data.get("used")),
             _raw=dict(data),
         )
 

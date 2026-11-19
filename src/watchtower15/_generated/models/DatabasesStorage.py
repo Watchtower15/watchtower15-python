@@ -49,15 +49,15 @@ class DatabasesStorage:
         from watchtower15._generated.models.DatabasesStorageSchemasItem import DatabasesStorageSchemasItem
         from watchtower15._generated.models.DatabasesStorageTablesItem import DatabasesStorageTablesItem
         return cls(
-            ceiling=DatabasesStorageCeiling.from_dict(data["ceiling"]),
-            days_to_full=_decode.optional(_decode.identity)(data["days_to_full"]),
-            forecast_status=_decode.optional(_decode.identity)(data["forecast_status"]),
-            growth_bytes_per_day=_decode.optional(_decode.identity)(data["growth_bytes_per_day"]),
-            measured_at=_decode.optional(_decode.instant)(data["measured_at"]),
-            projections=DatabasesStorageProjections.from_dict(data["projections"]),
-            schemas=_decode.list_of(DatabasesStorageSchemasItem.from_dict)(data["schemas"]),
-            size_bytes=_decode.optional(_decode.identity)(data["size_bytes"]),
-            tables=_decode.list_of(DatabasesStorageTablesItem.from_dict)(data["tables"]),
+            ceiling=_decode.lenient(DatabasesStorageCeiling.from_dict)(data.get("ceiling")),
+            days_to_full=_decode.identity(data.get("days_to_full")),
+            forecast_status=_decode.identity(data.get("forecast_status")),
+            growth_bytes_per_day=_decode.identity(data.get("growth_bytes_per_day")),
+            measured_at=_decode.lenient(_decode.instant)(data.get("measured_at")),
+            projections=_decode.lenient(DatabasesStorageProjections.from_dict)(data.get("projections")),
+            schemas=_decode.lenient(_decode.list_of(DatabasesStorageSchemasItem.from_dict))(data.get("schemas")),
+            size_bytes=_decode.identity(data.get("size_bytes")),
+            tables=_decode.lenient(_decode.list_of(DatabasesStorageTablesItem.from_dict))(data.get("tables")),
             _raw=dict(data),
         )
 

@@ -35,11 +35,11 @@ class IncidentsAcknowledge:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.IncidentsAcknowledgeAcknowledgedBy import IncidentsAcknowledgeAcknowledgedBy
         return cls(
-            acknowledged_at=_decode.optional(_decode.instant)(data["acknowledged_at"]),
-            acknowledged_by=_decode.optional(IncidentsAcknowledgeAcknowledgedBy.from_dict)(data["acknowledged_by"]),
-            changed=data["changed"],
-            status=data["status"],
-            uuid=data["uuid"],
+            acknowledged_at=_decode.lenient(_decode.instant)(data.get("acknowledged_at")),
+            acknowledged_by=_decode.lenient(IncidentsAcknowledgeAcknowledgedBy.from_dict)(data.get("acknowledged_by")),
+            changed=_decode.identity(data.get("changed")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

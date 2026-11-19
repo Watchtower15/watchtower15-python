@@ -30,8 +30,8 @@ class MetricSourcesMetricsList:
         from watchtower15._generated.models.MetricSourcesMetricsListLimits import MetricSourcesMetricsListLimits
         from watchtower15._generated.models.MetricSourcesMetricsListMetricsItem import MetricSourcesMetricsListMetricsItem
         return cls(
-            limits=MetricSourcesMetricsListLimits.from_dict(data["limits"]),
-            metrics=_decode.list_of(MetricSourcesMetricsListMetricsItem.from_dict)(data["metrics"]),
+            limits=_decode.lenient(MetricSourcesMetricsListLimits.from_dict)(data.get("limits")),
+            metrics=_decode.lenient(_decode.list_of(MetricSourcesMetricsListMetricsItem.from_dict))(data.get("metrics")),
             _raw=dict(data),
         )
 

@@ -48,16 +48,16 @@ class ServersRestoreSecurityFinding:
         from watchtower15._generated.models.ServersRestoreSecurityFindingDismissal import ServersRestoreSecurityFindingDismissal
         from watchtower15._generated.models.ServersRestoreSecurityFindingHistoryItem import ServersRestoreSecurityFindingHistoryItem
         return cls(
-            dismissal=_decode.optional(ServersRestoreSecurityFindingDismissal.from_dict)(data["dismissal"]),
-            history=_decode.list_of(ServersRestoreSecurityFindingHistoryItem.from_dict)(data["history"]),
-            indicator=_decode.optional(_decode.dict_of(_decode.identity))(data["indicator"]),
-            kind=data["kind"],
-            posture=_decode.optional(_decode.dict_of(_decode.identity))(data["posture"]),
-            severity=data["severity"],
-            status=data["status"],
-            title=data["title"],
-            uuid=data["uuid"],
-            vulnerability=_decode.optional(_decode.dict_of(_decode.identity))(data["vulnerability"]),
+            dismissal=_decode.lenient(ServersRestoreSecurityFindingDismissal.from_dict)(data.get("dismissal")),
+            history=_decode.lenient(_decode.list_of(ServersRestoreSecurityFindingHistoryItem.from_dict))(data.get("history")),
+            indicator=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("indicator")),
+            kind=_decode.identity(data.get("kind")),
+            posture=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("posture")),
+            severity=_decode.identity(data.get("severity")),
+            status=_decode.identity(data.get("status")),
+            title=_decode.identity(data.get("title")),
+            uuid=_decode.identity(data.get("uuid")),
+            vulnerability=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("vulnerability")),
             _raw=dict(data),
         )
 

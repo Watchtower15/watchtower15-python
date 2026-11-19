@@ -28,9 +28,9 @@ class ServersOsUpdatesPackagesMeta:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            scope=data["scope"],
-            truncated=data["truncated"],
-            updates_total=_decode.optional(_decode.identity)(data["updates_total"]),
+            scope=_decode.identity(data.get("scope")),
+            truncated=_decode.identity(data.get("truncated")),
+            updates_total=_decode.identity(data.get("updates_total")),
             _raw=dict(data),
         )
 

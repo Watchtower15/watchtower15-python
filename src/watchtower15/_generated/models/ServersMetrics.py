@@ -46,15 +46,15 @@ class ServersMetrics:
         from watchtower15._generated.models.ServersMetricsServer import ServersMetricsServer
         from watchtower15._generated.models.ServersMetricsWindow import ServersMetricsWindow
         return cls(
-            conntrack_loaded=_decode.optional(_decode.identity)(data.get("conntrack_loaded")),
-            family=data["family"],
-            files_host_limited=_decode.optional(_decode.identity)(data.get("files_host_limited")),
-            oom_kills_in_window=data.get("oom_kills_in_window"),
-            series=_decode.list_of(ServersMetricsSeriesItem.from_dict)(data["series"]),
-            server=ServersMetricsServer.from_dict(data["server"]),
-            source=data["source"],
-            step_seconds=data["step_seconds"],
-            window=ServersMetricsWindow.from_dict(data["window"]),
+            conntrack_loaded=_decode.identity(data.get("conntrack_loaded")),
+            family=_decode.identity(data.get("family")),
+            files_host_limited=_decode.identity(data.get("files_host_limited")),
+            oom_kills_in_window=_decode.identity(data.get("oom_kills_in_window")),
+            series=_decode.lenient(_decode.list_of(ServersMetricsSeriesItem.from_dict))(data.get("series")),
+            server=_decode.lenient(ServersMetricsServer.from_dict)(data.get("server")),
+            source=_decode.identity(data.get("source")),
+            step_seconds=_decode.identity(data.get("step_seconds")),
+            window=_decode.lenient(ServersMetricsWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

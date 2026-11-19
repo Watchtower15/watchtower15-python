@@ -25,8 +25,8 @@ class ServicesUpdateTagsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            uuid=data["uuid"],
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

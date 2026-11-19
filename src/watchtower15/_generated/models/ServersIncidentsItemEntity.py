@@ -29,9 +29,9 @@ class ServersIncidentsItemEntity:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            type=data["type"],
-            uuid=data["uuid"],
+            name=_decode.identity(data.get("name")),
+            type=_decode.identity(data.get("type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

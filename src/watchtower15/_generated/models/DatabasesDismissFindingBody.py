@@ -23,7 +23,7 @@ class DatabasesDismissFindingBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            reason=data["reason"],
+            reason=_decode.identity(data.get("reason")),
             _raw=dict(data),
         )
 

@@ -25,8 +25,8 @@ class ServersUpdatePortBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            expected=_decode.optional(_decode.identity)(data.get("expected")),
-            tracked=_decode.optional(_decode.identity)(data.get("tracked")),
+            expected=_decode.identity(data.get("expected")),
+            tracked=_decode.identity(data.get("tracked")),
             _raw=dict(data),
         )
 

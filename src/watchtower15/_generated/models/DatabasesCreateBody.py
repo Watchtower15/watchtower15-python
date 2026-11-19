@@ -27,9 +27,9 @@ class DatabasesCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            description=_decode.optional(_decode.identity)(data.get("description")),
-            name=data["name"],
-            provider=data["provider"],
+            description=_decode.identity(data.get("description")),
+            name=_decode.identity(data.get("name")),
+            provider=_decode.identity(data.get("provider")),
             _raw=dict(data),
         )
 

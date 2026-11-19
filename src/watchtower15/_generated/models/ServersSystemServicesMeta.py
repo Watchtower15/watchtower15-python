@@ -27,8 +27,8 @@ class ServersSystemServicesMeta:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            reported_at=_decode.optional(_decode.instant)(data["reported_at"]),
-            service_manager=_decode.optional(_decode.identity)(data["service_manager"]),
+            reported_at=_decode.lenient(_decode.instant)(data.get("reported_at")),
+            service_manager=_decode.identity(data.get("service_manager")),
             _raw=dict(data),
         )
 

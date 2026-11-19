@@ -32,11 +32,11 @@ class DomainsCreateBodyScansEnabled:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            dns=_decode.optional(_decode.identity)(data.get("dns")),
-            expiry=_decode.optional(_decode.identity)(data.get("expiry")),
-            reachability=_decode.optional(_decode.identity)(data.get("reachability")),
-            ssl=_decode.optional(_decode.identity)(data.get("ssl")),
-            whois=_decode.optional(_decode.identity)(data.get("whois")),
+            dns=_decode.identity(data.get("dns")),
+            expiry=_decode.identity(data.get("expiry")),
+            reachability=_decode.identity(data.get("reachability")),
+            ssl=_decode.identity(data.get("ssl")),
+            whois=_decode.identity(data.get("whois")),
             _raw=dict(data),
         )
 

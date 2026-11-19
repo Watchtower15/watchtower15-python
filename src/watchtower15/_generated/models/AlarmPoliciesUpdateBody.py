@@ -38,13 +38,13 @@ class AlarmPoliciesUpdateBody:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.AlarmPoliciesUpdateBodyNotifiesItem import AlarmPoliciesUpdateBodyNotifiesItem
         return cls(
-            all_channels=_decode.optional(_decode.identity)(data.get("all_channels")),
-            all_groups=_decode.optional(_decode.identity)(data.get("all_groups")),
-            all_groups_channels=_decode.optional(_decode.list_of(_decode.identity))(data.get("all_groups_channels")),
-            all_users=_decode.optional(_decode.identity)(data.get("all_users")),
-            all_users_channels=_decode.optional(_decode.list_of(_decode.identity))(data.get("all_users_channels")),
-            name=_decode.optional(_decode.identity)(data.get("name")),
-            notifies=_decode.optional(_decode.list_of(AlarmPoliciesUpdateBodyNotifiesItem.from_dict))(data.get("notifies")),
+            all_channels=_decode.identity(data.get("all_channels")),
+            all_groups=_decode.identity(data.get("all_groups")),
+            all_groups_channels=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all_groups_channels")),
+            all_users=_decode.identity(data.get("all_users")),
+            all_users_channels=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all_users_channels")),
+            name=_decode.identity(data.get("name")),
+            notifies=_decode.lenient(_decode.list_of(AlarmPoliciesUpdateBodyNotifiesItem.from_dict))(data.get("notifies")),
             _raw=dict(data),
         )
 

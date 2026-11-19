@@ -41,15 +41,15 @@ class DomainsViewRegistration:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            checked_at=_decode.optional(_decode.instant)(data["checked_at"]),
-            days_until_expiry=_decode.optional(_decode.identity)(data["days_until_expiry"]),
-            expiry_date=_decode.optional(_decode.identity)(data["expiry_date"]),
-            is_expired=data["is_expired"],
-            nameservers=_decode.list_of(_decode.identity)(data["nameservers"]),
-            registrar=_decode.optional(_decode.identity)(data["registrar"]),
-            registration_date=_decode.optional(_decode.identity)(data["registration_date"]),
-            status_codes=_decode.list_of(_decode.identity)(data["status_codes"]),
-            updated_date=_decode.optional(_decode.identity)(data["updated_date"]),
+            checked_at=_decode.lenient(_decode.instant)(data.get("checked_at")),
+            days_until_expiry=_decode.identity(data.get("days_until_expiry")),
+            expiry_date=_decode.identity(data.get("expiry_date")),
+            is_expired=_decode.identity(data.get("is_expired")),
+            nameservers=_decode.lenient(_decode.list_of(_decode.identity))(data.get("nameservers")),
+            registrar=_decode.identity(data.get("registrar")),
+            registration_date=_decode.identity(data.get("registration_date")),
+            status_codes=_decode.lenient(_decode.list_of(_decode.identity))(data.get("status_codes")),
+            updated_date=_decode.identity(data.get("updated_date")),
             _raw=dict(data),
         )
 

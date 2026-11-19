@@ -28,9 +28,9 @@ class ServersProcessesMetaOther:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            cpu_percent=_decode.optional(_decode.identity)(data["cpu_percent"]),
-            memory_mb=_decode.optional(_decode.identity)(data["memory_mb"]),
-            process_count=_decode.optional(_decode.identity)(data["process_count"]),
+            cpu_percent=_decode.identity(data.get("cpu_percent")),
+            memory_mb=_decode.identity(data.get("memory_mb")),
+            process_count=_decode.identity(data.get("process_count")),
             _raw=dict(data),
         )
 

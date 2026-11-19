@@ -26,8 +26,8 @@ class DatabasesStorageCeiling:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            bytes=_decode.optional(_decode.identity)(data["bytes"]),
-            source=_decode.optional(_decode.identity)(data["source"]),
+            bytes=_decode.identity(data.get("bytes")),
+            source=_decode.identity(data.get("source")),
             _raw=dict(data),
         )
 

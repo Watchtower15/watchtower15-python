@@ -34,11 +34,11 @@ class ServicesVersionsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesVersionsItemCreatedBy import ServicesVersionsItemCreatedBy
         return cls(
-            created_at=_decode.optional(_decode.instant)(data["created_at"]),
-            created_by=_decode.optional(ServicesVersionsItemCreatedBy.from_dict)(data["created_by"]),
-            step_count=data["step_count"],
-            uuid=data["uuid"],
-            version=data["version"],
+            created_at=_decode.lenient(_decode.instant)(data.get("created_at")),
+            created_by=_decode.lenient(ServicesVersionsItemCreatedBy.from_dict)(data.get("created_by")),
+            step_count=_decode.identity(data.get("step_count")),
+            uuid=_decode.identity(data.get("uuid")),
+            version=_decode.identity(data.get("version")),
             _raw=dict(data),
         )
 

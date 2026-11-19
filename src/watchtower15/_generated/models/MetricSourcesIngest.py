@@ -32,10 +32,10 @@ class MetricSourcesIngest:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesIngestRejected import MetricSourcesIngestRejected
         return cls(
-            accepted=data["accepted"],
-            batch_id=_decode.optional(_decode.identity)(data["batch_id"]),
-            points=data["points"],
-            rejected=MetricSourcesIngestRejected.from_dict(data["rejected"]),
+            accepted=_decode.identity(data.get("accepted")),
+            batch_id=_decode.identity(data.get("batch_id")),
+            points=_decode.identity(data.get("points")),
+            rejected=_decode.lenient(MetricSourcesIngestRejected.from_dict)(data.get("rejected")),
             _raw=dict(data),
         )
 

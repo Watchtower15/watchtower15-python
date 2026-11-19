@@ -37,14 +37,14 @@ class ServicesTestRunsViewResultResponseAssertionResultsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            comparison=_decode.optional(_decode.identity)(data["comparison"]),
-            observed=_decode.optional(_decode.identity)(data["observed"]),
-            observed_length=_decode.optional(_decode.identity)(data["observed_length"]),
-            observed_type=_decode.optional(_decode.identity)(data["observed_type"]),
-            passed=data["passed"],
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            select=_decode.optional(_decode.identity)(data["select"]),
-            value=_decode.optional(_decode.identity)(data["value"]),
+            comparison=_decode.identity(data.get("comparison")),
+            observed=_decode.identity(data.get("observed")),
+            observed_length=_decode.identity(data.get("observed_length")),
+            observed_type=_decode.identity(data.get("observed_type")),
+            passed=_decode.identity(data.get("passed")),
+            reason=_decode.identity(data.get("reason")),
+            select=_decode.identity(data.get("select")),
+            value=_decode.identity(data.get("value")),
             _raw=dict(data),
         )
 

@@ -32,11 +32,11 @@ class ServersOsUpdatesAtLatestSecurityByLevel:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            critical=data["critical"],
-            important=data["important"],
-            low=data["low"],
-            moderate=data["moderate"],
-            unknown=data["unknown"],
+            critical=_decode.identity(data.get("critical")),
+            important=_decode.identity(data.get("important")),
+            low=_decode.identity(data.get("low")),
+            moderate=_decode.identity(data.get("moderate")),
+            unknown=_decode.identity(data.get("unknown")),
             _raw=dict(data),
         )
 

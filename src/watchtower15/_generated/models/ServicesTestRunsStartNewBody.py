@@ -50,19 +50,19 @@ class ServicesTestRunsStartNewBody:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesTestRunsStartNewBodyCollectors import ServicesTestRunsStartNewBodyCollectors
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            check_interval_seconds=_decode.optional(_decode.identity)(data.get("check_interval_seconds")),
-            collectors=ServicesTestRunsStartNewBodyCollectors.from_dict(data["collectors"]),
-            member_limit=_decode.optional(_decode.identity)(data.get("member_limit")),
-            name=data["name"],
-            notes=_decode.optional(_decode.identity)(data.get("notes")),
-            parameters=_decode.optional(_decode.list_of(_decode.identity))(data.get("parameters")),
-            pool_mode=_decode.optional(_decode.identity)(data.get("pool_mode")),
-            quorum_n=_decode.optional(_decode.identity)(data.get("quorum_n")),
-            run=_decode.optional(_decode.list_of(_decode.identity))(data.get("run")),
-            steps=_decode.list_of(_decode.list_of(_decode.identity))(data["steps"]),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
-            variables=_decode.optional(_decode.list_of(_decode.identity))(data.get("variables")),
+            active=_decode.identity(data.get("active")),
+            check_interval_seconds=_decode.identity(data.get("check_interval_seconds")),
+            collectors=_decode.lenient(ServicesTestRunsStartNewBodyCollectors.from_dict)(data.get("collectors")),
+            member_limit=_decode.identity(data.get("member_limit")),
+            name=_decode.identity(data.get("name")),
+            notes=_decode.identity(data.get("notes")),
+            parameters=_decode.lenient(_decode.list_of(_decode.identity))(data.get("parameters")),
+            pool_mode=_decode.identity(data.get("pool_mode")),
+            quorum_n=_decode.identity(data.get("quorum_n")),
+            run=_decode.lenient(_decode.list_of(_decode.identity))(data.get("run")),
+            steps=_decode.lenient(_decode.list_of(_decode.list_of(_decode.identity)))(data.get("steps")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
+            variables=_decode.lenient(_decode.list_of(_decode.identity))(data.get("variables")),
             _raw=dict(data),
         )
 

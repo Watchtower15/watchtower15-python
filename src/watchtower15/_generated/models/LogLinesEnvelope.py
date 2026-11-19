@@ -26,7 +26,7 @@ class LogLinesEnvelope:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.LogLine import LogLine
         return cls(
-            lines=_decode.list_of(LogLine.from_dict)(data["lines"]),
+            lines=_decode.lenient(_decode.list_of(LogLine.from_dict))(data.get("lines")),
             _raw=dict(data),
         )
 

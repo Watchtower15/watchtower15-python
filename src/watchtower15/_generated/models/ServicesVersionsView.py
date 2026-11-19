@@ -42,14 +42,14 @@ class ServicesVersionsView:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesVersionsViewCreatedBy import ServicesVersionsViewCreatedBy
         return cls(
-            created_at=_decode.optional(_decode.instant)(data["created_at"]),
-            created_by=_decode.optional(ServicesVersionsViewCreatedBy.from_dict)(data["created_by"]),
-            name=data["name"],
-            run=_decode.dict_of(_decode.identity)(data["run"]),
-            steps=_decode.list_of(_decode.dict_of(_decode.identity))(data["steps"]),
-            uuid=data["uuid"],
-            variables=_decode.list_of(_decode.dict_of(_decode.identity))(data["variables"]),
-            version=data["version"],
+            created_at=_decode.lenient(_decode.instant)(data.get("created_at")),
+            created_by=_decode.lenient(ServicesVersionsViewCreatedBy.from_dict)(data.get("created_by")),
+            name=_decode.identity(data.get("name")),
+            run=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("run")),
+            steps=_decode.lenient(_decode.list_of(_decode.dict_of(_decode.identity)))(data.get("steps")),
+            uuid=_decode.identity(data.get("uuid")),
+            variables=_decode.lenient(_decode.list_of(_decode.dict_of(_decode.identity)))(data.get("variables")),
+            version=_decode.identity(data.get("version")),
             _raw=dict(data),
         )
 

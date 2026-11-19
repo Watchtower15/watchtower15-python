@@ -37,12 +37,12 @@ class HealthMapTypesItem:
         from watchtower15._generated.models.HealthMapTypesItemCounts import HealthMapTypesItemCounts
         from watchtower15._generated.models.HealthMapTypesItemRowsItem import HealthMapTypesItemRowsItem
         return cls(
-            available=data["available"],
-            counts=_decode.optional(HealthMapTypesItemCounts.from_dict)(data.get("counts")),
-            rows=_decode.optional(_decode.list_of(HealthMapTypesItemRowsItem.from_dict))(data.get("rows")),
-            rows_omitted=data.get("rows_omitted"),
-            total=data.get("total"),
-            type=data["type"],
+            available=_decode.identity(data.get("available")),
+            counts=_decode.lenient(HealthMapTypesItemCounts.from_dict)(data.get("counts")),
+            rows=_decode.lenient(_decode.list_of(HealthMapTypesItemRowsItem.from_dict))(data.get("rows")),
+            rows_omitted=_decode.identity(data.get("rows_omitted")),
+            total=_decode.identity(data.get("total")),
+            type=_decode.identity(data.get("type")),
             _raw=dict(data),
         )
 

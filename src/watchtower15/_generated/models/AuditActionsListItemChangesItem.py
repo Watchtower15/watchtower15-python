@@ -25,8 +25,8 @@ class AuditActionsListItemChangesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            field=data["field"],
-            label=data["label"],
+            field=_decode.identity(data.get("field")),
+            label=_decode.identity(data.get("label")),
             _raw=dict(data),
         )
 

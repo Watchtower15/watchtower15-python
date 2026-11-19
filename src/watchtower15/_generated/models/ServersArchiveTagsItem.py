@@ -29,9 +29,9 @@ class ServersArchiveTagsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersArchiveTagsItemGroup import ServersArchiveTagsItemGroup
         return cls(
-            group=_decode.optional(ServersArchiveTagsItemGroup.from_dict)(data["group"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            group=_decode.lenient(ServersArchiveTagsItemGroup.from_dict)(data.get("group")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

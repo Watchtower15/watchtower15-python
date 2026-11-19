@@ -36,11 +36,11 @@ def test_valid_credentials_are_accepted_and_a_token_is_trimmed() -> None:
 
 
 def test_swapped_and_malformed_credentials_are_refused_naming_the_kind_and_the_argument() -> None:
-    with pytest.raises(ConfigurationError, match=r"a metric source token \(`wt15ms_….{4}`\): pass it as `metrics_token`, not `api_key`"):
+    with pytest.raises(ConfigurationError, match=r"a metric source token \(`wt15ms_….{4}`\): pass it as `metrics_token` \(WT15_METRICS_TOKEN\), not `api_key`"):
         Client(api_key=METRICS_TOKEN)
-    with pytest.raises(ConfigurationError, match="pass it as `logs_token`, not `metrics_token`"):
+    with pytest.raises(ConfigurationError, match=r"pass it as `logs_token` \(WT15_LOGS_TOKEN\), not `metrics_token`"):
         Client(metrics_token=LOGS_TOKEN)
-    with pytest.raises(ConfigurationError, match="pass it as `api_key`, not `logs_token`"):
+    with pytest.raises(ConfigurationError, match=r"pass it as `api_key` \(WT15_API_KEY\), not `logs_token`"):
         Client(logs_token=API_KEY)
     with pytest.raises(ConfigurationError, match="`api_key` .* is not the shape of an API key"):
         Client(api_key=API_KEY[:-2])

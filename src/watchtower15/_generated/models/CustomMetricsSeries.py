@@ -44,14 +44,14 @@ class CustomMetricsSeries:
         from watchtower15._generated.models.CustomMetricsSeriesSeriesItem import CustomMetricsSeriesSeriesItem
         from watchtower15._generated.models.CustomMetricsSeriesWindow import CustomMetricsSeriesWindow
         return cls(
-            aggregation=_decode.optional(_decode.identity)(data["aggregation"]),
-            available=data["available"],
-            metric=CustomMetricsSeriesMetric.from_dict(data["metric"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            series=_decode.list_of(CustomMetricsSeriesSeriesItem.from_dict)(data["series"]),
-            source=data["source"],
-            step_seconds=data["step_seconds"],
-            window=CustomMetricsSeriesWindow.from_dict(data["window"]),
+            aggregation=_decode.identity(data.get("aggregation")),
+            available=_decode.identity(data.get("available")),
+            metric=_decode.lenient(CustomMetricsSeriesMetric.from_dict)(data.get("metric")),
+            reason=_decode.identity(data.get("reason")),
+            series=_decode.lenient(_decode.list_of(CustomMetricsSeriesSeriesItem.from_dict))(data.get("series")),
+            source=_decode.identity(data.get("source")),
+            step_seconds=_decode.identity(data.get("step_seconds")),
+            window=_decode.lenient(CustomMetricsSeriesWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

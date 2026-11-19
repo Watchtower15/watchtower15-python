@@ -35,13 +35,13 @@ class AlarmPoliciesListItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            all_channels=data["all_channels"],
-            all_groups=data["all_groups"],
-            all_users=data["all_users"],
-            default=data["default"],
-            name=data["name"],
-            notifies_count=data["notifies_count"],
-            uuid=data["uuid"],
+            all_channels=_decode.identity(data.get("all_channels")),
+            all_groups=_decode.identity(data.get("all_groups")),
+            all_users=_decode.identity(data.get("all_users")),
+            default=_decode.identity(data.get("default")),
+            name=_decode.identity(data.get("name")),
+            notifies_count=_decode.identity(data.get("notifies_count")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

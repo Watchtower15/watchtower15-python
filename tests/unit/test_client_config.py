@@ -57,7 +57,7 @@ def test_from_environment_reads_the_variables_blanks_are_absent_overrides_win(mo
     with pytest.raises(ConfigurationError, match="no argument `nope`"):
         Client.from_environment(nope=1)
     monkeypatch.setenv("WT15_API_KEY", METRICS_TOKEN)
-    with pytest.raises(ConfigurationError, match="pass it as `metrics_token`, not `api_key`"):
+    with pytest.raises(ConfigurationError, match=r"pass it as `metrics_token` \(WT15_METRICS_TOKEN\), not `api_key`"):
         Client.from_environment()
     assert isinstance(AsyncClient.from_environment(api_key=API_KEY), AsyncClient)
     with pytest.raises(ConfigurationError, match="no argument `http_client`"):

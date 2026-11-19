@@ -30,10 +30,10 @@ class DomainsCreateBodyChecks:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            http_non_www=_decode.optional(_decode.identity)(data.get("http_non_www")),
-            http_www=_decode.optional(_decode.identity)(data.get("http_www")),
-            https_non_www=_decode.optional(_decode.identity)(data.get("https_non_www")),
-            https_www=_decode.optional(_decode.identity)(data.get("https_www")),
+            http_non_www=_decode.identity(data.get("http_non_www")),
+            http_www=_decode.identity(data.get("http_www")),
+            https_non_www=_decode.identity(data.get("https_non_www")),
+            https_www=_decode.identity(data.get("https_www")),
             _raw=dict(data),
         )
 

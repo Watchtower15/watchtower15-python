@@ -33,11 +33,11 @@ class ServersDismissSecurityFindingDismissal:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            at=_decode.optional(_decode.instant)(data["at"]),
-            by=_decode.optional(_decode.identity)(data["by"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            review_on=_decode.optional(_decode.identity)(data["review_on"]),
-            scope=_decode.optional(_decode.identity)(data["scope"]),
+            at=_decode.lenient(_decode.instant)(data.get("at")),
+            by=_decode.identity(data.get("by")),
+            reason=_decode.identity(data.get("reason")),
+            review_on=_decode.identity(data.get("review_on")),
+            scope=_decode.identity(data.get("scope")),
             _raw=dict(data),
         )
 

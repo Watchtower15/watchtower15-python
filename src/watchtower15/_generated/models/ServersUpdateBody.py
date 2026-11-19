@@ -33,12 +33,12 @@ class ServersUpdateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            display_name=_decode.optional(_decode.identity)(data.get("display_name")),
-            notes=_decode.optional(_decode.identity)(data.get("notes")),
-            os_type=_decode.optional(_decode.identity)(data.get("os_type")),
-            server_profile_uuid=_decode.optional(_decode.identity)(data.get("server_profile_uuid")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
+            active=_decode.identity(data.get("active")),
+            display_name=_decode.identity(data.get("display_name")),
+            notes=_decode.identity(data.get("notes")),
+            os_type=_decode.identity(data.get("os_type")),
+            server_profile_uuid=_decode.identity(data.get("server_profile_uuid")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
             _raw=dict(data),
         )
 

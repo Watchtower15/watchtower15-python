@@ -31,11 +31,11 @@ class ServerProfilesViewLogFoldersItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            extensions=_decode.list_of(_decode.identity)(data["extensions"]),
-            match_mode=_decode.optional(_decode.identity)(data["match_mode"]),
-            path=data["path"],
-            pattern=_decode.optional(_decode.identity)(data["pattern"]),
-            uuid=data["uuid"],
+            extensions=_decode.lenient(_decode.list_of(_decode.identity))(data.get("extensions")),
+            match_mode=_decode.identity(data.get("match_mode")),
+            path=_decode.identity(data.get("path")),
+            pattern=_decode.identity(data.get("pattern")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

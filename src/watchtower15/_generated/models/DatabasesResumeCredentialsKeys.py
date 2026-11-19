@@ -28,9 +28,9 @@ class DatabasesResumeCredentialsKeys:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            password=data["password"],
-            redaction_key=data["redaction_key"],
-            user=data["user"],
+            password=_decode.identity(data.get("password")),
+            redaction_key=_decode.identity(data.get("redaction_key")),
+            user=_decode.identity(data.get("user")),
             _raw=dict(data),
         )
 

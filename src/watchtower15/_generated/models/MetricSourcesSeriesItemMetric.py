@@ -32,11 +32,11 @@ class MetricSourcesSeriesItemMetric:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            metric_key=data["metric_key"],
-            metric_type=data["metric_type"],
-            name=data["name"],
-            unit=_decode.optional(_decode.identity)(data["unit"]),
-            uuid=data["uuid"],
+            metric_key=_decode.identity(data.get("metric_key")),
+            metric_type=_decode.identity(data.get("metric_type")),
+            name=_decode.identity(data.get("name")),
+            unit=_decode.identity(data.get("unit")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

@@ -28,8 +28,8 @@ class DatabasesCollectors:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DatabasesCollectorsCollectorsItem import DatabasesCollectorsCollectorsItem
         return cls(
-            collectors=_decode.list_of(DatabasesCollectorsCollectorsItem.from_dict)(data["collectors"]),
-            lease_epoch=data["lease_epoch"],
+            collectors=_decode.lenient(_decode.list_of(DatabasesCollectorsCollectorsItem.from_dict))(data.get("collectors")),
+            lease_epoch=_decode.identity(data.get("lease_epoch")),
             _raw=dict(data),
         )
 

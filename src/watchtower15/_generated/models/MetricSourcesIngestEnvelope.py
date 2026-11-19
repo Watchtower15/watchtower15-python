@@ -37,12 +37,12 @@ class MetricSourcesIngestEnvelope:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesIngest import MetricSourcesIngest
         return cls(
-            data=MetricSourcesIngest.from_dict(data["data"]),
-            message=data.get("message"),
-            request_id=data["request_id"],
-            status=data["status"],
-            status_code=data["status_code"],
-            timestamp=_decode.instant(data["timestamp"]),
+            data=_decode.lenient(MetricSourcesIngest.from_dict)(data.get("data")),
+            message=_decode.identity(data.get("message")),
+            request_id=_decode.identity(data.get("request_id")),
+            status=_decode.identity(data.get("status")),
+            status_code=_decode.identity(data.get("status_code")),
+            timestamp=_decode.lenient(_decode.instant)(data.get("timestamp")),
             _raw=dict(data),
         )
 

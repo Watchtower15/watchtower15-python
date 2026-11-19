@@ -26,7 +26,7 @@ class LogsSearchMeta:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.LogsSearchMetaWindow import LogsSearchMetaWindow
         return cls(
-            window=LogsSearchMetaWindow.from_dict(data["window"]),
+            window=_decode.lenient(LogsSearchMetaWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

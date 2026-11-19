@@ -32,8 +32,8 @@ class OrganisationViewLimits:
         from watchtower15._generated.models.OrganisationLimit import OrganisationLimit
         from watchtower15._generated.models.OrganisationViewLimitsApi import OrganisationViewLimitsApi
         return cls(
-            api=OrganisationViewLimitsApi.from_dict(data["api"]),
-            resources=_decode.dict_of(OrganisationLimit.from_dict)(data["resources"]),
+            api=_decode.lenient(OrganisationViewLimitsApi.from_dict)(data.get("api")),
+            resources=_decode.lenient(_decode.dict_of(OrganisationLimit.from_dict))(data.get("resources")),
             _raw=dict(data),
         )
 

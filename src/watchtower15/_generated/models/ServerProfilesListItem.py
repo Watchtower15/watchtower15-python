@@ -45,17 +45,17 @@ class ServerProfilesListItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServerProfilesListItemTagsItem import ServerProfilesListItemTagsItem
         return cls(
-            description=_decode.optional(_decode.identity)(data["description"]),
-            logging_disabled=data["logging_disabled"],
-            name=data["name"],
-            profile_type=data["profile_type"],
-            servers_count=data["servers_count"],
-            slug=data["slug"],
-            tags=_decode.list_of(ServerProfilesListItemTagsItem.from_dict)(data["tags"]),
-            telemetry_capture_all=data["telemetry_capture_all"],
-            telemetry_disabled=data["telemetry_disabled"],
-            telemetry_options_count=data["telemetry_options_count"],
-            uuid=data["uuid"],
+            description=_decode.identity(data.get("description")),
+            logging_disabled=_decode.identity(data.get("logging_disabled")),
+            name=_decode.identity(data.get("name")),
+            profile_type=_decode.identity(data.get("profile_type")),
+            servers_count=_decode.identity(data.get("servers_count")),
+            slug=_decode.identity(data.get("slug")),
+            tags=_decode.lenient(_decode.list_of(ServerProfilesListItemTagsItem.from_dict))(data.get("tags")),
+            telemetry_capture_all=_decode.identity(data.get("telemetry_capture_all")),
+            telemetry_disabled=_decode.identity(data.get("telemetry_disabled")),
+            telemetry_options_count=_decode.identity(data.get("telemetry_options_count")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

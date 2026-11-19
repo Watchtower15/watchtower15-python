@@ -33,11 +33,11 @@ class ServersRecheckOsUpdatesLast:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            completed_at=_decode.optional(_decode.instant)(data["completed_at"]),
-            expires_at=_decode.instant(data["expires_at"]),
-            issued_at=_decode.instant(data["issued_at"]),
-            status=data["status"],
-            uuid=data["uuid"],
+            completed_at=_decode.lenient(_decode.instant)(data.get("completed_at")),
+            expires_at=_decode.lenient(_decode.instant)(data.get("expires_at")),
+            issued_at=_decode.lenient(_decode.instant)(data.get("issued_at")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

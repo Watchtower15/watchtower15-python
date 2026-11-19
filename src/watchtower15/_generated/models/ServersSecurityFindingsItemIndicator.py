@@ -46,18 +46,18 @@ class ServersSecurityFindingsItemIndicator:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            dismissed=data["dismissed"],
-            epss=_decode.optional(_decode.identity)(data["epss"]),
-            fix_state=_decode.optional(_decode.identity)(data["fix_state"]),
-            fixed_version=_decode.optional(_decode.identity)(data["fixed_version"]),
-            kev=data["kev"],
-            key=data["key"],
-            kind=data["kind"],
-            package=_decode.optional(_decode.identity)(data["package"]),
-            severity=data["severity"],
-            status=data["status"],
-            title=data["title"],
-            uuid=data["uuid"],
+            dismissed=_decode.identity(data.get("dismissed")),
+            epss=_decode.identity(data.get("epss")),
+            fix_state=_decode.identity(data.get("fix_state")),
+            fixed_version=_decode.identity(data.get("fixed_version")),
+            kev=_decode.identity(data.get("kev")),
+            key=_decode.identity(data.get("key")),
+            kind=_decode.identity(data.get("kind")),
+            package=_decode.identity(data.get("package")),
+            severity=_decode.identity(data.get("severity")),
+            status=_decode.identity(data.get("status")),
+            title=_decode.identity(data.get("title")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

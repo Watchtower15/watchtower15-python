@@ -42,14 +42,14 @@ class HealthMapTypesItemRowsItem:
         from watchtower15._generated.models.HealthMapTypesItemRowsItemEntity import HealthMapTypesItemRowsItemEntity
         from watchtower15._generated.models.HealthMapTypesItemRowsItemIssuesItem import HealthMapTypesItemRowsItemIssuesItem
         return cls(
-            bucket=data["bucket"],
-            console_url=data["console_url"],
-            entity=HealthMapTypesItemRowsItemEntity.from_dict(data["entity"]),
-            health=data["health"],
-            issue_count=data["issue_count"],
-            issues=_decode.list_of(HealthMapTypesItemRowsItemIssuesItem.from_dict)(data["issues"]),
-            note=_decode.optional(_decode.identity)(data["note"]),
-            since_at=_decode.optional(_decode.instant)(data["since_at"]),
+            bucket=_decode.identity(data.get("bucket")),
+            console_url=_decode.identity(data.get("console_url")),
+            entity=_decode.lenient(HealthMapTypesItemRowsItemEntity.from_dict)(data.get("entity")),
+            health=_decode.identity(data.get("health")),
+            issue_count=_decode.identity(data.get("issue_count")),
+            issues=_decode.lenient(_decode.list_of(HealthMapTypesItemRowsItemIssuesItem.from_dict))(data.get("issues")),
+            note=_decode.identity(data.get("note")),
+            since_at=_decode.lenient(_decode.instant)(data.get("since_at")),
             _raw=dict(data),
         )
 

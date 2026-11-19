@@ -33,11 +33,11 @@ class ServersArchiveAgent:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            capabilities=_decode.list_of(_decode.identity)(data["capabilities"]),
-            connectivity_state=_decode.optional(_decode.identity)(data["connectivity_state"]),
-            last_seen_at=_decode.optional(_decode.instant)(data["last_seen_at"]),
-            status=data["status"],
-            version=_decode.optional(_decode.identity)(data["version"]),
+            capabilities=_decode.lenient(_decode.list_of(_decode.identity))(data.get("capabilities")),
+            connectivity_state=_decode.identity(data.get("connectivity_state")),
+            last_seen_at=_decode.lenient(_decode.instant)(data.get("last_seen_at")),
+            status=_decode.identity(data.get("status")),
+            version=_decode.identity(data.get("version")),
             _raw=dict(data),
         )
 

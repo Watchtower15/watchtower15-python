@@ -33,12 +33,12 @@ class ServersProcessesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            cpu_percent=_decode.optional(_decode.identity)(data["cpu_percent"]),
-            memory_mb=_decode.optional(_decode.identity)(data["memory_mb"]),
-            open_files_percent=_decode.optional(_decode.identity)(data["open_files_percent"]),
-            owner=data["owner"],
-            process_count=_decode.optional(_decode.identity)(data["process_count"]),
-            process_name=data["process_name"],
+            cpu_percent=_decode.identity(data.get("cpu_percent")),
+            memory_mb=_decode.identity(data.get("memory_mb")),
+            open_files_percent=_decode.identity(data.get("open_files_percent")),
+            owner=_decode.identity(data.get("owner")),
+            process_count=_decode.identity(data.get("process_count")),
+            process_name=_decode.identity(data.get("process_name")),
             _raw=dict(data),
         )
 

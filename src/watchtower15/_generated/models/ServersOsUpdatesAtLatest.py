@@ -53,19 +53,19 @@ class ServersOsUpdatesAtLatest:
         from watchtower15._generated.models.ServersOsUpdatesAtLatestAdvisoryCounts import ServersOsUpdatesAtLatestAdvisoryCounts
         from watchtower15._generated.models.ServersOsUpdatesAtLatestSecurityByLevel import ServersOsUpdatesAtLatestSecurityByLevel
         return cls(
-            advisory_counts=_decode.optional(ServersOsUpdatesAtLatestAdvisoryCounts.from_dict)(data["advisory_counts"]),
-            checked_at=_decode.optional(_decode.instant)(data["checked_at"]),
-            kernel_candidate=_decode.optional(_decode.identity)(data["kernel_candidate"]),
-            matched_at=_decode.optional(_decode.instant)(data["matched_at"]),
-            packages_truncated=data["packages_truncated"],
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            release=_decode.optional(_decode.identity)(data["release"]),
-            security_by_level=_decode.optional(ServersOsUpdatesAtLatestSecurityByLevel.from_dict)(data["security_by_level"]),
-            security_pending_since=_decode.optional(_decode.instant)(data["security_pending_since"]),
-            stale=data["stale"],
-            status=data["status"],
-            updates_security=_decode.optional(_decode.identity)(data["updates_security"]),
-            updates_total=_decode.optional(_decode.identity)(data["updates_total"]),
+            advisory_counts=_decode.lenient(ServersOsUpdatesAtLatestAdvisoryCounts.from_dict)(data.get("advisory_counts")),
+            checked_at=_decode.lenient(_decode.instant)(data.get("checked_at")),
+            kernel_candidate=_decode.identity(data.get("kernel_candidate")),
+            matched_at=_decode.lenient(_decode.instant)(data.get("matched_at")),
+            packages_truncated=_decode.identity(data.get("packages_truncated")),
+            reason=_decode.identity(data.get("reason")),
+            release=_decode.identity(data.get("release")),
+            security_by_level=_decode.lenient(ServersOsUpdatesAtLatestSecurityByLevel.from_dict)(data.get("security_by_level")),
+            security_pending_since=_decode.lenient(_decode.instant)(data.get("security_pending_since")),
+            stale=_decode.identity(data.get("stale")),
+            status=_decode.identity(data.get("status")),
+            updates_security=_decode.identity(data.get("updates_security")),
+            updates_total=_decode.identity(data.get("updates_total")),
             _raw=dict(data),
         )
 

@@ -43,15 +43,15 @@ class DatabasesAcceptKeySchema:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DatabasesAcceptKeySchemaObjectCounts import DatabasesAcceptKeySchemaObjectCounts
         return cls(
-            history_started_at=_decode.optional(_decode.instant)(data["history_started_at"]),
-            last_attempt_at=_decode.optional(_decode.instant)(data["last_attempt_at"]),
-            last_change_at=_decode.optional(_decode.instant)(data["last_change_at"]),
-            last_pass_at=_decode.optional(_decode.instant)(data["last_pass_at"]),
-            next_pass_at=_decode.optional(_decode.instant)(data["next_pass_at"]),
-            object_counts=_decode.optional(DatabasesAcceptKeySchemaObjectCounts.from_dict)(data["object_counts"]),
-            outcome=_decode.optional(_decode.identity)(data["outcome"]),
-            paused_reason=_decode.optional(_decode.identity)(data["paused_reason"]),
-            paused_since=_decode.optional(_decode.instant)(data["paused_since"]),
+            history_started_at=_decode.lenient(_decode.instant)(data.get("history_started_at")),
+            last_attempt_at=_decode.lenient(_decode.instant)(data.get("last_attempt_at")),
+            last_change_at=_decode.lenient(_decode.instant)(data.get("last_change_at")),
+            last_pass_at=_decode.lenient(_decode.instant)(data.get("last_pass_at")),
+            next_pass_at=_decode.lenient(_decode.instant)(data.get("next_pass_at")),
+            object_counts=_decode.lenient(DatabasesAcceptKeySchemaObjectCounts.from_dict)(data.get("object_counts")),
+            outcome=_decode.identity(data.get("outcome")),
+            paused_reason=_decode.identity(data.get("paused_reason")),
+            paused_since=_decode.lenient(_decode.instant)(data.get("paused_since")),
             _raw=dict(data),
         )
 

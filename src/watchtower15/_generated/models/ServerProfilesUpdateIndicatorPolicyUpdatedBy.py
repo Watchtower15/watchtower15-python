@@ -26,8 +26,8 @@ class ServerProfilesUpdateIndicatorPolicyUpdatedBy:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            type=data["type"],
+            name=_decode.identity(data.get("name")),
+            type=_decode.identity(data.get("type")),
             _raw=dict(data),
         )
 

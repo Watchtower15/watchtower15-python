@@ -24,7 +24,7 @@ class ServersProvisionBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            channel=_decode.optional(_decode.identity)(data.get("channel")),
+            channel=_decode.identity(data.get("channel")),
             _raw=dict(data),
         )
 

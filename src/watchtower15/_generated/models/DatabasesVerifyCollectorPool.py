@@ -36,10 +36,10 @@ class DatabasesVerifyCollectorPool:
         from watchtower15._generated.models.DatabasesVerifyCollectorPoolAnyItem import DatabasesVerifyCollectorPoolAnyItem
         from watchtower15._generated.models.DatabasesVerifyCollectorPoolServersItem import DatabasesVerifyCollectorPoolServersItem
         return cls(
-            all=_decode.list_of(DatabasesVerifyCollectorPoolAllItem.from_dict)(data["all"]),
-            any=_decode.list_of(DatabasesVerifyCollectorPoolAnyItem.from_dict)(data["any"]),
-            selection=_decode.optional(_decode.identity)(data["selection"]),
-            servers=_decode.list_of(DatabasesVerifyCollectorPoolServersItem.from_dict)(data["servers"]),
+            all=_decode.lenient(_decode.list_of(DatabasesVerifyCollectorPoolAllItem.from_dict))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(DatabasesVerifyCollectorPoolAnyItem.from_dict))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(DatabasesVerifyCollectorPoolServersItem.from_dict))(data.get("servers")),
             _raw=dict(data),
         )
 

@@ -28,9 +28,9 @@ class HealthSummaryScansServices:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            available=data["available"],
-            last_1h=data.get("last_1h"),
-            last_24h=data.get("last_24h"),
+            available=_decode.identity(data.get("available")),
+            last_1h=_decode.identity(data.get("last_1h")),
+            last_24h=_decode.identity(data.get("last_24h")),
             _raw=dict(data),
         )
 

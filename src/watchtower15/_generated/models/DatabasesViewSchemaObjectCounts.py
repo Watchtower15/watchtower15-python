@@ -28,9 +28,9 @@ class DatabasesViewSchemaObjectCounts:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            routines=data["routines"],
-            tables=data["tables"],
-            views=data["views"],
+            routines=_decode.identity(data.get("routines")),
+            tables=_decode.identity(data.get("tables")),
+            views=_decode.identity(data.get("views")),
             _raw=dict(data),
         )
 

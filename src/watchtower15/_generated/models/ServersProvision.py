@@ -32,11 +32,11 @@ class ServersProvision:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            agent_channel=data["agent_channel"],
-            agent_status=data["agent_status"],
-            enrollment_token=_decode.optional(_decode.identity)(data["enrollment_token"]),
-            hostname=data["hostname"],
-            uuid=data["uuid"],
+            agent_channel=_decode.identity(data.get("agent_channel")),
+            agent_status=_decode.identity(data.get("agent_status")),
+            enrollment_token=_decode.identity(data.get("enrollment_token")),
+            hostname=_decode.identity(data.get("hostname")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

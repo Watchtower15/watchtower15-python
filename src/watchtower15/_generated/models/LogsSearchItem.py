@@ -34,11 +34,11 @@ class LogsSearchItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.LogsSearchItemSource import LogsSearchItemSource
         return cls(
-            level=_decode.optional(_decode.identity)(data["level"]),
-            logged_at=_decode.optional(_decode.instant)(data["logged_at"]),
-            message=data["message"],
-            source=LogsSearchItemSource.from_dict(data["source"]),
-            stream=_decode.optional(_decode.identity)(data["stream"]),
+            level=_decode.identity(data.get("level")),
+            logged_at=_decode.lenient(_decode.instant)(data.get("logged_at")),
+            message=_decode.identity(data.get("message")),
+            source=_decode.lenient(LogsSearchItemSource.from_dict)(data.get("source")),
+            stream=_decode.identity(data.get("stream")),
             _raw=dict(data),
         )
 

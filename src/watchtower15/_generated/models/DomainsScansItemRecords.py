@@ -38,14 +38,14 @@ class DomainsScansItemRecords:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            a=_decode.list_of(_decode.identity)(data["a"]),
-            aaaa=_decode.list_of(_decode.identity)(data["aaaa"]),
-            caa=_decode.list_of(_decode.identity)(data["caa"]),
-            cname=_decode.list_of(_decode.identity)(data["cname"]),
-            mx=_decode.list_of(_decode.identity)(data["mx"]),
-            ns=_decode.list_of(_decode.identity)(data["ns"]),
-            soa=_decode.list_of(_decode.identity)(data["soa"]),
-            txt=_decode.list_of(_decode.identity)(data["txt"]),
+            a=_decode.lenient(_decode.list_of(_decode.identity))(data.get("a")),
+            aaaa=_decode.lenient(_decode.list_of(_decode.identity))(data.get("aaaa")),
+            caa=_decode.lenient(_decode.list_of(_decode.identity))(data.get("caa")),
+            cname=_decode.lenient(_decode.list_of(_decode.identity))(data.get("cname")),
+            mx=_decode.lenient(_decode.list_of(_decode.identity))(data.get("mx")),
+            ns=_decode.lenient(_decode.list_of(_decode.identity))(data.get("ns")),
+            soa=_decode.lenient(_decode.list_of(_decode.identity))(data.get("soa")),
+            txt=_decode.lenient(_decode.list_of(_decode.identity))(data.get("txt")),
             _raw=dict(data),
         )
 

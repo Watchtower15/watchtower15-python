@@ -34,10 +34,10 @@ class DatabasesMetrics:
         from watchtower15._generated.models.DatabasesMetricsSeriesItem import DatabasesMetricsSeriesItem
         from watchtower15._generated.models.DatabasesMetricsWindow import DatabasesMetricsWindow
         return cls(
-            series=_decode.list_of(DatabasesMetricsSeriesItem.from_dict)(data["series"]),
-            source=data["source"],
-            step_seconds=data["step_seconds"],
-            window=DatabasesMetricsWindow.from_dict(data["window"]),
+            series=_decode.lenient(_decode.list_of(DatabasesMetricsSeriesItem.from_dict))(data.get("series")),
+            source=_decode.identity(data.get("source")),
+            step_seconds=_decode.identity(data.get("step_seconds")),
+            window=_decode.lenient(DatabasesMetricsWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

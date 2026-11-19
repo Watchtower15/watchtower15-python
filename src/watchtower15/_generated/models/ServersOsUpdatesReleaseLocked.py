@@ -34,12 +34,12 @@ class ServersOsUpdatesReleaseLocked:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            current=data["current"],
-            days_behind=_decode.optional(_decode.identity)(data["days_behind"]),
-            follows_latest=_decode.optional(_decode.identity)(data["follows_latest"]),
-            latest=_decode.optional(_decode.identity)(data["latest"]),
-            latest_released_on=_decode.optional(_decode.identity)(data["latest_released_on"]),
-            releases_behind=_decode.optional(_decode.identity)(data["releases_behind"]),
+            current=_decode.identity(data.get("current")),
+            days_behind=_decode.identity(data.get("days_behind")),
+            follows_latest=_decode.identity(data.get("follows_latest")),
+            latest=_decode.identity(data.get("latest")),
+            latest_released_on=_decode.identity(data.get("latest_released_on")),
+            releases_behind=_decode.identity(data.get("releases_behind")),
             _raw=dict(data),
         )
 

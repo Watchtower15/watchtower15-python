@@ -31,9 +31,9 @@ class ServersDiskReport:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersDiskReportReport import ServersDiskReportReport
         return cls(
-            report=ServersDiskReportReport.from_dict(data["report"]),
-            snapshot=_decode.optional(_decode.dict_of(_decode.identity))(data["snapshot"]),
-            snapshot_error=_decode.optional(_decode.identity)(data["snapshot_error"]),
+            report=_decode.lenient(ServersDiskReportReport.from_dict)(data.get("report")),
+            snapshot=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("snapshot")),
+            snapshot_error=_decode.identity(data.get("snapshot_error")),
             _raw=dict(data),
         )
 

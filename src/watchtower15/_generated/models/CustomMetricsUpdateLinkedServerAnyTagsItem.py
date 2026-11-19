@@ -27,9 +27,9 @@ class CustomMetricsUpdateLinkedServerAnyTagsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            group=_decode.optional(_decode.identity)(data["group"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            group=_decode.identity(data.get("group")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

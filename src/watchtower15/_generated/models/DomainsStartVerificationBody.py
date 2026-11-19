@@ -24,7 +24,7 @@ class DomainsStartVerificationBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            authorised=data["authorised"],
+            authorised=_decode.identity(data.get("authorised")),
             _raw=dict(data),
         )
 

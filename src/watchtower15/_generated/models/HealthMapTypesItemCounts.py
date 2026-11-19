@@ -34,12 +34,12 @@ class HealthMapTypesItemCounts:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            critical=data["critical"],
-            healthy=data["healthy"],
-            unknown=data["unknown"],
-            unreachable=data["unreachable"],
-            unwatched=data["unwatched"],
-            warning=data["warning"],
+            critical=_decode.identity(data.get("critical")),
+            healthy=_decode.identity(data.get("healthy")),
+            unknown=_decode.identity(data.get("unknown")),
+            unreachable=_decode.identity(data.get("unreachable")),
+            unwatched=_decode.identity(data.get("unwatched")),
+            warning=_decode.identity(data.get("warning")),
             _raw=dict(data),
         )
 

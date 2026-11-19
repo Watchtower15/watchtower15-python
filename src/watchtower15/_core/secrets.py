@@ -33,7 +33,7 @@ def clean(value: str | None, argument: str, kind: str) -> str | None:
         return value
     actual = CredentialFormat.kind_of(value)
     if actual is not None and actual != kind:
-        raise ConfigurationError(f"This is {CredentialFormat.describe(value)}: pass it as `{CredentialFormat.parameter_for(actual)}`, not `{argument}`.")
+        raise ConfigurationError(f"This is {CredentialFormat.describe(value)}: pass it as `{CredentialFormat.parameter_for(actual)}` ({CredentialFormat.variable_for(actual)}), not `{argument}`.")
     shape = {
         API: "an API key: `wt15ak_`, 64 lower-case hex characters and a 6-character checksum",
         METRICS: "a metric source token: `wt15ms_` and 64 lower-case hex characters",

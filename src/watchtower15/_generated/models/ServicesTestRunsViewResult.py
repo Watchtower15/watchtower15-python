@@ -30,8 +30,8 @@ class ServicesTestRunsViewResult:
         from watchtower15._generated.models.ServicesTestRunsViewResultReachability import ServicesTestRunsViewResultReachability
         from watchtower15._generated.models.ServicesTestRunsViewResultResponse import ServicesTestRunsViewResultResponse
         return cls(
-            reachability=_decode.optional(ServicesTestRunsViewResultReachability.from_dict)(data["reachability"]),
-            response=_decode.optional(ServicesTestRunsViewResultResponse.from_dict)(data["response"]),
+            reachability=_decode.lenient(ServicesTestRunsViewResultReachability.from_dict)(data.get("reachability")),
+            response=_decode.lenient(ServicesTestRunsViewResultResponse.from_dict)(data.get("response")),
             _raw=dict(data),
         )
 

@@ -25,8 +25,8 @@ class ServicesImportParametersNeededItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            for_=data["for"],
-            name=data["name"],
+            for_=_decode.identity(data.get("for")),
+            name=_decode.identity(data.get("name")),
             _raw=dict(data),
         )
 

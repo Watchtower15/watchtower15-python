@@ -34,11 +34,11 @@ class TagGroupsCreate:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.TagGroupsCreateTagsItem import TagGroupsCreateTagsItem
         return cls(
-            editable=data["editable"],
-            name=data["name"],
-            service_type=data["service_type"],
-            tags=_decode.list_of(TagGroupsCreateTagsItem.from_dict)(data["tags"]),
-            uuid=data["uuid"],
+            editable=_decode.identity(data.get("editable")),
+            name=_decode.identity(data.get("name")),
+            service_type=_decode.identity(data.get("service_type")),
+            tags=_decode.lenient(_decode.list_of(TagGroupsCreateTagsItem.from_dict))(data.get("tags")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

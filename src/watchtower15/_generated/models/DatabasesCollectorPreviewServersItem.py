@@ -35,13 +35,13 @@ class DatabasesCollectorPreviewServersItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            agent_version=_decode.optional(_decode.identity)(data["agent_version"]),
-            carries=data["carries"],
-            database_capability=data["database_capability"],
-            excluded_because=_decode.optional(_decode.identity)(data["excluded_because"]),
-            name=data["name"],
-            role=_decode.optional(_decode.identity)(data["role"]),
-            uuid=data["uuid"],
+            agent_version=_decode.identity(data.get("agent_version")),
+            carries=_decode.identity(data.get("carries")),
+            database_capability=_decode.identity(data.get("database_capability")),
+            excluded_because=_decode.identity(data.get("excluded_because")),
+            name=_decode.identity(data.get("name")),
+            role=_decode.identity(data.get("role")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

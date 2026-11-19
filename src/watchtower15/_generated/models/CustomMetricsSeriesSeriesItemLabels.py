@@ -32,11 +32,11 @@ class CustomMetricsSeriesSeriesItemLabels:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            cpu=_decode.optional(_decode.identity)(data["cpu"]),
-            device=_decode.optional(_decode.identity)(data["device"]),
-            interface=_decode.optional(_decode.identity)(data["interface"]),
-            mount=_decode.optional(_decode.identity)(data["mount"]),
-            state=_decode.optional(_decode.identity)(data["state"]),
+            cpu=_decode.identity(data.get("cpu")),
+            device=_decode.identity(data.get("device")),
+            interface=_decode.identity(data.get("interface")),
+            mount=_decode.identity(data.get("mount")),
+            state=_decode.identity(data.get("state")),
             _raw=dict(data),
         )
 

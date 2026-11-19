@@ -38,12 +38,12 @@ class CustomMetricsSamples:
         from watchtower15._generated.models.CustomMetricsSamplesMetric import CustomMetricsSamplesMetric
         from watchtower15._generated.models.CustomMetricsSamplesWindow import CustomMetricsSamplesWindow
         return cls(
-            available=data["available"],
-            metric=CustomMetricsSamplesMetric.from_dict(data["metric"]),
-            next_cursor=_decode.optional(_decode.identity)(data["next_cursor"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            samples=_decode.list_of(_decode.list_of(_decode.identity))(data["samples"]),
-            window=CustomMetricsSamplesWindow.from_dict(data["window"]),
+            available=_decode.identity(data.get("available")),
+            metric=_decode.lenient(CustomMetricsSamplesMetric.from_dict)(data.get("metric")),
+            next_cursor=_decode.identity(data.get("next_cursor")),
+            reason=_decode.identity(data.get("reason")),
+            samples=_decode.lenient(_decode.list_of(_decode.list_of(_decode.identity)))(data.get("samples")),
+            window=_decode.lenient(CustomMetricsSamplesWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

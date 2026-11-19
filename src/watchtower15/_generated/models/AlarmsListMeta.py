@@ -26,7 +26,7 @@ class AlarmsListMeta:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.AlarmsListMetaEntity import AlarmsListMetaEntity
         return cls(
-            entity=AlarmsListMetaEntity.from_dict(data["entity"]),
+            entity=_decode.lenient(AlarmsListMetaEntity.from_dict)(data.get("entity")),
             _raw=dict(data),
         )
 

@@ -30,9 +30,9 @@ class LogsHistogramBucketsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.LogsHistogramBucketsItemByLevel import LogsHistogramBucketsItemByLevel
         return cls(
-            by_level=LogsHistogramBucketsItemByLevel.from_dict(data["by_level"]),
-            start_at=_decode.optional(_decode.instant)(data["start_at"]),
-            total=data["total"],
+            by_level=_decode.lenient(LogsHistogramBucketsItemByLevel.from_dict)(data.get("by_level")),
+            start_at=_decode.lenient(_decode.instant)(data.get("start_at")),
+            total=_decode.identity(data.get("total")),
             _raw=dict(data),
         )
 

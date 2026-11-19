@@ -29,8 +29,8 @@ class DomainsUpdateDns:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DomainsUpdateDnsRecords import DomainsUpdateDnsRecords
         return cls(
-            checked_at=_decode.optional(_decode.instant)(data["checked_at"]),
-            records=DomainsUpdateDnsRecords.from_dict(data["records"]),
+            checked_at=_decode.lenient(_decode.instant)(data.get("checked_at")),
+            records=_decode.lenient(DomainsUpdateDnsRecords.from_dict)(data.get("records")),
             _raw=dict(data),
         )
 

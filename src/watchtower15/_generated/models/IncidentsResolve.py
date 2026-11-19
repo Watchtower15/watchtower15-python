@@ -38,12 +38,12 @@ class IncidentsResolve:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.IncidentsResolveResolvedBy import IncidentsResolveResolvedBy
         return cls(
-            changed=data["changed"],
-            resolution=data["resolution"],
-            resolved_at=_decode.optional(_decode.instant)(data["resolved_at"]),
-            resolved_by=_decode.optional(IncidentsResolveResolvedBy.from_dict)(data["resolved_by"]),
-            status=data["status"],
-            uuid=data["uuid"],
+            changed=_decode.identity(data.get("changed")),
+            resolution=_decode.identity(data.get("resolution")),
+            resolved_at=_decode.lenient(_decode.instant)(data.get("resolved_at")),
+            resolved_by=_decode.lenient(IncidentsResolveResolvedBy.from_dict)(data.get("resolved_by")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

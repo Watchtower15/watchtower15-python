@@ -25,8 +25,8 @@ class ServersDismissSecurityFindingBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            reason=data["reason"],
-            review_on=_decode.optional(_decode.identity)(data.get("review_on")),
+            reason=_decode.identity(data.get("reason")),
+            review_on=_decode.identity(data.get("review_on")),
             _raw=dict(data),
         )
 

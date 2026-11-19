@@ -30,10 +30,10 @@ class TagsCreateGroup:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            editable=data["editable"],
-            name=data["name"],
-            service_type=data["service_type"],
-            uuid=data["uuid"],
+            editable=_decode.identity(data.get("editable")),
+            name=_decode.identity(data.get("name")),
+            service_type=_decode.identity(data.get("service_type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

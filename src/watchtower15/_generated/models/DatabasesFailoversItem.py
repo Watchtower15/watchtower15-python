@@ -28,9 +28,9 @@ class DatabasesFailoversItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            at=_decode.instant(data["at"]),
-            observed_at=_decode.optional(_decode.instant)(data["observed_at"]),
-            server_uuid=_decode.optional(_decode.identity)(data["server_uuid"]),
+            at=_decode.lenient(_decode.instant)(data.get("at")),
+            observed_at=_decode.lenient(_decode.instant)(data.get("observed_at")),
+            server_uuid=_decode.identity(data.get("server_uuid")),
             _raw=dict(data),
         )
 

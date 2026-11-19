@@ -28,9 +28,9 @@ class LogSourcesIngest:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            accepted=data["accepted"],
-            batch_id=_decode.optional(_decode.identity)(data["batch_id"]),
-            lines=data["lines"],
+            accepted=_decode.identity(data.get("accepted")),
+            batch_id=_decode.identity(data.get("batch_id")),
+            lines=_decode.identity(data.get("lines")),
             _raw=dict(data),
         )
 

@@ -34,12 +34,12 @@ class HealthSummaryServers:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=data.get("active"),
-            available=data["available"],
-            critical=data.get("critical"),
-            seen_last_1h=data.get("seen_last_1h"),
-            seen_last_5m=data.get("seen_last_5m"),
-            warning=data.get("warning"),
+            active=_decode.identity(data.get("active")),
+            available=_decode.identity(data.get("available")),
+            critical=_decode.identity(data.get("critical")),
+            seen_last_1h=_decode.identity(data.get("seen_last_1h")),
+            seen_last_5m=_decode.identity(data.get("seen_last_5m")),
+            warning=_decode.identity(data.get("warning")),
             _raw=dict(data),
         )
 

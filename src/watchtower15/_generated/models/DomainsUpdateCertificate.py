@@ -43,16 +43,16 @@ class DomainsUpdateCertificate:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            chain_valid=_decode.optional(_decode.identity)(data["chain_valid"]),
-            common_name=_decode.optional(_decode.identity)(data["common_name"]),
-            days_until_expiry=_decode.optional(_decode.identity)(data["days_until_expiry"]),
-            is_expired=_decode.optional(_decode.identity)(data["is_expired"]),
-            is_self_signed=_decode.optional(_decode.identity)(data["is_self_signed"]),
-            issuer_cn=_decode.optional(_decode.identity)(data["issuer_cn"]),
-            issuer_org=_decode.optional(_decode.identity)(data["issuer_org"]),
-            ssl_status=_decode.optional(_decode.identity)(data["ssl_status"]),
-            valid_from=_decode.optional(_decode.instant)(data["valid_from"]),
-            valid_until=_decode.optional(_decode.instant)(data["valid_until"]),
+            chain_valid=_decode.identity(data.get("chain_valid")),
+            common_name=_decode.identity(data.get("common_name")),
+            days_until_expiry=_decode.identity(data.get("days_until_expiry")),
+            is_expired=_decode.identity(data.get("is_expired")),
+            is_self_signed=_decode.identity(data.get("is_self_signed")),
+            issuer_cn=_decode.identity(data.get("issuer_cn")),
+            issuer_org=_decode.identity(data.get("issuer_org")),
+            ssl_status=_decode.identity(data.get("ssl_status")),
+            valid_from=_decode.lenient(_decode.instant)(data.get("valid_from")),
+            valid_until=_decode.lenient(_decode.instant)(data.get("valid_until")),
             _raw=dict(data),
         )
 

@@ -28,8 +28,8 @@ class ServicesCreateRun:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesCreateRunFastRetry import ServicesCreateRunFastRetry
         return cls(
-            budget_seconds=data["budget_seconds"],
-            fast_retry=ServicesCreateRunFastRetry.from_dict(data["fast_retry"]),
+            budget_seconds=_decode.identity(data.get("budget_seconds")),
+            fast_retry=_decode.lenient(ServicesCreateRunFastRetry.from_dict)(data.get("fast_retry")),
             _raw=dict(data),
         )
 

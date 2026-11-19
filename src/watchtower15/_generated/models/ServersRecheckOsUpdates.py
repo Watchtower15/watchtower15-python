@@ -31,9 +31,9 @@ class ServersRecheckOsUpdates:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersRecheckOsUpdatesLast import ServersRecheckOsUpdatesLast
         return cls(
-            available_at=_decode.optional(_decode.instant)(data["available_at"]),
-            last=_decode.optional(ServersRecheckOsUpdatesLast.from_dict)(data["last"]),
-            state=data["state"],
+            available_at=_decode.lenient(_decode.instant)(data.get("available_at")),
+            last=_decode.lenient(ServersRecheckOsUpdatesLast.from_dict)(data.get("last")),
+            state=_decode.identity(data.get("state")),
             _raw=dict(data),
         )
 

@@ -27,8 +27,8 @@ class CustomMetricsSeriesWindow:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            from_=_decode.instant(data["from"]),
-            to=_decode.instant(data["to"]),
+            from_=_decode.lenient(_decode.instant)(data.get("from")),
+            to=_decode.lenient(_decode.instant)(data.get("to")),
             _raw=dict(data),
         )
 

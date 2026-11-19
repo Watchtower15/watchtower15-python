@@ -38,14 +38,14 @@ class DatabasesSchemaChangesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            action=data["action"],
-            details_unavailable=_decode.optional(_decode.identity)(data["details_unavailable"]),
-            detected_at=_decode.optional(_decode.instant)(data["detected_at"]),
-            kind=data["kind"],
-            names=_decode.optional(_decode.dict_of(_decode.identity))(data["names"]),
-            object_key=_decode.optional(_decode.identity)(data["object_key"]),
-            previous_object_key=_decode.optional(_decode.identity)(data["previous_object_key"]),
-            schema_key=_decode.optional(_decode.identity)(data["schema_key"]),
+            action=_decode.identity(data.get("action")),
+            details_unavailable=_decode.identity(data.get("details_unavailable")),
+            detected_at=_decode.lenient(_decode.instant)(data.get("detected_at")),
+            kind=_decode.identity(data.get("kind")),
+            names=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("names")),
+            object_key=_decode.identity(data.get("object_key")),
+            previous_object_key=_decode.identity(data.get("previous_object_key")),
+            schema_key=_decode.identity(data.get("schema_key")),
             _raw=dict(data),
         )
 

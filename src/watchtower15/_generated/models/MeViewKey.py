@@ -35,12 +35,12 @@ class MeViewKey:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            created_at=_decode.instant(data["created_at"]),
-            expires_at=_decode.instant(data["expires_at"]),
-            last_four=data["last_four"],
-            name=data["name"],
-            scopes=_decode.list_of(_decode.identity)(data["scopes"]),
-            uuid=data["uuid"],
+            created_at=_decode.lenient(_decode.instant)(data.get("created_at")),
+            expires_at=_decode.lenient(_decode.instant)(data.get("expires_at")),
+            last_four=_decode.identity(data.get("last_four")),
+            name=_decode.identity(data.get("name")),
+            scopes=_decode.lenient(_decode.list_of(_decode.identity))(data.get("scopes")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

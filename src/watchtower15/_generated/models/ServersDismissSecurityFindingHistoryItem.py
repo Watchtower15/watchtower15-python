@@ -33,10 +33,10 @@ class ServersDismissSecurityFindingHistoryItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersDismissSecurityFindingHistoryItemBy import ServersDismissSecurityFindingHistoryItemBy
         return cls(
-            by=_decode.optional(ServersDismissSecurityFindingHistoryItemBy.from_dict)(data["by"]),
-            context=_decode.optional(_decode.dict_of(_decode.identity))(data["context"]),
-            event=data["event"],
-            occurred_at=_decode.optional(_decode.instant)(data["occurred_at"]),
+            by=_decode.lenient(ServersDismissSecurityFindingHistoryItemBy.from_dict)(data.get("by")),
+            context=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("context")),
+            event=_decode.identity(data.get("event")),
+            occurred_at=_decode.lenient(_decode.instant)(data.get("occurred_at")),
             _raw=dict(data),
         )
 

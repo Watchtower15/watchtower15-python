@@ -24,7 +24,7 @@ class DatabasesUpdateBodyStorage:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            ceiling_gib=_decode.optional(_decode.identity)(data.get("ceiling_gib")),
+            ceiling_gib=_decode.identity(data.get("ceiling_gib")),
             _raw=dict(data),
         )
 

@@ -28,9 +28,9 @@ class IncidentsListItemNotificationsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            channel=data["channel"],
-            sent_at=_decode.optional(_decode.instant)(data["sent_at"]),
-            status=data["status"],
+            channel=_decode.identity(data.get("channel")),
+            sent_at=_decode.lenient(_decode.instant)(data.get("sent_at")),
+            status=_decode.identity(data.get("status")),
             _raw=dict(data),
         )
 

@@ -174,13 +174,15 @@ def test_path_ids_are_encoded_and_an_empty_one_is_refused(make: Callable[[Handle
     assert len(seen) == 1
 
 
-def test_an_answer_that_is_not_the_documented_shape_is_an_unexpected_response(make: Callable[[Handler], Any]) -> None:
+def test_an_answer_of_the_wrong_type_is_an_unexpected_response_and_a_missing_field_is_none(make: Callable[[Handler], Any]) -> None:
     from watchtower15 import UnexpectedResponseError
 
-    handler, _ = recorder(ok({"active": True}))
+    handler, _ = recorder(ok({"active": True, "created_at": "yesterday"}), ok({"active": True}))
     client = make(handler)
     with pytest.raises(UnexpectedResponseError, match="could not be read"):
-        run(client.alarm_channels.view(CHANNEL))
+        run(client.alarm_channels.view(CHANNEL))  # a value of the wrong type
+    model = run(client.alarm_channels.view(CHANNEL))
+    assert model.active is True and model.name is None and model.created_at is None  # a field the server left out is None (the PHP SDK's hydration is as tolerant)
 
 
 class Colour(StrEnum):

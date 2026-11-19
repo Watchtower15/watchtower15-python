@@ -32,10 +32,10 @@ class ServicesCreateBodyCollectors:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            all=_decode.optional(_decode.list_of(_decode.identity))(data.get("all")),
-            any=_decode.optional(_decode.list_of(_decode.identity))(data.get("any")),
-            selection=data.get("selection"),
-            servers=_decode.optional(_decode.list_of(_decode.identity))(data.get("servers")),
+            all=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(_decode.identity))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(_decode.identity))(data.get("servers")),
             _raw=dict(data),
         )
 

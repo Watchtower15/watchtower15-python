@@ -47,18 +47,18 @@ class ServersOsUpdatesPackagesItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersOsUpdatesPackagesItemAdvisoriesItem import ServersOsUpdatesPackagesItemAdvisoriesItem
         return cls(
-            advisories=_decode.list_of(ServersOsUpdatesPackagesItemAdvisoriesItem.from_dict)(data["advisories"]),
-            advisories_truncated=_decode.optional(_decode.identity)(data["advisories_truncated"]),
-            advisory=_decode.optional(_decode.identity)(data["advisory"]),
-            arch=data["arch"],
-            available_version=data["available_version"],
-            current_version=data["current_version"],
-            name=data["name"],
-            only_at_latest=_decode.optional(_decode.identity)(data["only_at_latest"]),
-            repository=_decode.optional(_decode.identity)(data["repository"]),
-            security=data["security"],
-            severity=_decode.optional(_decode.identity)(data["severity"]),
-            vendor_severity=_decode.optional(_decode.identity)(data["vendor_severity"]),
+            advisories=_decode.lenient(_decode.list_of(ServersOsUpdatesPackagesItemAdvisoriesItem.from_dict))(data.get("advisories")),
+            advisories_truncated=_decode.identity(data.get("advisories_truncated")),
+            advisory=_decode.identity(data.get("advisory")),
+            arch=_decode.identity(data.get("arch")),
+            available_version=_decode.identity(data.get("available_version")),
+            current_version=_decode.identity(data.get("current_version")),
+            name=_decode.identity(data.get("name")),
+            only_at_latest=_decode.identity(data.get("only_at_latest")),
+            repository=_decode.identity(data.get("repository")),
+            security=_decode.identity(data.get("security")),
+            severity=_decode.identity(data.get("severity")),
+            vendor_severity=_decode.identity(data.get("vendor_severity")),
             _raw=dict(data),
         )
 

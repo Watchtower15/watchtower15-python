@@ -26,8 +26,8 @@ class TagGroupsCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            service_type=_decode.optional(_decode.identity)(data.get("service_type")),
+            name=_decode.identity(data.get("name")),
+            service_type=_decode.identity(data.get("service_type")),
             _raw=dict(data),
         )
 

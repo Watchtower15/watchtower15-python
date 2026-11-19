@@ -26,8 +26,8 @@ class AuditActionsListItemCategory:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            slug=data["slug"],
+            name=_decode.identity(data.get("name")),
+            slug=_decode.identity(data.get("slug")),
             _raw=dict(data),
         )
 

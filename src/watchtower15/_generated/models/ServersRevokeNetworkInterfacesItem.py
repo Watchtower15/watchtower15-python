@@ -29,10 +29,10 @@ class ServersRevokeNetworkInterfacesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            interface_name=data["interface_name"],
-            ipv4_address=_decode.optional(_decode.identity)(data["ipv4_address"]),
-            ipv6_address=_decode.optional(_decode.identity)(data["ipv6_address"]),
-            is_up=data["is_up"],
+            interface_name=_decode.identity(data.get("interface_name")),
+            ipv4_address=_decode.identity(data.get("ipv4_address")),
+            ipv6_address=_decode.identity(data.get("ipv6_address")),
+            is_up=_decode.identity(data.get("is_up")),
             _raw=dict(data),
         )
 

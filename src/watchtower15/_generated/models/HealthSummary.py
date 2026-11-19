@@ -45,12 +45,12 @@ class HealthSummary:
         from watchtower15._generated.models.HealthSummaryServers import HealthSummaryServers
         from watchtower15._generated.models.HealthSummaryServices import HealthSummaryServices
         return cls(
-            domains=HealthSummaryDomains.from_dict(data["domains"]),
-            generated_at=_decode.instant(data["generated_at"]),
-            log_sources=HealthSummaryLogSources.from_dict(data["log_sources"]),
-            scans=HealthSummaryScans.from_dict(data["scans"]),
-            servers=HealthSummaryServers.from_dict(data["servers"]),
-            services=HealthSummaryServices.from_dict(data["services"]),
+            domains=_decode.lenient(HealthSummaryDomains.from_dict)(data.get("domains")),
+            generated_at=_decode.lenient(_decode.instant)(data.get("generated_at")),
+            log_sources=_decode.lenient(HealthSummaryLogSources.from_dict)(data.get("log_sources")),
+            scans=_decode.lenient(HealthSummaryScans.from_dict)(data.get("scans")),
+            servers=_decode.lenient(HealthSummaryServers.from_dict)(data.get("servers")),
+            services=_decode.lenient(HealthSummaryServices.from_dict)(data.get("services")),
             _raw=dict(data),
         )
 

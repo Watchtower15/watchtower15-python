@@ -33,9 +33,9 @@ class ServersProcessesMeta:
         from watchtower15._generated.models.ServersProcessesMetaOther import ServersProcessesMetaOther
         from watchtower15._generated.models.ServersProcessesMetaServer import ServersProcessesMetaServer
         return cls(
-            other=_decode.optional(ServersProcessesMetaOther.from_dict)(data["other"]),
-            sampled_at=_decode.optional(_decode.instant)(data["sampled_at"]),
-            server=ServersProcessesMetaServer.from_dict(data["server"]),
+            other=_decode.lenient(ServersProcessesMetaOther.from_dict)(data.get("other")),
+            sampled_at=_decode.lenient(_decode.instant)(data.get("sampled_at")),
+            server=_decode.lenient(ServersProcessesMetaServer.from_dict)(data.get("server")),
             _raw=dict(data),
         )
 

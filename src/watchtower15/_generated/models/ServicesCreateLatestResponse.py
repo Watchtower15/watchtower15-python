@@ -39,14 +39,14 @@ class ServicesCreateLatestResponse:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            body_match=_decode.optional(_decode.identity)(data["body_match"]),
-            checked_at=_decode.optional(_decode.instant)(data["checked_at"]),
-            content_type=_decode.optional(_decode.identity)(data["content_type"]),
-            error_message=_decode.optional(_decode.identity)(data["error_message"]),
-            http_status_code=_decode.optional(_decode.identity)(data["http_status_code"]),
-            is_up=_decode.optional(_decode.identity)(data["is_up"]),
-            response_time_ms=_decode.optional(_decode.identity)(data["response_time_ms"]),
-            status_match=_decode.optional(_decode.identity)(data["status_match"]),
+            body_match=_decode.identity(data.get("body_match")),
+            checked_at=_decode.lenient(_decode.instant)(data.get("checked_at")),
+            content_type=_decode.identity(data.get("content_type")),
+            error_message=_decode.identity(data.get("error_message")),
+            http_status_code=_decode.identity(data.get("http_status_code")),
+            is_up=_decode.identity(data.get("is_up")),
+            response_time_ms=_decode.identity(data.get("response_time_ms")),
+            status_match=_decode.identity(data.get("status_match")),
             _raw=dict(data),
         )
 

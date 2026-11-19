@@ -30,10 +30,10 @@ class DatabasesStorageProjections:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            days_180=_decode.optional(_decode.identity)(data["days_180"]),
-            days_30=_decode.optional(_decode.identity)(data["days_30"]),
-            days_365=_decode.optional(_decode.identity)(data["days_365"]),
-            days_90=_decode.optional(_decode.identity)(data["days_90"]),
+            days_180=_decode.identity(data.get("days_180")),
+            days_30=_decode.identity(data.get("days_30")),
+            days_365=_decode.identity(data.get("days_365")),
+            days_90=_decode.identity(data.get("days_90")),
             _raw=dict(data),
         )
 

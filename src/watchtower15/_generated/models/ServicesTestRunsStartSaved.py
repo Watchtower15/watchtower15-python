@@ -41,13 +41,13 @@ class ServicesTestRunsStartSaved:
         from watchtower15._generated.models.ServicesTestRunsStartSavedCollector import ServicesTestRunsStartSavedCollector
         from watchtower15._generated.models.ServicesTestRunsStartSavedResult import ServicesTestRunsStartSavedResult
         return cls(
-            collector=_decode.optional(ServicesTestRunsStartSavedCollector.from_dict)(data["collector"]),
-            completed_at=_decode.optional(_decode.instant)(data["completed_at"]),
-            picked_up_at=_decode.optional(_decode.instant)(data["picked_up_at"]),
-            requested_at=_decode.optional(_decode.instant)(data["requested_at"]),
-            result=ServicesTestRunsStartSavedResult.from_dict(data["result"]),
-            status=data["status"],
-            uuid=data["uuid"],
+            collector=_decode.lenient(ServicesTestRunsStartSavedCollector.from_dict)(data.get("collector")),
+            completed_at=_decode.lenient(_decode.instant)(data.get("completed_at")),
+            picked_up_at=_decode.lenient(_decode.instant)(data.get("picked_up_at")),
+            requested_at=_decode.lenient(_decode.instant)(data.get("requested_at")),
+            result=_decode.lenient(ServicesTestRunsStartSavedResult.from_dict)(data.get("result")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

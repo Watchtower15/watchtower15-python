@@ -37,12 +37,12 @@ class ServersOsUpdatesHost:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersOsUpdatesHostSecurityByLevel import ServersOsUpdatesHostSecurityByLevel
         return cls(
-            packages_truncated=data["packages_truncated"],
-            security_by_level=_decode.optional(ServersOsUpdatesHostSecurityByLevel.from_dict)(data["security_by_level"]),
-            security_pending_since=_decode.optional(_decode.instant)(data["security_pending_since"]),
-            security_published=_decode.optional(_decode.identity)(data["security_published"]),
-            updates_security=_decode.optional(_decode.identity)(data["updates_security"]),
-            updates_total=_decode.optional(_decode.identity)(data["updates_total"]),
+            packages_truncated=_decode.identity(data.get("packages_truncated")),
+            security_by_level=_decode.lenient(ServersOsUpdatesHostSecurityByLevel.from_dict)(data.get("security_by_level")),
+            security_pending_since=_decode.lenient(_decode.instant)(data.get("security_pending_since")),
+            security_published=_decode.identity(data.get("security_published")),
+            updates_security=_decode.identity(data.get("updates_security")),
+            updates_total=_decode.identity(data.get("updates_total")),
             _raw=dict(data),
         )
 

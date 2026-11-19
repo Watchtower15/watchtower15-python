@@ -41,16 +41,16 @@ class MetricSourcesUpdateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            apply_tags_to_metrics=_decode.optional(_decode.identity)(data.get("apply_tags_to_metrics")),
-            description=_decode.optional(_decode.identity)(data.get("description")),
-            linked_server_all_tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_all_tag_uuids")),
-            linked_server_any_tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_any_tag_uuids")),
-            linked_server_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_uuids")),
-            max_requests_per_minute=_decode.optional(_decode.identity)(data.get("max_requests_per_minute")),
-            name=_decode.optional(_decode.identity)(data.get("name")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("tag_uuids")),
-            tags_before_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("tags_before_uuids")),
+            active=_decode.identity(data.get("active")),
+            apply_tags_to_metrics=_decode.identity(data.get("apply_tags_to_metrics")),
+            description=_decode.identity(data.get("description")),
+            linked_server_all_tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_all_tag_uuids")),
+            linked_server_any_tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_any_tag_uuids")),
+            linked_server_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_uuids")),
+            max_requests_per_minute=_decode.identity(data.get("max_requests_per_minute")),
+            name=_decode.identity(data.get("name")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("tag_uuids")),
+            tags_before_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("tags_before_uuids")),
             _raw=dict(data),
         )
 

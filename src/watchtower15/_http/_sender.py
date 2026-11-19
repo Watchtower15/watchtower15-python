@@ -132,7 +132,8 @@ class SenderCore:
         """Resolve the call's bounds (held to the client's, RET-10), check the credential is configured (a callable is called now, and its refusal raised) and build the request."""
         opts: Mapping[str, Any] = options if options is not None else {}
         timeout = check_timeout(opts["timeout"], "request_options timeout") if "timeout" in opts else self.options.timeout
-        connect_timeout = check_connect_timeout(opts["connect_timeout"], timeout, "request_options connect_timeout") if "connect_timeout" in opts else self.options.connect_timeout
+        # a per-call `timeout` below the client's connect timeout lowers it with it; only an explicit `connect_timeout` above the timeout is refused
+        connect_timeout = check_connect_timeout(opts["connect_timeout"], timeout, "request_options connect_timeout") if "connect_timeout" in opts else min(self.options.connect_timeout, timeout)
         if connect_timeout > timeout:
             raise ConfigurationError("The request option `connect_timeout` must not exceed the timeout that applies.")
         max_retries = check_max_retries(opts["max_retries"], "request_options max_retries") if "max_retries" in opts else self.options.max_retries

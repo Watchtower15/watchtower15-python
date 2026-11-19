@@ -42,12 +42,12 @@ class DatabasesQueries:
         from watchtower15._generated.models.DatabasesQueriesTotals import DatabasesQueriesTotals
         from watchtower15._generated.models.DatabasesQueriesWindow import DatabasesQueriesWindow
         return cls(
-            available=data["available"],
-            other=_decode.optional(DatabasesQueriesOther.from_dict)(data["other"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            statements=_decode.list_of(DatabasesQueriesStatementsItem.from_dict)(data["statements"]),
-            totals=_decode.optional(DatabasesQueriesTotals.from_dict)(data["totals"]),
-            window=DatabasesQueriesWindow.from_dict(data["window"]),
+            available=_decode.identity(data.get("available")),
+            other=_decode.lenient(DatabasesQueriesOther.from_dict)(data.get("other")),
+            reason=_decode.identity(data.get("reason")),
+            statements=_decode.lenient(_decode.list_of(DatabasesQueriesStatementsItem.from_dict))(data.get("statements")),
+            totals=_decode.lenient(DatabasesQueriesTotals.from_dict)(data.get("totals")),
+            window=_decode.lenient(DatabasesQueriesWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

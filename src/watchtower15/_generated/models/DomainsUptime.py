@@ -30,8 +30,8 @@ class DomainsUptime:
         from watchtower15._generated.models.DomainsUptimeBucketsItem import DomainsUptimeBucketsItem
         from watchtower15._generated.models.DomainsUptimeEndpointsItem import DomainsUptimeEndpointsItem
         return cls(
-            buckets=_decode.optional(_decode.list_of(DomainsUptimeBucketsItem.from_dict))(data.get("buckets")),
-            endpoints=_decode.list_of(DomainsUptimeEndpointsItem.from_dict)(data["endpoints"]),
+            buckets=_decode.lenient(_decode.list_of(DomainsUptimeBucketsItem.from_dict))(data.get("buckets")),
+            endpoints=_decode.lenient(_decode.list_of(DomainsUptimeEndpointsItem.from_dict))(data.get("endpoints")),
             _raw=dict(data),
         )
 

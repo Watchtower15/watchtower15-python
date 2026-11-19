@@ -30,10 +30,10 @@ class ServicesImportBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            operation=_decode.optional(_decode.identity)(data.get("operation")),
-            source=data["source"],
-            source_text=data["source_text"],
-            url=data.get("url"),
+            operation=_decode.identity(data.get("operation")),
+            source=_decode.identity(data.get("source")),
+            source_text=_decode.identity(data.get("source_text")),
+            url=_decode.identity(data.get("url")),
             _raw=dict(data),
         )
 

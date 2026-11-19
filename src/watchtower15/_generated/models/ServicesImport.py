@@ -31,9 +31,9 @@ class ServicesImport:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesImportParametersNeededItem import ServicesImportParametersNeededItem
         return cls(
-            parameters_needed=_decode.list_of(ServicesImportParametersNeededItem.from_dict)(data["parameters_needed"]),
-            step=_decode.dict_of(_decode.identity)(data["step"]),
-            unread_flags=_decode.list_of(_decode.identity)(data["unread_flags"]),
+            parameters_needed=_decode.lenient(_decode.list_of(ServicesImportParametersNeededItem.from_dict))(data.get("parameters_needed")),
+            step=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("step")),
+            unread_flags=_decode.lenient(_decode.list_of(_decode.identity))(data.get("unread_flags")),
             _raw=dict(data),
         )
 

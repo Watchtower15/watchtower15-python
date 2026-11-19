@@ -31,10 +31,10 @@ class ServersOsUpdatesReboot:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            package_count=data["package_count"],
-            required=_decode.optional(_decode.identity)(data["required"]),
-            since=_decode.optional(_decode.instant)(data["since"]),
-            source=_decode.optional(_decode.identity)(data["source"]),
+            package_count=_decode.identity(data.get("package_count")),
+            required=_decode.identity(data.get("required")),
+            since=_decode.lenient(_decode.instant)(data.get("since")),
+            source=_decode.identity(data.get("source")),
             _raw=dict(data),
         )
 

@@ -40,12 +40,12 @@ class OrganisationView:
         from watchtower15._generated.models.OrganisationViewBilling import OrganisationViewBilling
         from watchtower15._generated.models.OrganisationViewLimits import OrganisationViewLimits
         return cls(
-            account_type=data["account_type"],
-            billing=_decode.optional(OrganisationViewBilling.from_dict)(data["billing"]),
-            courtesy_until=_decode.optional(_decode.instant)(data["courtesy_until"]),
-            limits=OrganisationViewLimits.from_dict(data["limits"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            account_type=_decode.identity(data.get("account_type")),
+            billing=_decode.lenient(OrganisationViewBilling.from_dict)(data.get("billing")),
+            courtesy_until=_decode.lenient(_decode.instant)(data.get("courtesy_until")),
+            limits=_decode.lenient(OrganisationViewLimits.from_dict)(data.get("limits")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

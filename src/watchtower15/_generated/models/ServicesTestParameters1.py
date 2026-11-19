@@ -32,10 +32,10 @@ class ServicesTestParameters1:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesTestParameters1ResultsItem import ServicesTestParameters1ResultsItem
         return cls(
-            completed_at=_decode.optional(_decode.instant)(data["completed_at"]),
-            requested_at=_decode.optional(_decode.instant)(data["requested_at"]),
-            results=_decode.list_of(ServicesTestParameters1ResultsItem.from_dict)(data["results"]),
-            status=data["status"],
+            completed_at=_decode.lenient(_decode.instant)(data.get("completed_at")),
+            requested_at=_decode.lenient(_decode.instant)(data.get("requested_at")),
+            results=_decode.lenient(_decode.list_of(ServicesTestParameters1ResultsItem.from_dict))(data.get("results")),
+            status=_decode.identity(data.get("status")),
             _raw=dict(data),
         )
 

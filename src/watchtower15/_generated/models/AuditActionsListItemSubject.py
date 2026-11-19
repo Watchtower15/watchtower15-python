@@ -30,10 +30,10 @@ class AuditActionsListItemSubject:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            deleted=data["deleted"],
-            name=_decode.optional(_decode.identity)(data["name"]),
-            type=data["type"],
-            uuid=data["uuid"],
+            deleted=_decode.identity(data.get("deleted")),
+            name=_decode.identity(data.get("name")),
+            type=_decode.identity(data.get("type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

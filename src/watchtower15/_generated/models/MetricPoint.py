@@ -36,11 +36,11 @@ class MetricPoint:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            metric=data.get("metric"),
-            metric_type=data.get("metric_type"),
-            metric_uuid=data.get("metric_uuid"),
-            recorded_at=data.get("recorded_at"),
-            value=data["value"],
+            metric=_decode.identity(data.get("metric")),
+            metric_type=_decode.identity(data.get("metric_type")),
+            metric_uuid=_decode.identity(data.get("metric_uuid")),
+            recorded_at=_decode.identity(data.get("recorded_at")),
+            value=_decode.identity(data.get("value")),
             _raw=dict(data),
         )
 

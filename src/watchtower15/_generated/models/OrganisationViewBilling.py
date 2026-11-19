@@ -26,8 +26,8 @@ class OrganisationViewBilling:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            currency=data["currency"],
-            emails=_decode.list_of(_decode.identity)(data["emails"]),
+            currency=_decode.identity(data.get("currency")),
+            emails=_decode.lenient(_decode.list_of(_decode.identity))(data.get("emails")),
             _raw=dict(data),
         )
 

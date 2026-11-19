@@ -23,7 +23,7 @@ class ServicesDuplicateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=_decode.optional(_decode.identity)(data.get("name")),
+            name=_decode.identity(data.get("name")),
             _raw=dict(data),
         )
 

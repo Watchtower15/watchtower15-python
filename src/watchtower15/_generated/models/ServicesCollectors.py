@@ -36,12 +36,12 @@ class ServicesCollectors:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesCollectorsCollectorsItem import ServicesCollectorsCollectorsItem
         return cls(
-            collector_status=data["collector_status"],
-            collector_status_reason=_decode.optional(_decode.identity)(data["collector_status_reason"]),
-            collectors=_decode.list_of(ServicesCollectorsCollectorsItem.from_dict)(data["collectors"]),
-            member_limit=_decode.optional(_decode.identity)(data["member_limit"]),
-            pool_mode=data["pool_mode"],
-            quorum_n=_decode.optional(_decode.identity)(data["quorum_n"]),
+            collector_status=_decode.identity(data.get("collector_status")),
+            collector_status_reason=_decode.identity(data.get("collector_status_reason")),
+            collectors=_decode.lenient(_decode.list_of(ServicesCollectorsCollectorsItem.from_dict))(data.get("collectors")),
+            member_limit=_decode.identity(data.get("member_limit")),
+            pool_mode=_decode.identity(data.get("pool_mode")),
+            quorum_n=_decode.identity(data.get("quorum_n")),
             _raw=dict(data),
         )
 

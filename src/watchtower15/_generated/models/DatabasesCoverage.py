@@ -38,12 +38,12 @@ class DatabasesCoverage:
         from watchtower15._generated.models.DatabasesCoverageBandsItem import DatabasesCoverageBandsItem
         from watchtower15._generated.models.DatabasesCoverageWindow import DatabasesCoverageWindow
         return cls(
-            available=data["available"],
-            bands=_decode.list_of(DatabasesCoverageBandsItem.from_dict)(data["bands"]),
-            covered_minutes=data["covered_minutes"],
-            expected_minutes=data["expected_minutes"],
-            share=_decode.optional(_decode.identity)(data["share"]),
-            window=DatabasesCoverageWindow.from_dict(data["window"]),
+            available=_decode.identity(data.get("available")),
+            bands=_decode.lenient(_decode.list_of(DatabasesCoverageBandsItem.from_dict))(data.get("bands")),
+            covered_minutes=_decode.identity(data.get("covered_minutes")),
+            expected_minutes=_decode.identity(data.get("expected_minutes")),
+            share=_decode.identity(data.get("share")),
+            window=_decode.lenient(DatabasesCoverageWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

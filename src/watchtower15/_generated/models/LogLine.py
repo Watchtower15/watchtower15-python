@@ -35,12 +35,12 @@ class LogLine:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            log_level=data.get("log_level"),
-            log_source=data.get("log_source"),
-            logged_at=data.get("logged_at"),
-            message=data["message"],
-            raw_line=data.get("raw_line"),
-            stream_name=data.get("stream_name"),
+            log_level=_decode.identity(data.get("log_level")),
+            log_source=_decode.identity(data.get("log_source")),
+            logged_at=_decode.identity(data.get("logged_at")),
+            message=_decode.identity(data.get("message")),
+            raw_line=_decode.identity(data.get("raw_line")),
+            stream_name=_decode.identity(data.get("stream_name")),
             _raw=dict(data),
         )
 

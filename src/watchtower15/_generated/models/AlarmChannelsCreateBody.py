@@ -30,10 +30,10 @@ class AlarmChannelsCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            name=data["name"],
-            type=data["type"],
-            webhook_url=data["webhook_url"],
+            active=_decode.identity(data.get("active")),
+            name=_decode.identity(data.get("name")),
+            type=_decode.identity(data.get("type")),
+            webhook_url=_decode.identity(data.get("webhook_url")),
             _raw=dict(data),
         )
 

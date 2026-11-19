@@ -25,8 +25,8 @@ class TagsCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
-            tag_group_uuid=data["tag_group_uuid"],
+            name=_decode.identity(data.get("name")),
+            tag_group_uuid=_decode.identity(data.get("tag_group_uuid")),
             _raw=dict(data),
         )
 

@@ -26,7 +26,7 @@ class DatabasesCapabilities:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DatabasesCapabilitiesLayersItem import DatabasesCapabilitiesLayersItem
         return cls(
-            layers=_decode.list_of(DatabasesCapabilitiesLayersItem.from_dict)(data["layers"]),
+            layers=_decode.lenient(_decode.list_of(DatabasesCapabilitiesLayersItem.from_dict))(data.get("layers")),
             _raw=dict(data),
         )
 

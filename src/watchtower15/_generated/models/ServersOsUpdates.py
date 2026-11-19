@@ -61,19 +61,19 @@ class ServersOsUpdates:
         from watchtower15._generated.models.ServersOsUpdatesRecheck import ServersOsUpdatesRecheck
         from watchtower15._generated.models.ServersOsUpdatesReleaseLocked import ServersOsUpdatesReleaseLocked
         return cls(
-            at_latest=_decode.optional(ServersOsUpdatesAtLatest.from_dict)(data["at_latest"]),
-            host=_decode.optional(ServersOsUpdatesHost.from_dict)(data["host"]),
-            kernel=_decode.optional(ServersOsUpdatesKernel.from_dict)(data["kernel"]),
-            metadata_refreshed_at=_decode.optional(_decode.instant)(data["metadata_refreshed_at"]),
-            observed_at=_decode.optional(_decode.instant)(data["observed_at"]),
-            package_manager=_decode.optional(_decode.identity)(data["package_manager"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            reboot=_decode.optional(ServersOsUpdatesReboot.from_dict)(data["reboot"]),
-            recheck=ServersOsUpdatesRecheck.from_dict(data["recheck"]),
-            release_locked=_decode.optional(ServersOsUpdatesReleaseLocked.from_dict)(data["release_locked"]),
-            reported_at=_decode.optional(_decode.instant)(data["reported_at"]),
-            stale=_decode.optional(_decode.identity)(data["stale"]),
-            status=data["status"],
+            at_latest=_decode.lenient(ServersOsUpdatesAtLatest.from_dict)(data.get("at_latest")),
+            host=_decode.lenient(ServersOsUpdatesHost.from_dict)(data.get("host")),
+            kernel=_decode.lenient(ServersOsUpdatesKernel.from_dict)(data.get("kernel")),
+            metadata_refreshed_at=_decode.lenient(_decode.instant)(data.get("metadata_refreshed_at")),
+            observed_at=_decode.lenient(_decode.instant)(data.get("observed_at")),
+            package_manager=_decode.identity(data.get("package_manager")),
+            reason=_decode.identity(data.get("reason")),
+            reboot=_decode.lenient(ServersOsUpdatesReboot.from_dict)(data.get("reboot")),
+            recheck=_decode.lenient(ServersOsUpdatesRecheck.from_dict)(data.get("recheck")),
+            release_locked=_decode.lenient(ServersOsUpdatesReleaseLocked.from_dict)(data.get("release_locked")),
+            reported_at=_decode.lenient(_decode.instant)(data.get("reported_at")),
+            stale=_decode.identity(data.get("stale")),
+            status=_decode.identity(data.get("status")),
             _raw=dict(data),
         )
 

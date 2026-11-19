@@ -40,14 +40,14 @@ class DatabasesCollectorsCollectorsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DatabasesCollectorsCollectorsItemServer import DatabasesCollectorsCollectorsItemServer
         return cls(
-            eligible=data["eligible"],
-            excluded_because=_decode.optional(_decode.identity)(data["excluded_because"]),
-            last_probe_at=_decode.optional(_decode.instant)(data["last_probe_at"]),
-            last_probe_ok=_decode.optional(_decode.identity)(data["last_probe_ok"]),
-            last_probe_reason=_decode.optional(_decode.identity)(data["last_probe_reason"]),
-            probe_pending=data["probe_pending"],
-            role=data["role"],
-            server=_decode.optional(DatabasesCollectorsCollectorsItemServer.from_dict)(data["server"]),
+            eligible=_decode.identity(data.get("eligible")),
+            excluded_because=_decode.identity(data.get("excluded_because")),
+            last_probe_at=_decode.lenient(_decode.instant)(data.get("last_probe_at")),
+            last_probe_ok=_decode.identity(data.get("last_probe_ok")),
+            last_probe_reason=_decode.identity(data.get("last_probe_reason")),
+            probe_pending=_decode.identity(data.get("probe_pending")),
+            role=_decode.identity(data.get("role")),
+            server=_decode.lenient(DatabasesCollectorsCollectorsItemServer.from_dict)(data.get("server")),
             _raw=dict(data),
         )
 

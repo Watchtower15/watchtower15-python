@@ -34,12 +34,12 @@ class DatabasesCollectorHistoryItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            action=data["action"],
-            at=_decode.instant(data["at"]),
-            epoch=_decode.optional(_decode.identity)(data["epoch"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            role=_decode.optional(_decode.identity)(data["role"]),
-            server_uuid=_decode.optional(_decode.identity)(data["server_uuid"]),
+            action=_decode.identity(data.get("action")),
+            at=_decode.lenient(_decode.instant)(data.get("at")),
+            epoch=_decode.identity(data.get("epoch")),
+            reason=_decode.identity(data.get("reason")),
+            role=_decode.identity(data.get("role")),
+            server_uuid=_decode.identity(data.get("server_uuid")),
             _raw=dict(data),
         )
 

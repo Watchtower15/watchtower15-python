@@ -27,9 +27,9 @@ class AlarmChannelsUpdateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            name=_decode.optional(_decode.identity)(data.get("name")),
-            webhook_url=_decode.optional(_decode.identity)(data.get("webhook_url")),
+            active=_decode.identity(data.get("active")),
+            name=_decode.identity(data.get("name")),
+            webhook_url=_decode.identity(data.get("webhook_url")),
             _raw=dict(data),
         )
 

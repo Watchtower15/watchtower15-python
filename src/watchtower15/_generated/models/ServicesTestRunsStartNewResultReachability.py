@@ -30,10 +30,10 @@ class ServicesTestRunsStartNewResultReachability:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            error_message=_decode.optional(_decode.identity)(data["error_message"]),
-            is_reachable=_decode.optional(_decode.identity)(data["is_reachable"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            response_time_ms=_decode.optional(_decode.identity)(data["response_time_ms"]),
+            error_message=_decode.identity(data.get("error_message")),
+            is_reachable=_decode.identity(data.get("is_reachable")),
+            reason=_decode.identity(data.get("reason")),
+            response_time_ms=_decode.identity(data.get("response_time_ms")),
             _raw=dict(data),
         )
 

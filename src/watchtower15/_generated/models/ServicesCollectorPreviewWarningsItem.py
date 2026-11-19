@@ -25,8 +25,8 @@ class ServicesCollectorPreviewWarningsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            code=data["code"],
-            message=data["message"],
+            code=_decode.identity(data.get("code")),
+            message=_decode.identity(data.get("message")),
             _raw=dict(data),
         )
 

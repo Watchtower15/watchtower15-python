@@ -26,8 +26,8 @@ class MetricSourcesMetricsListLimits:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            max_metrics=data["max_metrics"],
-            used=data["used"],
+            max_metrics=_decode.identity(data.get("max_metrics")),
+            used=_decode.identity(data.get("used")),
             _raw=dict(data),
         )
 

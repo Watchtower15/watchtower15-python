@@ -28,8 +28,8 @@ class MetricSourcesSeriesMeta:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesSeriesMetaWindow import MetricSourcesSeriesMetaWindow
         return cls(
-            step_seconds=data["step_seconds"],
-            window=MetricSourcesSeriesMetaWindow.from_dict(data["window"]),
+            step_seconds=_decode.identity(data.get("step_seconds")),
+            window=_decode.lenient(MetricSourcesSeriesMetaWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

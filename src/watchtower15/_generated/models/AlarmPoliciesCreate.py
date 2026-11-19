@@ -42,15 +42,15 @@ class AlarmPoliciesCreate:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.AlarmPoliciesCreateNotifiesItem import AlarmPoliciesCreateNotifiesItem
         return cls(
-            all_channels=data["all_channels"],
-            all_groups=data["all_groups"],
-            all_groups_channels=_decode.list_of(_decode.identity)(data["all_groups_channels"]),
-            all_users=data["all_users"],
-            all_users_channels=_decode.list_of(_decode.identity)(data["all_users_channels"]),
-            default=data["default"],
-            name=data["name"],
-            notifies=_decode.list_of(AlarmPoliciesCreateNotifiesItem.from_dict)(data["notifies"]),
-            uuid=data["uuid"],
+            all_channels=_decode.identity(data.get("all_channels")),
+            all_groups=_decode.identity(data.get("all_groups")),
+            all_groups_channels=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all_groups_channels")),
+            all_users=_decode.identity(data.get("all_users")),
+            all_users_channels=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all_users_channels")),
+            default=_decode.identity(data.get("default")),
+            name=_decode.identity(data.get("name")),
+            notifies=_decode.lenient(_decode.list_of(AlarmPoliciesCreateNotifiesItem.from_dict))(data.get("notifies")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

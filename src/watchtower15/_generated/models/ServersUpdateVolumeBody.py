@@ -25,8 +25,8 @@ class ServersUpdateVolumeBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            monitored=_decode.optional(_decode.identity)(data.get("monitored")),
-            reset_override=_decode.optional(_decode.identity)(data.get("reset_override")),
+            monitored=_decode.identity(data.get("monitored")),
+            reset_override=_decode.identity(data.get("reset_override")),
             _raw=dict(data),
         )
 

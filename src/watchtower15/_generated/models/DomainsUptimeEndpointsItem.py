@@ -31,11 +31,11 @@ class DomainsUptimeEndpointsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            checks_30d=data["checks_30d"],
-            endpoint=data["endpoint"],
-            uptime_24h_percent=_decode.optional(_decode.identity)(data["uptime_24h_percent"]),
-            uptime_30d_percent=_decode.optional(_decode.identity)(data["uptime_30d_percent"]),
-            uptime_7d_percent=_decode.optional(_decode.identity)(data["uptime_7d_percent"]),
+            checks_30d=_decode.identity(data.get("checks_30d")),
+            endpoint=_decode.identity(data.get("endpoint")),
+            uptime_24h_percent=_decode.identity(data.get("uptime_24h_percent")),
+            uptime_30d_percent=_decode.identity(data.get("uptime_30d_percent")),
+            uptime_7d_percent=_decode.identity(data.get("uptime_7d_percent")),
             _raw=dict(data),
         )
 

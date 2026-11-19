@@ -30,10 +30,10 @@ class DatabasesCoverageBandsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            cause=data["cause"],
-            from_=_decode.instant(data["from"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            to=_decode.instant(data["to"]),
+            cause=_decode.identity(data.get("cause")),
+            from_=_decode.lenient(_decode.instant)(data.get("from")),
+            reason=_decode.identity(data.get("reason")),
+            to=_decode.lenient(_decode.instant)(data.get("to")),
             _raw=dict(data),
         )
 

@@ -30,9 +30,9 @@ class TagsUpdate:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.TagsUpdateGroup import TagsUpdateGroup
         return cls(
-            group=TagsUpdateGroup.from_dict(data["group"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            group=_decode.lenient(TagsUpdateGroup.from_dict)(data.get("group")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

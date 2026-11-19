@@ -34,9 +34,9 @@ class MeView:
         from watchtower15._generated.models.MeViewOrganisation import MeViewOrganisation
         from watchtower15._generated.models.MeViewUser import MeViewUser
         return cls(
-            key=MeViewKey.from_dict(data["key"]),
-            organisation=MeViewOrganisation.from_dict(data["organisation"]),
-            user=MeViewUser.from_dict(data["user"]),
+            key=_decode.lenient(MeViewKey.from_dict)(data.get("key")),
+            organisation=_decode.lenient(MeViewOrganisation.from_dict)(data.get("organisation")),
+            user=_decode.lenient(MeViewUser.from_dict)(data.get("user")),
             _raw=dict(data),
         )
 

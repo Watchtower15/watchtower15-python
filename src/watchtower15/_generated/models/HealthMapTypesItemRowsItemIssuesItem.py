@@ -32,11 +32,11 @@ class HealthMapTypesItemRowsItemIssuesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            acknowledged=data["acknowledged"],
-            name=data["name"],
-            severity=data["severity"],
-            since_at=_decode.optional(_decode.instant)(data["since_at"]),
-            subject=_decode.optional(_decode.identity)(data["subject"]),
+            acknowledged=_decode.identity(data.get("acknowledged")),
+            name=_decode.identity(data.get("name")),
+            severity=_decode.identity(data.get("severity")),
+            since_at=_decode.lenient(_decode.instant)(data.get("since_at")),
+            subject=_decode.identity(data.get("subject")),
             _raw=dict(data),
         )
 

@@ -29,10 +29,10 @@ class ServersOsUpdatesPackagesItemAdvisoriesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            cve_ids=_decode.list_of(_decode.identity)(data["cve_ids"]),
-            cve_ids_truncated=data["cve_ids_truncated"],
-            id=data["id"],
-            severity=data["severity"],
+            cve_ids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("cve_ids")),
+            cve_ids_truncated=_decode.identity(data.get("cve_ids_truncated")),
+            id=_decode.identity(data.get("id")),
+            severity=_decode.identity(data.get("severity")),
             _raw=dict(data),
         )
 

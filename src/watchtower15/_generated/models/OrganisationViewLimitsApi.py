@@ -30,9 +30,9 @@ class OrganisationViewLimitsApi:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.OrganisationViewLimitsApiPerDay import OrganisationViewLimitsApiPerDay
         return cls(
-            per_day=OrganisationViewLimitsApiPerDay.from_dict(data["per_day"]),
-            per_key_per_minute=data["per_key_per_minute"],
-            per_organisation_per_minute=data["per_organisation_per_minute"],
+            per_day=_decode.lenient(OrganisationViewLimitsApiPerDay.from_dict)(data.get("per_day")),
+            per_key_per_minute=_decode.identity(data.get("per_key_per_minute")),
+            per_organisation_per_minute=_decode.identity(data.get("per_organisation_per_minute")),
             _raw=dict(data),
         )
 

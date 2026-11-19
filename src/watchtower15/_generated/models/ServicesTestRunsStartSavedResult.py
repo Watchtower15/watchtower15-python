@@ -30,8 +30,8 @@ class ServicesTestRunsStartSavedResult:
         from watchtower15._generated.models.ServicesTestRunsStartSavedResultReachability import ServicesTestRunsStartSavedResultReachability
         from watchtower15._generated.models.ServicesTestRunsStartSavedResultResponse import ServicesTestRunsStartSavedResultResponse
         return cls(
-            reachability=_decode.optional(ServicesTestRunsStartSavedResultReachability.from_dict)(data["reachability"]),
-            response=_decode.optional(ServicesTestRunsStartSavedResultResponse.from_dict)(data["response"]),
+            reachability=_decode.lenient(ServicesTestRunsStartSavedResultReachability.from_dict)(data.get("reachability")),
+            response=_decode.lenient(ServicesTestRunsStartSavedResultResponse.from_dict)(data.get("response")),
             _raw=dict(data),
         )
 

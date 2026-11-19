@@ -49,17 +49,17 @@ class ServersLatest:
         from watchtower15._generated.models.ServersLatestAlarmSummary import ServersLatestAlarmSummary
         from watchtower15._generated.models.ServersLatestSample import ServersLatestSample
         return cls(
-            agent_last_seen_at=_decode.optional(_decode.instant)(data["agent_last_seen_at"]),
-            agent_status=data["agent_status"],
-            alarm_summary=ServersLatestAlarmSummary.from_dict(data["alarm_summary"]),
-            booted_at=_decode.optional(_decode.instant)(data["booted_at"]),
-            connectivity_state=_decode.optional(_decode.identity)(data["connectivity_state"]),
-            health_status=data["health_status"],
-            monitoring_health_status=data["monitoring_health_status"],
-            overall_health_status=data["overall_health_status"],
-            sample=_decode.optional(ServersLatestSample.from_dict)(data["sample"]),
-            security_health_status=data["security_health_status"],
-            uuid=data["uuid"],
+            agent_last_seen_at=_decode.lenient(_decode.instant)(data.get("agent_last_seen_at")),
+            agent_status=_decode.identity(data.get("agent_status")),
+            alarm_summary=_decode.lenient(ServersLatestAlarmSummary.from_dict)(data.get("alarm_summary")),
+            booted_at=_decode.lenient(_decode.instant)(data.get("booted_at")),
+            connectivity_state=_decode.identity(data.get("connectivity_state")),
+            health_status=_decode.identity(data.get("health_status")),
+            monitoring_health_status=_decode.identity(data.get("monitoring_health_status")),
+            overall_health_status=_decode.identity(data.get("overall_health_status")),
+            sample=_decode.lenient(ServersLatestSample.from_dict)(data.get("sample")),
+            security_health_status=_decode.identity(data.get("security_health_status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

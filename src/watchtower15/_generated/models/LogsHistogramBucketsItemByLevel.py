@@ -40,15 +40,15 @@ class LogsHistogramBucketsItemByLevel:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            alert=data["alert"],
-            critical=data["critical"],
-            debug=data["debug"],
-            emergency=data["emergency"],
-            error=data["error"],
-            info=data["info"],
-            notice=data["notice"],
-            unknown=data["unknown"],
-            warning=data["warning"],
+            alert=_decode.identity(data.get("alert")),
+            critical=_decode.identity(data.get("critical")),
+            debug=_decode.identity(data.get("debug")),
+            emergency=_decode.identity(data.get("emergency")),
+            error=_decode.identity(data.get("error")),
+            info=_decode.identity(data.get("info")),
+            notice=_decode.identity(data.get("notice")),
+            unknown=_decode.identity(data.get("unknown")),
+            warning=_decode.identity(data.get("warning")),
             _raw=dict(data),
         )
 

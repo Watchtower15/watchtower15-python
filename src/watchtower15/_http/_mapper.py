@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any, cast
@@ -154,6 +155,9 @@ def map_error(response: TransportResponse, api: str, operation: str, now: float,
     code = code_of(body)
     detail = body.get("detail") if isinstance(body.get("detail"), str) else (body.get("message") if isinstance(body.get("message"), str) else None)
     request_id = body.get("request_id") if isinstance(body.get("request_id"), str) and body.get("request_id") else (header_request_id or None)
+    if info is not None and info.request_id is None and request_id:
+        info = replace(info, request_id=request_id)  # the problem's own `request_id` is the answer's when no header carried one
+        common["response"] = info
     parts_list = [f"HTTP {status}"] + ([code] if code else []) + ([f"request {request_id}"] if request_id else [])
     message = f"WatchTower15 API: {detail or 'the request failed'} ({', '.join(parts_list)})"
     cls = _CLASSES[_kind(api, status, code)]

@@ -27,9 +27,9 @@ class ServerProfilesUpdateLogFilesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            path=_decode.optional(_decode.identity)(data["path"]),
-            source_type=data["source_type"],
-            uuid=data["uuid"],
+            path=_decode.identity(data.get("path")),
+            source_type=_decode.identity(data.get("source_type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

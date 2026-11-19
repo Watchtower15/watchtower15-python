@@ -27,8 +27,8 @@ class ServersPortsMeta:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            capped=data["capped"],
-            reported_at=_decode.optional(_decode.instant)(data["reported_at"]),
+            capped=_decode.identity(data.get("capped")),
+            reported_at=_decode.lenient(_decode.instant)(data.get("reported_at")),
             _raw=dict(data),
         )
 

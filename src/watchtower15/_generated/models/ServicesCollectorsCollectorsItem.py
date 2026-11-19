@@ -38,13 +38,13 @@ class ServicesCollectorsCollectorsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServicesCollectorsCollectorsItemServer import ServicesCollectorsCollectorsItemServer
         return cls(
-            eligible=data["eligible"],
-            excluded_because=_decode.optional(_decode.identity)(data["excluded_because"]),
-            last_check_at=_decode.optional(_decode.instant)(data["last_check_at"]),
-            last_check_ok=_decode.optional(_decode.identity)(data["last_check_ok"]),
-            last_check_reason=_decode.optional(_decode.identity)(data["last_check_reason"]),
-            role=data["role"],
-            server=ServicesCollectorsCollectorsItemServer.from_dict(data["server"]),
+            eligible=_decode.identity(data.get("eligible")),
+            excluded_because=_decode.identity(data.get("excluded_because")),
+            last_check_at=_decode.lenient(_decode.instant)(data.get("last_check_at")),
+            last_check_ok=_decode.identity(data.get("last_check_ok")),
+            last_check_reason=_decode.identity(data.get("last_check_reason")),
+            role=_decode.identity(data.get("role")),
+            server=_decode.lenient(ServicesCollectorsCollectorsItemServer.from_dict)(data.get("server")),
             _raw=dict(data),
         )
 

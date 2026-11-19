@@ -29,8 +29,8 @@ class DomainsViewDns:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DomainsViewDnsRecords import DomainsViewDnsRecords
         return cls(
-            checked_at=_decode.optional(_decode.instant)(data["checked_at"]),
-            records=DomainsViewDnsRecords.from_dict(data["records"]),
+            checked_at=_decode.lenient(_decode.instant)(data.get("checked_at")),
+            records=_decode.lenient(DomainsViewDnsRecords.from_dict)(data.get("records")),
             _raw=dict(data),
         )
 

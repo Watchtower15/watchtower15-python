@@ -31,10 +31,10 @@ class MeViewUser:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            account_type=data["account_type"],
-            email=data["email"],
-            name=data["name"],
-            uuid=data["uuid"],
+            account_type=_decode.identity(data.get("account_type")),
+            email=_decode.identity(data.get("email")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

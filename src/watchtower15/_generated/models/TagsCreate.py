@@ -30,9 +30,9 @@ class TagsCreate:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.TagsCreateGroup import TagsCreateGroup
         return cls(
-            group=TagsCreateGroup.from_dict(data["group"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            group=_decode.lenient(TagsCreateGroup.from_dict)(data.get("group")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

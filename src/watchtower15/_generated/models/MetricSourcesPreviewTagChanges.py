@@ -38,11 +38,11 @@ class MetricSourcesPreviewTagChanges:
         from watchtower15._generated.models.MetricSourcesPreviewTagChangesMetricsItem import MetricSourcesPreviewTagChangesMetricsItem
         from watchtower15._generated.models.MetricSourcesPreviewTagChangesRemovedItem import MetricSourcesPreviewTagChangesRemovedItem
         return cls(
-            added=_decode.list_of(MetricSourcesPreviewTagChangesAddedItem.from_dict)(data["added"]),
-            metrics=_decode.list_of(MetricSourcesPreviewTagChangesMetricsItem.from_dict)(data["metrics"]),
-            metrics_changing=data["metrics_changing"],
-            metrics_count=data["metrics_count"],
-            removed=_decode.list_of(MetricSourcesPreviewTagChangesRemovedItem.from_dict)(data["removed"]),
+            added=_decode.lenient(_decode.list_of(MetricSourcesPreviewTagChangesAddedItem.from_dict))(data.get("added")),
+            metrics=_decode.lenient(_decode.list_of(MetricSourcesPreviewTagChangesMetricsItem.from_dict))(data.get("metrics")),
+            metrics_changing=_decode.identity(data.get("metrics_changing")),
+            metrics_count=_decode.identity(data.get("metrics_count")),
+            removed=_decode.lenient(_decode.list_of(MetricSourcesPreviewTagChangesRemovedItem.from_dict))(data.get("removed")),
             _raw=dict(data),
         )
 

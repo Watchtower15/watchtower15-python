@@ -25,8 +25,8 @@ class LogsFacetsLevelsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            count=data["count"],
-            level=data["level"],
+            count=_decode.identity(data.get("count")),
+            level=_decode.identity(data.get("level")),
             _raw=dict(data),
         )
 

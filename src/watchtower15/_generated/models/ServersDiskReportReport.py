@@ -49,19 +49,19 @@ class ServersDiskReportReport:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            alarm_incident_uuid=_decode.optional(_decode.identity)(data["alarm_incident_uuid"]),
-            duration_ms=_decode.optional(_decode.identity)(data["duration_ms"]),
-            entry_count=_decode.optional(_decode.identity)(data["entry_count"]),
-            error=_decode.optional(_decode.identity)(data["error"]),
-            generated_at=_decode.optional(_decode.instant)(data["generated_at"]),
-            largest_bytes=_decode.optional(_decode.identity)(data["largest_bytes"]),
-            largest_path=_decode.optional(_decode.identity)(data["largest_path"]),
-            requested_at=_decode.optional(_decode.instant)(data["requested_at"]),
-            status=data["status"],
-            trigger=_decode.optional(_decode.identity)(data["trigger"]),
-            truncated=data["truncated"],
-            unaccounted_bytes=_decode.optional(_decode.identity)(data["unaccounted_bytes"]),
-            walked_bytes=_decode.optional(_decode.identity)(data["walked_bytes"]),
+            alarm_incident_uuid=_decode.identity(data.get("alarm_incident_uuid")),
+            duration_ms=_decode.identity(data.get("duration_ms")),
+            entry_count=_decode.identity(data.get("entry_count")),
+            error=_decode.identity(data.get("error")),
+            generated_at=_decode.lenient(_decode.instant)(data.get("generated_at")),
+            largest_bytes=_decode.identity(data.get("largest_bytes")),
+            largest_path=_decode.identity(data.get("largest_path")),
+            requested_at=_decode.lenient(_decode.instant)(data.get("requested_at")),
+            status=_decode.identity(data.get("status")),
+            trigger=_decode.identity(data.get("trigger")),
+            truncated=_decode.identity(data.get("truncated")),
+            unaccounted_bytes=_decode.identity(data.get("unaccounted_bytes")),
+            walked_bytes=_decode.identity(data.get("walked_bytes")),
             _raw=dict(data),
         )
 

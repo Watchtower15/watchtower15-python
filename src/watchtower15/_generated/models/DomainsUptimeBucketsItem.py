@@ -34,12 +34,12 @@ class DomainsUptimeBucketsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            bucket=_decode.instant(data["bucket"]),
-            http_non_www=_decode.optional(_decode.identity)(data.get("http_non_www")),
-            http_www=_decode.optional(_decode.identity)(data.get("http_www")),
-            https_non_www=_decode.optional(_decode.identity)(data.get("https_non_www")),
-            https_www=_decode.optional(_decode.identity)(data.get("https_www")),
-            total=data["total"],
+            bucket=_decode.lenient(_decode.instant)(data.get("bucket")),
+            http_non_www=_decode.identity(data.get("http_non_www")),
+            http_www=_decode.identity(data.get("http_www")),
+            https_non_www=_decode.identity(data.get("https_non_www")),
+            https_www=_decode.identity(data.get("https_www")),
+            total=_decode.identity(data.get("total")),
             _raw=dict(data),
         )
 

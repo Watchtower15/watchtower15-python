@@ -31,10 +31,10 @@ class ServerProfilesCreateBodyLogFoldersItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            extensions=_decode.optional(_decode.list_of(_decode.identity))(data.get("extensions")),
-            match_mode=_decode.optional(_decode.identity)(data.get("match_mode")),
-            path=data.get("path"),
-            pattern=_decode.optional(_decode.identity)(data.get("pattern")),
+            extensions=_decode.lenient(_decode.list_of(_decode.identity))(data.get("extensions")),
+            match_mode=_decode.identity(data.get("match_mode")),
+            path=_decode.identity(data.get("path")),
+            pattern=_decode.identity(data.get("pattern")),
             _raw=dict(data),
         )
 

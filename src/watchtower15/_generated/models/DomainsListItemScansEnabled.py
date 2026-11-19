@@ -32,11 +32,11 @@ class DomainsListItemScansEnabled:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            dns=data["dns"],
-            expiry=data["expiry"],
-            reachability=data["reachability"],
-            ssl=data["ssl"],
-            whois=data["whois"],
+            dns=_decode.identity(data.get("dns")),
+            expiry=_decode.identity(data.get("expiry")),
+            reachability=_decode.identity(data.get("reachability")),
+            ssl=_decode.identity(data.get("ssl")),
+            whois=_decode.identity(data.get("whois")),
             _raw=dict(data),
         )
 

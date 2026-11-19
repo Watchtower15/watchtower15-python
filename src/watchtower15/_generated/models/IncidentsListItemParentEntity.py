@@ -26,8 +26,8 @@ class IncidentsListItemParentEntity:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            type=data["type"],
-            uuid=data["uuid"],
+            type=_decode.identity(data.get("type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

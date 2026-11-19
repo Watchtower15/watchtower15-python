@@ -38,14 +38,14 @@ class ServicesCollectorPreviewServersItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            agent_last_seen_at=_decode.optional(_decode.instant)(data["agent_last_seen_at"]),
-            agent_version=_decode.optional(_decode.identity)(data["agent_version"]),
-            carries=data["carries"],
-            excluded_because=_decode.optional(_decode.identity)(data["excluded_because"]),
-            name=data["name"],
-            role=_decode.optional(_decode.identity)(data["role"]),
-            service_capability=data["service_capability"],
-            uuid=data["uuid"],
+            agent_last_seen_at=_decode.lenient(_decode.instant)(data.get("agent_last_seen_at")),
+            agent_version=_decode.identity(data.get("agent_version")),
+            carries=_decode.identity(data.get("carries")),
+            excluded_because=_decode.identity(data.get("excluded_because")),
+            name=_decode.identity(data.get("name")),
+            role=_decode.identity(data.get("role")),
+            service_capability=_decode.identity(data.get("service_capability")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

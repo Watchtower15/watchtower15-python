@@ -33,12 +33,12 @@ class LogSourcesUpdateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            description=_decode.optional(_decode.identity)(data.get("description")),
-            name=_decode.optional(_decode.identity)(data.get("name")),
-            silence_critical_minutes=_decode.optional(_decode.identity)(data.get("silence_critical_minutes")),
-            silence_warning_minutes=_decode.optional(_decode.identity)(data.get("silence_warning_minutes")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
+            active=_decode.identity(data.get("active")),
+            description=_decode.identity(data.get("description")),
+            name=_decode.identity(data.get("name")),
+            silence_critical_minutes=_decode.identity(data.get("silence_critical_minutes")),
+            silence_warning_minutes=_decode.identity(data.get("silence_warning_minutes")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
             _raw=dict(data),
         )
 

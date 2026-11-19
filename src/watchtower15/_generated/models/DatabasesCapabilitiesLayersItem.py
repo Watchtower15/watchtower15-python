@@ -29,10 +29,10 @@ class DatabasesCapabilitiesLayersItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            availability=data["availability"],
-            key=data["key"],
-            remedy=_decode.optional(_decode.identity)(data["remedy"]),
-            scope=_decode.optional(_decode.identity)(data["scope"]),
+            availability=_decode.identity(data.get("availability")),
+            key=_decode.identity(data.get("key")),
+            remedy=_decode.identity(data.get("remedy")),
+            scope=_decode.identity(data.get("scope")),
             _raw=dict(data),
         )
 

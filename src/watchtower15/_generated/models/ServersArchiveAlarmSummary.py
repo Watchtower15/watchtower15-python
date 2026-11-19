@@ -32,11 +32,11 @@ class ServersArchiveAlarmSummary:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            acknowledged=data["acknowledged"],
-            critical=data["critical"],
-            inactive=data["inactive"],
-            ok=data["ok"],
-            warning=data["warning"],
+            acknowledged=_decode.identity(data.get("acknowledged")),
+            critical=_decode.identity(data.get("critical")),
+            inactive=_decode.identity(data.get("inactive")),
+            ok=_decode.identity(data.get("ok")),
+            warning=_decode.identity(data.get("warning")),
             _raw=dict(data),
         )
 

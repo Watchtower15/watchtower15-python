@@ -25,8 +25,8 @@ class DomainsChangesItemChangesValue:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            new=_decode.optional(_decode.identity)(data["new"]),
-            old=_decode.optional(_decode.identity)(data["old"]),
+            new=_decode.identity(data.get("new")),
+            old=_decode.identity(data.get("old")),
             _raw=dict(data),
         )
 

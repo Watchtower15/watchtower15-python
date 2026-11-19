@@ -46,17 +46,17 @@ class LogSourcesListItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.LogSourcesListItemTagsItem import LogSourcesListItemTagsItem
         return cls(
-            active=data["active"],
-            description=_decode.optional(_decode.identity)(data["description"]),
-            has_ingest_token=data["has_ingest_token"],
-            health_status=data["health_status"],
-            ingest_token_last_four=_decode.optional(_decode.identity)(data["ingest_token_last_four"]),
-            last_received_at=_decode.optional(_decode.instant)(data["last_received_at"]),
-            name=data["name"],
-            slug=data["slug"],
-            source_type=data["source_type"],
-            tags=_decode.list_of(LogSourcesListItemTagsItem.from_dict)(data["tags"]),
-            uuid=data["uuid"],
+            active=_decode.identity(data.get("active")),
+            description=_decode.identity(data.get("description")),
+            has_ingest_token=_decode.identity(data.get("has_ingest_token")),
+            health_status=_decode.identity(data.get("health_status")),
+            ingest_token_last_four=_decode.identity(data.get("ingest_token_last_four")),
+            last_received_at=_decode.lenient(_decode.instant)(data.get("last_received_at")),
+            name=_decode.identity(data.get("name")),
+            slug=_decode.identity(data.get("slug")),
+            source_type=_decode.identity(data.get("source_type")),
+            tags=_decode.lenient(_decode.list_of(LogSourcesListItemTagsItem.from_dict))(data.get("tags")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

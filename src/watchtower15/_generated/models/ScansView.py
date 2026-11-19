@@ -43,16 +43,16 @@ class ScansView:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            completed_at=_decode.optional(_decode.instant)(data["completed_at"]),
-            domain_uuid=data["domain_uuid"],
-            error_message=_decode.optional(_decode.identity)(data["error_message"]),
-            execution_time_ms=_decode.optional(_decode.identity)(data["execution_time_ms"]),
-            outcome=_decode.optional(_decode.identity)(data["outcome"]),
-            queued_at=_decode.optional(_decode.instant)(data["queued_at"]),
-            scan_type=data["scan_type"],
-            started_at=_decode.optional(_decode.instant)(data["started_at"]),
-            status=data["status"],
-            uuid=data["uuid"],
+            completed_at=_decode.lenient(_decode.instant)(data.get("completed_at")),
+            domain_uuid=_decode.identity(data.get("domain_uuid")),
+            error_message=_decode.identity(data.get("error_message")),
+            execution_time_ms=_decode.identity(data.get("execution_time_ms")),
+            outcome=_decode.identity(data.get("outcome")),
+            queued_at=_decode.lenient(_decode.instant)(data.get("queued_at")),
+            scan_type=_decode.identity(data.get("scan_type")),
+            started_at=_decode.lenient(_decode.instant)(data.get("started_at")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

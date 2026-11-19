@@ -36,10 +36,10 @@ class DatabasesResumeCollectorPool:
         from watchtower15._generated.models.DatabasesResumeCollectorPoolAnyItem import DatabasesResumeCollectorPoolAnyItem
         from watchtower15._generated.models.DatabasesResumeCollectorPoolServersItem import DatabasesResumeCollectorPoolServersItem
         return cls(
-            all=_decode.list_of(DatabasesResumeCollectorPoolAllItem.from_dict)(data["all"]),
-            any=_decode.list_of(DatabasesResumeCollectorPoolAnyItem.from_dict)(data["any"]),
-            selection=_decode.optional(_decode.identity)(data["selection"]),
-            servers=_decode.list_of(DatabasesResumeCollectorPoolServersItem.from_dict)(data["servers"]),
+            all=_decode.lenient(_decode.list_of(DatabasesResumeCollectorPoolAllItem.from_dict))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(DatabasesResumeCollectorPoolAnyItem.from_dict))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(DatabasesResumeCollectorPoolServersItem.from_dict))(data.get("servers")),
             _raw=dict(data),
         )
 

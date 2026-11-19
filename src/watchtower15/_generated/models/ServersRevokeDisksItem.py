@@ -37,14 +37,14 @@ class ServersRevokeDisksItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            device=_decode.optional(_decode.identity)(data["device"]),
-            filesystem_type=_decode.optional(_decode.identity)(data["filesystem_type"]),
-            free_gb=_decode.optional(_decode.identity)(data["free_gb"]),
-            inodes_used_percent=_decode.optional(_decode.identity)(data["inodes_used_percent"]),
-            mount_point=data["mount_point"],
-            total_gb=_decode.optional(_decode.identity)(data["total_gb"]),
-            used_gb=_decode.optional(_decode.identity)(data["used_gb"]),
-            used_percent=_decode.optional(_decode.identity)(data["used_percent"]),
+            device=_decode.identity(data.get("device")),
+            filesystem_type=_decode.identity(data.get("filesystem_type")),
+            free_gb=_decode.identity(data.get("free_gb")),
+            inodes_used_percent=_decode.identity(data.get("inodes_used_percent")),
+            mount_point=_decode.identity(data.get("mount_point")),
+            total_gb=_decode.identity(data.get("total_gb")),
+            used_gb=_decode.identity(data.get("used_gb")),
+            used_percent=_decode.identity(data.get("used_percent")),
             _raw=dict(data),
         )
 

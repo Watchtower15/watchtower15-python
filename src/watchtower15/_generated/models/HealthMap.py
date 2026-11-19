@@ -26,7 +26,7 @@ class HealthMap:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.HealthMapTypesItem import HealthMapTypesItem
         return cls(
-            types=_decode.list_of(HealthMapTypesItem.from_dict)(data["types"]),
+            types=_decode.lenient(_decode.list_of(HealthMapTypesItem.from_dict))(data.get("types")),
             _raw=dict(data),
         )
 

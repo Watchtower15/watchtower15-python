@@ -29,9 +29,9 @@ class ServersViewTagsItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServersViewTagsItemGroup import ServersViewTagsItemGroup
         return cls(
-            group=_decode.optional(ServersViewTagsItemGroup.from_dict)(data["group"]),
-            name=data["name"],
-            uuid=data["uuid"],
+            group=_decode.lenient(ServersViewTagsItemGroup.from_dict)(data.get("group")),
+            name=_decode.identity(data.get("name")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

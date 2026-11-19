@@ -36,10 +36,10 @@ class DatabasesPauseCollectorPool:
         from watchtower15._generated.models.DatabasesPauseCollectorPoolAnyItem import DatabasesPauseCollectorPoolAnyItem
         from watchtower15._generated.models.DatabasesPauseCollectorPoolServersItem import DatabasesPauseCollectorPoolServersItem
         return cls(
-            all=_decode.list_of(DatabasesPauseCollectorPoolAllItem.from_dict)(data["all"]),
-            any=_decode.list_of(DatabasesPauseCollectorPoolAnyItem.from_dict)(data["any"]),
-            selection=_decode.optional(_decode.identity)(data["selection"]),
-            servers=_decode.list_of(DatabasesPauseCollectorPoolServersItem.from_dict)(data["servers"]),
+            all=_decode.lenient(_decode.list_of(DatabasesPauseCollectorPoolAllItem.from_dict))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(DatabasesPauseCollectorPoolAnyItem.from_dict))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(DatabasesPauseCollectorPoolServersItem.from_dict))(data.get("servers")),
             _raw=dict(data),
         )
 

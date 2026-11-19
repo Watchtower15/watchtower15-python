@@ -86,6 +86,11 @@ class CredentialFormat:
         return "an unrecognised value (`…`)"
 
     @staticmethod
+    def variable_for(kind: str) -> str:
+        """The environment variable a kind of value belongs in."""
+        return {"api_key": "WT15_API_KEY", "metrics_token": "WT15_METRICS_TOKEN"}.get(kind, "WT15_LOGS_TOKEN")
+
+    @staticmethod
     def parameter_for(kind: str) -> str:
         """The argument a kind of value belongs in."""
         return {"api_key": "api_key", "metrics_token": "metrics_token"}.get(kind, "logs_token")

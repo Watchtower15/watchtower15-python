@@ -32,11 +32,11 @@ class ServicesCollectorPreviewBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            all=_decode.optional(_decode.list_of(_decode.identity))(data.get("all")),
-            any=_decode.optional(_decode.list_of(_decode.identity))(data.get("any")),
-            selection=data["selection"],
-            servers=_decode.optional(_decode.list_of(_decode.identity))(data.get("servers")),
-            with_parameters=_decode.optional(_decode.identity)(data.get("with_parameters")),
+            all=_decode.lenient(_decode.list_of(_decode.identity))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(_decode.identity))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(_decode.identity))(data.get("servers")),
+            with_parameters=_decode.identity(data.get("with_parameters")),
             _raw=dict(data),
         )
 

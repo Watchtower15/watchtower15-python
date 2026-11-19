@@ -37,12 +37,12 @@ class DomainsCreateBody:
         from watchtower15._generated.models.DomainsCreateBodyChecks import DomainsCreateBodyChecks
         from watchtower15._generated.models.DomainsCreateBodyScansEnabled import DomainsCreateBodyScansEnabled
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            checks=_decode.optional(DomainsCreateBodyChecks.from_dict)(data.get("checks")),
-            name=data["name"],
-            notes=_decode.optional(_decode.identity)(data.get("notes")),
-            scans_enabled=_decode.optional(DomainsCreateBodyScansEnabled.from_dict)(data.get("scans_enabled")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
+            active=_decode.identity(data.get("active")),
+            checks=_decode.lenient(DomainsCreateBodyChecks.from_dict)(data.get("checks")),
+            name=_decode.identity(data.get("name")),
+            notes=_decode.identity(data.get("notes")),
+            scans_enabled=_decode.lenient(DomainsCreateBodyScansEnabled.from_dict)(data.get("scans_enabled")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
             _raw=dict(data),
         )
 

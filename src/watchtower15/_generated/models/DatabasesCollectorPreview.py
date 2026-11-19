@@ -30,8 +30,8 @@ class DatabasesCollectorPreview:
         from watchtower15._generated.models.DatabasesCollectorPreviewServersItem import DatabasesCollectorPreviewServersItem
         from watchtower15._generated.models.DatabasesCollectorPreviewWarningsItem import DatabasesCollectorPreviewWarningsItem
         return cls(
-            servers=_decode.list_of(DatabasesCollectorPreviewServersItem.from_dict)(data["servers"]),
-            warnings=_decode.list_of(DatabasesCollectorPreviewWarningsItem.from_dict)(data["warnings"]),
+            servers=_decode.lenient(_decode.list_of(DatabasesCollectorPreviewServersItem.from_dict))(data.get("servers")),
+            warnings=_decode.lenient(_decode.list_of(DatabasesCollectorPreviewWarningsItem.from_dict))(data.get("warnings")),
             _raw=dict(data),
         )
 

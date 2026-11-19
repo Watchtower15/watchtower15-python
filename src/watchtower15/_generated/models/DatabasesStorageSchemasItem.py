@@ -29,10 +29,10 @@ class DatabasesStorageSchemasItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            key=data["key"],
-            name=_decode.optional(_decode.identity)(data["name"]),
-            size_bytes=data["size_bytes"],
-            table_count=data["table_count"],
+            key=_decode.identity(data.get("key")),
+            name=_decode.identity(data.get("name")),
+            size_bytes=_decode.identity(data.get("size_bytes")),
+            table_count=_decode.identity(data.get("table_count")),
             _raw=dict(data),
         )
 

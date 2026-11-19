@@ -30,10 +30,10 @@ class DomainsViewChecks:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            http_non_www=data["http_non_www"],
-            http_www=data["http_www"],
-            https_non_www=data["https_non_www"],
-            https_www=data["https_www"],
+            http_non_www=_decode.identity(data.get("http_non_www")),
+            http_www=_decode.identity(data.get("http_www")),
+            https_non_www=_decode.identity(data.get("https_non_www")),
+            https_www=_decode.identity(data.get("https_www")),
             _raw=dict(data),
         )
 

@@ -35,12 +35,12 @@ class DatabasesReassignStorage:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            ceiling_gib=_decode.optional(_decode.identity)(data["ceiling_gib"]),
-            days_to_full=_decode.optional(_decode.identity)(data["days_to_full"]),
-            forecast_status=_decode.optional(_decode.identity)(data["forecast_status"]),
-            growth_30d_bytes=_decode.optional(_decode.identity)(data["growth_30d_bytes"]),
-            measured_at=_decode.optional(_decode.instant)(data["measured_at"]),
-            size_bytes=_decode.optional(_decode.identity)(data["size_bytes"]),
+            ceiling_gib=_decode.identity(data.get("ceiling_gib")),
+            days_to_full=_decode.identity(data.get("days_to_full")),
+            forecast_status=_decode.identity(data.get("forecast_status")),
+            growth_30d_bytes=_decode.identity(data.get("growth_30d_bytes")),
+            measured_at=_decode.lenient(_decode.instant)(data.get("measured_at")),
+            size_bytes=_decode.identity(data.get("size_bytes")),
             _raw=dict(data),
         )
 

@@ -34,12 +34,12 @@ class AlarmChannelsListItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=data["active"],
-            created_at=_decode.optional(_decode.instant)(data["created_at"]),
-            name=data["name"],
-            signing_secret_set=data["signing_secret_set"],
-            type=data["type"],
-            uuid=data["uuid"],
+            active=_decode.identity(data.get("active")),
+            created_at=_decode.lenient(_decode.instant)(data.get("created_at")),
+            name=_decode.identity(data.get("name")),
+            signing_secret_set=_decode.identity(data.get("signing_secret_set")),
+            type=_decode.identity(data.get("type")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

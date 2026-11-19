@@ -24,7 +24,7 @@ class ServersDismissSecurityFindingHistoryItemBy:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            name=data["name"],
+            name=_decode.identity(data.get("name")),
             _raw=dict(data),
         )
 

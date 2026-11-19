@@ -30,8 +30,8 @@ class HealthSummaryScans:
         from watchtower15._generated.models.HealthSummaryScansDomains import HealthSummaryScansDomains
         from watchtower15._generated.models.HealthSummaryScansServices import HealthSummaryScansServices
         return cls(
-            domains=HealthSummaryScansDomains.from_dict(data["domains"]),
-            services=HealthSummaryScansServices.from_dict(data["services"]),
+            domains=_decode.lenient(HealthSummaryScansDomains.from_dict)(data.get("domains")),
+            services=_decode.lenient(HealthSummaryScansServices.from_dict)(data.get("services")),
             _raw=dict(data),
         )
 

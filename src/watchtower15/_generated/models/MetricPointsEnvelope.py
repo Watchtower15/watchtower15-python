@@ -26,7 +26,7 @@ class MetricPointsEnvelope:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricPoint import MetricPoint
         return cls(
-            points=_decode.list_of(MetricPoint.from_dict)(data["points"]),
+            points=_decode.lenient(_decode.list_of(MetricPoint.from_dict))(data.get("points")),
             _raw=dict(data),
         )
 

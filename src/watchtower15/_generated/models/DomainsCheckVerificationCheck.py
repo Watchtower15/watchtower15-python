@@ -26,8 +26,8 @@ class DomainsCheckVerificationCheck:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            message=data["message"],
-            result=data["result"],
+            message=_decode.identity(data.get("message")),
+            result=_decode.identity(data.get("result")),
             _raw=dict(data),
         )
 

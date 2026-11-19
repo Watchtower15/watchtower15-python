@@ -27,7 +27,7 @@ from watchtower15.ingest._publishers import AsyncIngestServices, IngestServices
 if TYPE_CHECKING:
     import httpx2
 
-_OVERRIDES = ("api_key", "metrics_token", "logs_token", "api_url", "ingest_url", "timeout", "connect_timeout", "max_retries", "app_info")
+_OVERRIDES = ("api_key", "metrics_token", "logs_token", "api_url", "ingest_url", "timeout", "connect_timeout", "max_retries", "app_info", "_clock")
 
 
 def _build(

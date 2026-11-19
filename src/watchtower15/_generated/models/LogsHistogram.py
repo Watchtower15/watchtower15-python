@@ -32,9 +32,9 @@ class LogsHistogram:
         from watchtower15._generated.models.LogsHistogramBucketsItem import LogsHistogramBucketsItem
         from watchtower15._generated.models.LogsHistogramWindow import LogsHistogramWindow
         return cls(
-            buckets=_decode.list_of(LogsHistogramBucketsItem.from_dict)(data["buckets"]),
-            step_seconds=data["step_seconds"],
-            window=LogsHistogramWindow.from_dict(data["window"]),
+            buckets=_decode.lenient(_decode.list_of(LogsHistogramBucketsItem.from_dict))(data.get("buckets")),
+            step_seconds=_decode.identity(data.get("step_seconds")),
+            window=_decode.lenient(LogsHistogramWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

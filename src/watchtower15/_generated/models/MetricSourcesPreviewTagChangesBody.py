@@ -25,8 +25,8 @@ class MetricSourcesPreviewTagChangesBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            tag_uuids=_decode.list_of(_decode.identity)(data["tag_uuids"]),
-            tags_before_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("tags_before_uuids")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("tag_uuids")),
+            tags_before_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("tags_before_uuids")),
             _raw=dict(data),
         )
 

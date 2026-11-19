@@ -34,9 +34,9 @@ class LogsFacets:
         from watchtower15._generated.models.LogsFacetsStreamsItem import LogsFacetsStreamsItem
         from watchtower15._generated.models.LogsFacetsWindow import LogsFacetsWindow
         return cls(
-            levels=_decode.list_of(LogsFacetsLevelsItem.from_dict)(data["levels"]),
-            streams=_decode.list_of(LogsFacetsStreamsItem.from_dict)(data["streams"]),
-            window=LogsFacetsWindow.from_dict(data["window"]),
+            levels=_decode.lenient(_decode.list_of(LogsFacetsLevelsItem.from_dict))(data.get("levels")),
+            streams=_decode.lenient(_decode.list_of(LogsFacetsStreamsItem.from_dict))(data.get("streams")),
+            window=_decode.lenient(LogsFacetsWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

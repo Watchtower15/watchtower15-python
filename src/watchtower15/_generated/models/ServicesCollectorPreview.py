@@ -30,8 +30,8 @@ class ServicesCollectorPreview:
         from watchtower15._generated.models.ServicesCollectorPreviewServersItem import ServicesCollectorPreviewServersItem
         from watchtower15._generated.models.ServicesCollectorPreviewWarningsItem import ServicesCollectorPreviewWarningsItem
         return cls(
-            servers=_decode.list_of(ServicesCollectorPreviewServersItem.from_dict)(data["servers"]),
-            warnings=_decode.list_of(ServicesCollectorPreviewWarningsItem.from_dict)(data["warnings"]),
+            servers=_decode.lenient(_decode.list_of(ServicesCollectorPreviewServersItem.from_dict))(data.get("servers")),
+            warnings=_decode.lenient(_decode.list_of(ServicesCollectorPreviewWarningsItem.from_dict))(data.get("warnings")),
             _raw=dict(data),
         )
 

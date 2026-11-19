@@ -34,12 +34,12 @@ class MetricSourcesCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            description=_decode.optional(_decode.identity)(data.get("description")),
-            name=data["name"],
-            slug=_decode.optional(_decode.identity)(data.get("slug")),
-            source_type=_decode.optional(_decode.identity)(data.get("source_type")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("tag_uuids")),
+            active=_decode.identity(data.get("active")),
+            description=_decode.identity(data.get("description")),
+            name=_decode.identity(data.get("name")),
+            slug=_decode.identity(data.get("slug")),
+            source_type=_decode.identity(data.get("source_type")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("tag_uuids")),
             _raw=dict(data),
         )
 

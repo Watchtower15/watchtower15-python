@@ -26,7 +26,7 @@ class MetricSourcesSummaryMeta:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesSummaryMetaWindow import MetricSourcesSummaryMetaWindow
         return cls(
-            window=MetricSourcesSummaryMetaWindow.from_dict(data["window"]),
+            window=_decode.lenient(MetricSourcesSummaryMetaWindow.from_dict)(data.get("window")),
             _raw=dict(data),
         )
 

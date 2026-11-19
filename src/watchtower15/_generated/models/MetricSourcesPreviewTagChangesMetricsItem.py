@@ -31,11 +31,11 @@ class MetricSourcesPreviewTagChangesMetricsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            adds=_decode.list_of(_decode.identity)(data["adds"]),
-            metric_key=data["metric_key"],
-            name=data["name"],
-            removes=_decode.list_of(_decode.identity)(data["removes"]),
-            uuid=data["uuid"],
+            adds=_decode.lenient(_decode.list_of(_decode.identity))(data.get("adds")),
+            metric_key=_decode.identity(data.get("metric_key")),
+            name=_decode.identity(data.get("name")),
+            removes=_decode.lenient(_decode.list_of(_decode.identity))(data.get("removes")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

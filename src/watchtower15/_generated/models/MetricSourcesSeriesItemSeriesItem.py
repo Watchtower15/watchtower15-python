@@ -33,11 +33,11 @@ class MetricSourcesSeriesItemSeriesItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesSeriesItemSeriesItemLabels import MetricSourcesSeriesItemSeriesItemLabels
         return cls(
-            labels=MetricSourcesSeriesItemSeriesItemLabels.from_dict(data["labels"]),
-            name=data["name"],
-            point_meaning=data["point_meaning"],
-            points=_decode.list_of(_decode.list_of(_decode.optional(_decode.identity)))(data["points"]),
-            unit=_decode.optional(_decode.identity)(data["unit"]),
+            labels=_decode.lenient(MetricSourcesSeriesItemSeriesItemLabels.from_dict)(data.get("labels")),
+            name=_decode.identity(data.get("name")),
+            point_meaning=_decode.identity(data.get("point_meaning")),
+            points=_decode.lenient(_decode.list_of(_decode.list_of(_decode.optional(_decode.identity))))(data.get("points")),
+            unit=_decode.identity(data.get("unit")),
             _raw=dict(data),
         )
 

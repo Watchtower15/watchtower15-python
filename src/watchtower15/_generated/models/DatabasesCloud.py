@@ -47,18 +47,18 @@ class DatabasesCloud:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            allocated_bytes=_decode.optional(_decode.identity)(data["allocated_bytes"]),
-            facts_at=_decode.optional(_decode.instant)(data["facts_at"]),
-            instance_class=_decode.optional(_decode.identity)(data["instance_class"]),
-            iops=_decode.optional(_decode.identity)(data["iops"]),
-            max_allocated_bytes=_decode.optional(_decode.identity)(data["max_allocated_bytes"]),
-            metric_count=_decode.optional(_decode.identity)(data["metric_count"]),
-            multi_az=_decode.optional(_decode.identity)(data["multi_az"]),
-            performance_insights_enabled=_decode.optional(_decode.identity)(data["performance_insights_enabled"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            role=_decode.optional(_decode.identity)(data["role"]),
-            status=_decode.optional(_decode.identity)(data["status"]),
-            storage_type=_decode.optional(_decode.identity)(data["storage_type"]),
+            allocated_bytes=_decode.identity(data.get("allocated_bytes")),
+            facts_at=_decode.lenient(_decode.instant)(data.get("facts_at")),
+            instance_class=_decode.identity(data.get("instance_class")),
+            iops=_decode.identity(data.get("iops")),
+            max_allocated_bytes=_decode.identity(data.get("max_allocated_bytes")),
+            metric_count=_decode.identity(data.get("metric_count")),
+            multi_az=_decode.identity(data.get("multi_az")),
+            performance_insights_enabled=_decode.identity(data.get("performance_insights_enabled")),
+            reason=_decode.identity(data.get("reason")),
+            role=_decode.identity(data.get("role")),
+            status=_decode.identity(data.get("status")),
+            storage_type=_decode.identity(data.get("storage_type")),
             _raw=dict(data),
         )
 

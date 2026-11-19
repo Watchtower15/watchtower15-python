@@ -25,8 +25,8 @@ class LogsFacetsStreamsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            count=data["count"],
-            stream=data["stream"],
+            count=_decode.identity(data.get("count")),
+            stream=_decode.identity(data.get("stream")),
             _raw=dict(data),
         )
 

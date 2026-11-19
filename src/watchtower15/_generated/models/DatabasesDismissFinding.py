@@ -49,19 +49,19 @@ class DatabasesDismissFinding:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            dismissed_at=_decode.optional(_decode.instant)(data["dismissed_at"]),
-            first_seen_at=_decode.optional(_decode.instant)(data["first_seen_at"]),
-            group=_decode.optional(_decode.identity)(data["group"]),
-            last_seen_at=_decode.optional(_decode.instant)(data["last_seen_at"]),
-            object_key=data["object_key"],
-            object_kind=data["object_kind"],
-            object_names=_decode.optional(_decode.dict_of(_decode.identity))(data["object_names"]),
-            resolved_at=_decode.optional(_decode.instant)(data["resolved_at"]),
-            rule_key=data["rule_key"],
-            severity=data["severity"],
-            statement_text=_decode.optional(_decode.identity)(data["statement_text"]),
-            status=data["status"],
-            uuid=data["uuid"],
+            dismissed_at=_decode.lenient(_decode.instant)(data.get("dismissed_at")),
+            first_seen_at=_decode.lenient(_decode.instant)(data.get("first_seen_at")),
+            group=_decode.identity(data.get("group")),
+            last_seen_at=_decode.lenient(_decode.instant)(data.get("last_seen_at")),
+            object_key=_decode.identity(data.get("object_key")),
+            object_kind=_decode.identity(data.get("object_kind")),
+            object_names=_decode.lenient(_decode.dict_of(_decode.identity))(data.get("object_names")),
+            resolved_at=_decode.lenient(_decode.instant)(data.get("resolved_at")),
+            rule_key=_decode.identity(data.get("rule_key")),
+            severity=_decode.identity(data.get("severity")),
+            statement_text=_decode.identity(data.get("statement_text")),
+            status=_decode.identity(data.get("status")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

@@ -33,11 +33,11 @@ class DomainsRunScan:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            domain_uuid=data["domain_uuid"],
-            queued_at=_decode.optional(_decode.instant)(data["queued_at"]),
-            scan_type=data["scan_type"],
-            scan_uuid=data["scan_uuid"],
-            status=data["status"],
+            domain_uuid=_decode.identity(data.get("domain_uuid")),
+            queued_at=_decode.lenient(_decode.instant)(data.get("queued_at")),
+            scan_type=_decode.identity(data.get("scan_type")),
+            scan_uuid=_decode.identity(data.get("scan_uuid")),
+            status=_decode.identity(data.get("status")),
             _raw=dict(data),
         )
 

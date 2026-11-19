@@ -50,16 +50,16 @@ class AuditActionsListItem:
         from watchtower15._generated.models.AuditActionsListItemChangesItem import AuditActionsListItemChangesItem
         from watchtower15._generated.models.AuditActionsListItemSubject import AuditActionsListItemSubject
         return cls(
-            action=data["action"],
-            action_label=data["action_label"],
-            actor=AuditActionsListItemActor.from_dict(data["actor"]),
-            at=_decode.instant(data["at"]),
-            category=_decode.optional(AuditActionsListItemCategory.from_dict)(data["category"]),
-            changes=_decode.list_of(AuditActionsListItemChangesItem.from_dict)(data["changes"]),
-            origin=_decode.optional(_decode.identity)(data["origin"]),
-            subject=_decode.optional(AuditActionsListItemSubject.from_dict)(data["subject"]),
-            uuid=data["uuid"],
-            via=_decode.optional(_decode.identity)(data["via"]),
+            action=_decode.identity(data.get("action")),
+            action_label=_decode.identity(data.get("action_label")),
+            actor=_decode.lenient(AuditActionsListItemActor.from_dict)(data.get("actor")),
+            at=_decode.lenient(_decode.instant)(data.get("at")),
+            category=_decode.lenient(AuditActionsListItemCategory.from_dict)(data.get("category")),
+            changes=_decode.lenient(_decode.list_of(AuditActionsListItemChangesItem.from_dict))(data.get("changes")),
+            origin=_decode.identity(data.get("origin")),
+            subject=_decode.lenient(AuditActionsListItemSubject.from_dict)(data.get("subject")),
+            uuid=_decode.identity(data.get("uuid")),
+            via=_decode.identity(data.get("via")),
             _raw=dict(data),
         )
 

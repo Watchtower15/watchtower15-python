@@ -31,10 +31,10 @@ class ServersForgetPort:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            deleted=data["deleted"],
-            incidents_resolved=data["incidents_resolved"],
-            retired_at=_decode.optional(_decode.instant)(data["retired_at"]),
-            uuid=data["uuid"],
+            deleted=_decode.identity(data.get("deleted")),
+            incidents_resolved=_decode.identity(data.get("incidents_resolved")),
+            retired_at=_decode.lenient(_decode.instant)(data.get("retired_at")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

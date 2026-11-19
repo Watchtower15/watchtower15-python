@@ -29,10 +29,10 @@ class AlarmPoliciesCreateNotifiesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            channels=_decode.list_of(_decode.identity)(data["channels"]),
-            label=_decode.optional(_decode.identity)(data["label"]),
-            target_type=data["target_type"],
-            target_uuid=_decode.optional(_decode.identity)(data["target_uuid"]),
+            channels=_decode.lenient(_decode.list_of(_decode.identity))(data.get("channels")),
+            label=_decode.identity(data.get("label")),
+            target_type=_decode.identity(data.get("target_type")),
+            target_uuid=_decode.identity(data.get("target_uuid")),
             _raw=dict(data),
         )
 

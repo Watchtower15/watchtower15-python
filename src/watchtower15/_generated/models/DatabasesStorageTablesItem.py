@@ -31,11 +31,11 @@ class DatabasesStorageTablesItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            key=data["key"],
-            name=_decode.optional(_decode.identity)(data["name"]),
-            rows_estimate=_decode.optional(_decode.identity)(data["rows_estimate"]),
-            schema_key=_decode.optional(_decode.identity)(data["schema_key"]),
-            size_bytes=data["size_bytes"],
+            key=_decode.identity(data.get("key")),
+            name=_decode.identity(data.get("name")),
+            rows_estimate=_decode.identity(data.get("rows_estimate")),
+            schema_key=_decode.identity(data.get("schema_key")),
+            size_bytes=_decode.identity(data.get("size_bytes")),
             _raw=dict(data),
         )
 

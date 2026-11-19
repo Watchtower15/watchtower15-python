@@ -26,8 +26,8 @@ class AlarmChannelsSendTest:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            sent=data["sent"],
-            uuid=data["uuid"],
+            sent=_decode.identity(data.get("sent")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

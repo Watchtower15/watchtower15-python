@@ -23,7 +23,7 @@ class DatabasesAcceptKeyBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            fingerprint=data["fingerprint"],
+            fingerprint=_decode.identity(data.get("fingerprint")),
             _raw=dict(data),
         )
 

@@ -26,8 +26,8 @@ class DomainsUpdateNextScansSsl:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            at=_decode.optional(_decode.instant)(data["at"]),
-            kind=data["kind"],
+            at=_decode.lenient(_decode.instant)(data.get("at")),
+            kind=_decode.identity(data.get("kind")),
             _raw=dict(data),
         )
 

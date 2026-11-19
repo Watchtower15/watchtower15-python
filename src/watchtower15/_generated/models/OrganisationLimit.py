@@ -25,8 +25,8 @@ class OrganisationLimit:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            limit=_decode.optional(_decode.identity)(data["limit"]),
-            used=data["used"],
+            limit=_decode.identity(data.get("limit")),
+            used=_decode.identity(data.get("used")),
             _raw=dict(data),
         )
 

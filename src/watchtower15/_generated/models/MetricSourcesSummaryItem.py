@@ -50,19 +50,19 @@ class MetricSourcesSummaryItem:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.MetricSourcesSummaryItemMetric import MetricSourcesSummaryItemMetric
         return cls(
-            available=data["available"],
-            avg=_decode.optional(_decode.identity)(data["avg"]),
-            first_at=_decode.optional(_decode.instant)(data["first_at"]),
-            last=_decode.optional(_decode.identity)(data["last"]),
-            last_at=_decode.optional(_decode.instant)(data["last_at"]),
-            max=_decode.optional(_decode.identity)(data["max"]),
-            metric=MetricSourcesSummaryItemMetric.from_dict(data["metric"]),
-            min=_decode.optional(_decode.identity)(data["min"]),
-            p50=_decode.optional(_decode.identity)(data["p50"]),
-            p95=_decode.optional(_decode.identity)(data["p95"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            sample_count=_decode.optional(_decode.identity)(data["sample_count"]),
-            sum=_decode.optional(_decode.identity)(data["sum"]),
+            available=_decode.identity(data.get("available")),
+            avg=_decode.identity(data.get("avg")),
+            first_at=_decode.lenient(_decode.instant)(data.get("first_at")),
+            last=_decode.identity(data.get("last")),
+            last_at=_decode.lenient(_decode.instant)(data.get("last_at")),
+            max=_decode.identity(data.get("max")),
+            metric=_decode.lenient(MetricSourcesSummaryItemMetric.from_dict)(data.get("metric")),
+            min=_decode.identity(data.get("min")),
+            p50=_decode.identity(data.get("p50")),
+            p95=_decode.identity(data.get("p95")),
+            reason=_decode.identity(data.get("reason")),
+            sample_count=_decode.identity(data.get("sample_count")),
+            sum=_decode.identity(data.get("sum")),
             _raw=dict(data),
         )
 

@@ -26,8 +26,8 @@ class ServicesPauseRunFastRetry:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            count=data["count"],
-            interval_ms=data["interval_ms"],
+            count=_decode.identity(data.get("count")),
+            interval_ms=_decode.identity(data.get("interval_ms")),
             _raw=dict(data),
         )
 

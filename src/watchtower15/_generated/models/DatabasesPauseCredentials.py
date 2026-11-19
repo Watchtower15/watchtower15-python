@@ -36,12 +36,12 @@ class DatabasesPauseCredentials:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.DatabasesPauseCredentialsKeys import DatabasesPauseCredentialsKeys
         return cls(
-            keys=_decode.optional(DatabasesPauseCredentialsKeys.from_dict)(data.get("keys")),
-            method=data["method"],
-            password_parameter=data.get("password_parameter"),
-            redaction_key_parameter=data.get("redaction_key_parameter"),
-            secret=data.get("secret"),
-            user=data.get("user"),
+            keys=_decode.lenient(DatabasesPauseCredentialsKeys.from_dict)(data.get("keys")),
+            method=_decode.identity(data.get("method")),
+            password_parameter=_decode.identity(data.get("password_parameter")),
+            redaction_key_parameter=_decode.identity(data.get("redaction_key_parameter")),
+            secret=_decode.identity(data.get("secret")),
+            user=_decode.identity(data.get("user")),
             _raw=dict(data),
         )
 

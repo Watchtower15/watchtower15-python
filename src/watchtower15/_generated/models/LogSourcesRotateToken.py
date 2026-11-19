@@ -28,9 +28,9 @@ class LogSourcesRotateToken:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            ingest_token=_decode.optional(_decode.identity)(data["ingest_token"]),
-            ingest_token_last_four=_decode.optional(_decode.identity)(data["ingest_token_last_four"]),
-            uuid=data["uuid"],
+            ingest_token=_decode.identity(data.get("ingest_token")),
+            ingest_token_last_four=_decode.identity(data.get("ingest_token_last_four")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

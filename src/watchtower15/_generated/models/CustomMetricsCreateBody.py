@@ -48,19 +48,19 @@ class CustomMetricsCreateBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            active=_decode.optional(_decode.identity)(data.get("active")),
-            description=_decode.optional(_decode.identity)(data.get("description")),
-            linked_server_all_tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_all_tag_uuids")),
-            linked_server_any_tag_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_any_tag_uuids")),
-            linked_server_uuids=_decode.optional(_decode.list_of(_decode.identity))(data.get("linked_server_uuids")),
-            max_backfill_points_per_day=_decode.optional(_decode.identity)(data.get("max_backfill_points_per_day")),
-            max_points_per_day=_decode.optional(_decode.identity)(data.get("max_points_per_day")),
-            metric_key=data["metric_key"],
-            metric_source_uuid=data["metric_source_uuid"],
-            metric_type=_decode.optional(_decode.identity)(data.get("metric_type")),
-            name=_decode.optional(_decode.identity)(data.get("name")),
-            tag_uuids=_decode.optional(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
-            unit=_decode.optional(_decode.identity)(data.get("unit")),
+            active=_decode.identity(data.get("active")),
+            description=_decode.identity(data.get("description")),
+            linked_server_all_tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_all_tag_uuids")),
+            linked_server_any_tag_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_any_tag_uuids")),
+            linked_server_uuids=_decode.lenient(_decode.list_of(_decode.identity))(data.get("linked_server_uuids")),
+            max_backfill_points_per_day=_decode.identity(data.get("max_backfill_points_per_day")),
+            max_points_per_day=_decode.identity(data.get("max_points_per_day")),
+            metric_key=_decode.identity(data.get("metric_key")),
+            metric_source_uuid=_decode.identity(data.get("metric_source_uuid")),
+            metric_type=_decode.identity(data.get("metric_type")),
+            name=_decode.identity(data.get("name")),
+            tag_uuids=_decode.lenient(_decode.list_of(_decode.optional(_decode.identity)))(data.get("tag_uuids")),
+            unit=_decode.identity(data.get("unit")),
             _raw=dict(data),
         )
 

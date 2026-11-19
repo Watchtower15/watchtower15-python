@@ -47,17 +47,17 @@ class ServerProfilesUpdateIndicatorPolicy:
         """Decode the mapping the server sent."""
         from watchtower15._generated.models.ServerProfilesUpdateIndicatorPolicyUpdatedBy import ServerProfilesUpdateIndicatorPolicyUpdatedBy
         return cls(
-            indicator=data["indicator"],
-            known_folders=_decode.list_of(_decode.identity)(data["known_folders"]),
-            reason=data["reason"],
-            review_due=data["review_due"],
-            review_on=data["review_on"],
-            scope=data["scope"],
-            severity=_decode.optional(_decode.identity)(data["severity"]),
-            state=_decode.optional(_decode.identity)(data["state"]),
-            updated_at=_decode.optional(_decode.instant)(data["updated_at"]),
-            updated_by=_decode.optional(ServerProfilesUpdateIndicatorPolicyUpdatedBy.from_dict)(data["updated_by"]),
-            uuid=data["uuid"],
+            indicator=_decode.identity(data.get("indicator")),
+            known_folders=_decode.lenient(_decode.list_of(_decode.identity))(data.get("known_folders")),
+            reason=_decode.identity(data.get("reason")),
+            review_due=_decode.identity(data.get("review_due")),
+            review_on=_decode.identity(data.get("review_on")),
+            scope=_decode.identity(data.get("scope")),
+            severity=_decode.identity(data.get("severity")),
+            state=_decode.identity(data.get("state")),
+            updated_at=_decode.lenient(_decode.instant)(data.get("updated_at")),
+            updated_by=_decode.lenient(ServerProfilesUpdateIndicatorPolicyUpdatedBy.from_dict)(data.get("updated_by")),
+            uuid=_decode.identity(data.get("uuid")),
             _raw=dict(data),
         )
 

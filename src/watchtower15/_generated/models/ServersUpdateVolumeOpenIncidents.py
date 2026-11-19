@@ -28,9 +28,9 @@ class ServersUpdateVolumeOpenIncidents:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            acknowledged=data["acknowledged"],
-            critical=data["critical"],
-            warning=data["warning"],
+            acknowledged=_decode.identity(data.get("acknowledged")),
+            critical=_decode.identity(data.get("critical")),
+            warning=_decode.identity(data.get("warning")),
             _raw=dict(data),
         )
 

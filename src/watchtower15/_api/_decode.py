@@ -33,6 +33,15 @@ def optional(decoder: Callable[[Any], T]) -> Callable[[Any], T | None]:
     return decode
 
 
+def lenient(decoder: Callable[[Any], Any]) -> Callable[[Any], Any]:
+    """A decoder that lets `None` through and answers `Any`: a field the server left out, or sent as `null`, is `None` (as the PHP SDK's hydration is); a wrong type still raises."""
+
+    def decode(value: Any) -> Any:
+        return None if value is None else decoder(value)
+
+    return decode
+
+
 def list_of(decoder: Callable[[Any], T]) -> Callable[[Any], list[T]]:
     """A decoder of a JSON array."""
 

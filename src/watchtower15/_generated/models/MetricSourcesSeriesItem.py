@@ -35,11 +35,11 @@ class MetricSourcesSeriesItem:
         from watchtower15._generated.models.MetricSourcesSeriesItemMetric import MetricSourcesSeriesItemMetric
         from watchtower15._generated.models.MetricSourcesSeriesItemSeriesItem import MetricSourcesSeriesItemSeriesItem
         return cls(
-            aggregation=_decode.optional(_decode.identity)(data["aggregation"]),
-            available=data["available"],
-            metric=MetricSourcesSeriesItemMetric.from_dict(data["metric"]),
-            reason=_decode.optional(_decode.identity)(data["reason"]),
-            series=_decode.list_of(MetricSourcesSeriesItemSeriesItem.from_dict)(data["series"]),
+            aggregation=_decode.identity(data.get("aggregation")),
+            available=_decode.identity(data.get("available")),
+            metric=_decode.lenient(MetricSourcesSeriesItemMetric.from_dict)(data.get("metric")),
+            reason=_decode.identity(data.get("reason")),
+            series=_decode.lenient(_decode.list_of(MetricSourcesSeriesItemSeriesItem.from_dict))(data.get("series")),
             _raw=dict(data),
         )
 

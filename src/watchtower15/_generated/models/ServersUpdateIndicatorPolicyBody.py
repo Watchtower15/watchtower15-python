@@ -32,11 +32,11 @@ class ServersUpdateIndicatorPolicyBody:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            known_folders=_decode.optional(_decode.list_of(_decode.identity))(data.get("known_folders")),
-            reason=data["reason"],
-            review_on=data["review_on"],
-            severity=_decode.optional(_decode.identity)(data.get("severity")),
-            state=_decode.optional(_decode.identity)(data.get("state")),
+            known_folders=_decode.lenient(_decode.list_of(_decode.identity))(data.get("known_folders")),
+            reason=_decode.identity(data.get("reason")),
+            review_on=_decode.identity(data.get("review_on")),
+            severity=_decode.identity(data.get("severity")),
+            state=_decode.identity(data.get("state")),
             _raw=dict(data),
         )
 

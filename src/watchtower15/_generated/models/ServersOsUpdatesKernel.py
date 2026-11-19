@@ -28,9 +28,9 @@ class ServersOsUpdatesKernel:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            newest_present=_decode.optional(_decode.identity)(data["newest_present"]),
-            running=_decode.optional(_decode.identity)(data["running"]),
-            update_available=_decode.optional(_decode.identity)(data["update_available"]),
+            newest_present=_decode.identity(data.get("newest_present")),
+            running=_decode.identity(data.get("running")),
+            update_available=_decode.identity(data.get("update_available")),
             _raw=dict(data),
         )
 

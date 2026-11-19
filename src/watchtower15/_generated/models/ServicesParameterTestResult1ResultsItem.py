@@ -33,12 +33,12 @@ class ServicesParameterTestResult1ResultsItem:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            at=_decode.optional(_decode.identity)(data["at"]),
-            error=_decode.optional(_decode.identity)(data["error"]),
-            found=data["found"],
-            length=_decode.optional(_decode.identity)(data["length"]),
-            name=data["name"],
-            source=_decode.optional(_decode.identity)(data["source"]),
+            at=_decode.identity(data.get("at")),
+            error=_decode.identity(data.get("error")),
+            found=_decode.identity(data.get("found")),
+            length=_decode.identity(data.get("length")),
+            name=_decode.identity(data.get("name")),
+            source=_decode.identity(data.get("source")),
             _raw=dict(data),
         )
 

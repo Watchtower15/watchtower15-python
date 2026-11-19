@@ -36,10 +36,10 @@ class DatabasesViewCollectorPool:
         from watchtower15._generated.models.DatabasesViewCollectorPoolAnyItem import DatabasesViewCollectorPoolAnyItem
         from watchtower15._generated.models.DatabasesViewCollectorPoolServersItem import DatabasesViewCollectorPoolServersItem
         return cls(
-            all=_decode.list_of(DatabasesViewCollectorPoolAllItem.from_dict)(data["all"]),
-            any=_decode.list_of(DatabasesViewCollectorPoolAnyItem.from_dict)(data["any"]),
-            selection=_decode.optional(_decode.identity)(data["selection"]),
-            servers=_decode.list_of(DatabasesViewCollectorPoolServersItem.from_dict)(data["servers"]),
+            all=_decode.lenient(_decode.list_of(DatabasesViewCollectorPoolAllItem.from_dict))(data.get("all")),
+            any=_decode.lenient(_decode.list_of(DatabasesViewCollectorPoolAnyItem.from_dict))(data.get("any")),
+            selection=_decode.identity(data.get("selection")),
+            servers=_decode.lenient(_decode.list_of(DatabasesViewCollectorPoolServersItem.from_dict))(data.get("servers")),
             _raw=dict(data),
         )
 

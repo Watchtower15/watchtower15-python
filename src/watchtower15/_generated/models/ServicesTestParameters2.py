@@ -30,10 +30,10 @@ class ServicesTestParameters2:
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
         """Decode the mapping the server sent."""
         return cls(
-            completed_at=_decode.optional(_decode.identity)(data["completed_at"]),
-            requested_at=_decode.optional(_decode.identity)(data["requested_at"]),
-            results=_decode.list_of(_decode.identity)(data["results"]),
-            status=data["status"],
+            completed_at=_decode.identity(data.get("completed_at")),
+            requested_at=_decode.identity(data.get("requested_at")),
+            results=_decode.lenient(_decode.list_of(_decode.identity))(data.get("results")),
+            status=_decode.identity(data.get("status")),
             _raw=dict(data),
         )
 
