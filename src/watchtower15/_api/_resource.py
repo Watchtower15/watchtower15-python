@@ -1,4 +1,4 @@
-"""The bases of the generated areas and the runner protocols they call (the seam, Plan WT15-SDK-00014 D24); bodies come with row 4.1."""
+"""The bases of the generated areas and the runner protocols they call (Plan WT15-SDK-00014 D24)."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ class SyncAPIResource:
     def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]) -> T: ...
 
     def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> T | None:
-        raise NotImplementedError
+        return self._runner.call(operation, path_ids, params, options, decoder).parse()
 
     @overload
     def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: None) -> APIResponse[None]: ...
@@ -70,7 +70,7 @@ class SyncAPIResource:
     def _call_raw(
         self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
     ) -> APIResponse[T] | APIResponse[None]:
-        raise NotImplementedError
+        return self._runner.call(operation, path_ids, params, options, decoder)
 
     def _page(
         self,
@@ -81,7 +81,7 @@ class SyncAPIResource:
         item: Callable[[Any], T],
         meta: Callable[[Any], Any] | None,
     ) -> SyncPage[T]:
-        raise NotImplementedError
+        return self._runner.page(operation, path_ids, params, options, item, meta).parse()
 
     def _page_raw(
         self,
@@ -92,7 +92,7 @@ class SyncAPIResource:
         item: Callable[[Any], T],
         meta: Callable[[Any], Any] | None,
     ) -> APIResponse[SyncPage[T]]:
-        raise NotImplementedError
+        return self._runner.page(operation, path_ids, params, options, item, meta)
 
 
 class AsyncAPIResource:
@@ -110,7 +110,7 @@ class AsyncAPIResource:
     async def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]) -> T: ...
 
     async def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> T | None:
-        raise NotImplementedError
+        return (await self._runner.call(operation, path_ids, params, options, decoder)).parse()
 
     @overload
     async def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: None) -> APIResponse[None]: ...
@@ -121,7 +121,7 @@ class AsyncAPIResource:
     async def _call_raw(
         self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
     ) -> APIResponse[T] | APIResponse[None]:
-        raise NotImplementedError
+        return await self._runner.call(operation, path_ids, params, options, decoder)
 
     def _page(
         self,
@@ -132,7 +132,7 @@ class AsyncAPIResource:
         item: Callable[[Any], T],
         meta: Callable[[Any], Any] | None,
     ) -> AsyncPaginator[T]:
-        raise NotImplementedError
+        return AsyncPaginator(lambda: self._runner.page(operation, path_ids, params, options, item, meta))
 
     async def _page_raw(
         self,
@@ -143,4 +143,4 @@ class AsyncAPIResource:
         item: Callable[[Any], T],
         meta: Callable[[Any], Any] | None,
     ) -> APIResponse[AsyncPage[T]]:
-        raise NotImplementedError
+        return await self._runner.page(operation, path_ids, params, options, item, meta)

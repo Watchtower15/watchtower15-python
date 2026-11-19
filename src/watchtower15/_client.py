@@ -89,7 +89,7 @@ class Client(Resources):
         self._clock = clock
         self._user_agent = UserAgent(self._options.app_info)
         self._sender = Sender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), HttpxTransport(http_client))
-        self._runner = SyncOperationsRunner(self._sender)
+        self._runner = SyncOperationsRunner(self._sender, self._options.api_url)
         super().__init__(self._runner)
 
     @classmethod
@@ -142,7 +142,7 @@ class AsyncClient(AsyncResources):
         self._clock = clock
         self._user_agent = UserAgent(self._options.app_info)
         self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), AsyncHttpxTransport(async_http_client))
-        self._runner = AsyncOperationsRunner(self._sender)
+        self._runner = AsyncOperationsRunner(self._sender, self._options.api_url)
         super().__init__(self._runner)
 
     @classmethod

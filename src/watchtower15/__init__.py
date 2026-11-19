@@ -9,7 +9,29 @@ from watchtower15._client import AsyncClient, Client
 from watchtower15._core.credentials import CredentialFormat
 from watchtower15._http._response import APIResponse, RateLimit, ResponseInfo
 from watchtower15._types import NOT_GIVEN, NotGiven, RequestOptions
-from watchtower15.errors import ConfigurationError, UnexpectedResponseError, WatchTower15Error
+from watchtower15.errors import (
+    APIConnectionError,
+    APIError,
+    APIStatusError,
+    APITimeoutError,
+    AuthenticationError,
+    ConfigurationError,
+    DailyLimitError,
+    InvalidPayloadError,
+    InvalidRequestError,
+    LimitReachedError,
+    LogVolumeLimitError,
+    NotFoundError,
+    PayloadTooLargeError,
+    PaymentRequiredError,
+    PermissionDeniedError,
+    RateLimitError,
+    ServerError,
+    ServiceUnavailableError,
+    UnexpectedResponseError,
+    WaiterTimeoutError,
+    WatchTower15Error,
+)
 
 logging.getLogger("watchtower15").addHandler(logging.NullHandler())  # the library convention: a host application configures logging
 
@@ -19,17 +41,35 @@ except PackageNotFoundError:  # not installed, as in a source checkout on the pa
     __version__ = "dev"
 
 __all__ = [
-    "NOT_GIVEN",
+    "APIConnectionError",
+    "APIError",
     "APIResponse",
+    "APIStatusError",
+    "APITimeoutError",
     "AsyncClient",
+    "AuthenticationError",
     "Client",
     "ConfigurationError",
     "CredentialFormat",
+    "DailyLimitError",
+    "InvalidPayloadError",
+    "InvalidRequestError",
+    "LimitReachedError",
+    "LogVolumeLimitError",
+    "NOT_GIVEN",
+    "NotFoundError",
     "NotGiven",
+    "PayloadTooLargeError",
+    "PaymentRequiredError",
+    "PermissionDeniedError",
     "RateLimit",
+    "RateLimitError",
     "RequestOptions",
     "ResponseInfo",
+    "ServerError",
+    "ServiceUnavailableError",
     "UnexpectedResponseError",
+    "WaiterTimeoutError",
     "WatchTower15Error",
     "__version__",
 ]
