@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from importlib.metadata import PackageNotFoundError, version
 
 from watchtower15._client import AsyncClient, Client
@@ -9,6 +10,8 @@ from watchtower15._core.credentials import CredentialFormat
 from watchtower15._http._response import APIResponse, RateLimit, ResponseInfo
 from watchtower15._types import NOT_GIVEN, NotGiven, RequestOptions
 from watchtower15.errors import ConfigurationError, UnexpectedResponseError, WatchTower15Error
+
+logging.getLogger("watchtower15").addHandler(logging.NullHandler())  # the library convention: a host application configures logging
 
 try:
     __version__ = version("watchtower15")

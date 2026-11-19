@@ -12,7 +12,7 @@ from typing import Any
 from watchtower15._clock import Clock
 from watchtower15._core.options import ClientOptions, check_connect_timeout, check_max_retries, check_max_retry_wait, check_timeout
 from watchtower15._core.secrets import API, LOGS, METRICS, Secrets
-from watchtower15._http import _mapper
+from watchtower15._http import _deprecation, _mapper
 from watchtower15._http._policy import INGEST_429_WAIT_S, MAX_RETRY_WAIT_S, RetryPolicy, jitter, retry_connection, retry_status
 from watchtower15._http._response import ResponseInfo, response_info
 from watchtower15._http._transport import AsyncTransport, Transport, TransportOptions, TransportRequest, TransportResponse
@@ -78,6 +78,7 @@ class Call:
         """A success; or the wait before the next attempt; or the error to raise."""
         core = self._core
         info = response_info(response.status_code, response.headers, self.operation)
+        _deprecation.check(self.operation, response.headers)
         if self.no_content_is_success and response.status_code == 204 and response.body == b"":
             return Answer(204, response.headers, {"data": None}, info)
         if _mapper.is_success(response, self.api):

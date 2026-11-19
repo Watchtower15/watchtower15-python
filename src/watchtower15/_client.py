@@ -8,10 +8,11 @@ from typing import TYPE_CHECKING, NoReturn, Self
 
 from watchtower15._api._runner import AsyncOperationsRunner, SyncOperationsRunner
 from watchtower15._clock import Clock, SystemClock
-from watchtower15._core import environment, user_agent
+from watchtower15._core import environment
 from watchtower15._core.options import ClientOptions, check_app_info, check_connect_timeout, check_max_retries, check_timeout
 from watchtower15._core.secrets import API, LOGS, METRICS, Secrets, clean
 from watchtower15._core.urls import base_url
+from watchtower15._core.user_agent import UserAgent
 from watchtower15._generated._resources import AsyncResources, Resources
 from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
 from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
@@ -86,7 +87,8 @@ class Client(Resources):
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
-        self._sender = Sender(SenderCore(self._options, self._secrets, clock, user_agent.build), HttpxTransport(http_client))
+        self._user_agent = UserAgent(self._options.app_info)
+        self._sender = Sender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), HttpxTransport(http_client))
         self._runner = SyncOperationsRunner(self._sender)
         super().__init__(self._runner)
 
@@ -95,6 +97,10 @@ class Client(Resources):
         """A client from `WT15_API_KEY`, `WT15_METRICS_TOKEN`, `WT15_LOGS_TOKEN`, `WT15_API_URL` and `WT15_INGEST_URL`; a named override wins, an unknown one is refused."""
         values = _overrides(None, overrides, (*_OVERRIDES, "http_client"))
         return cls(**values)  # pyright: ignore[reportArgumentType] -- the names are checked above; each value is checked by __init__
+
+    def _use_framework(self, name: str, framework_version: str) -> None:
+        """Internal: an integration names its framework once; the first stays."""
+        self._user_agent.use_framework(name, framework_version)
 
     def close(self) -> None:
         """Release the connections."""
@@ -134,7 +140,8 @@ class AsyncClient(AsyncResources):
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
-        self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, user_agent.build), AsyncHttpxTransport(async_http_client))
+        self._user_agent = UserAgent(self._options.app_info)
+        self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), AsyncHttpxTransport(async_http_client))
         self._runner = AsyncOperationsRunner(self._sender)
         super().__init__(self._runner)
 
@@ -143,6 +150,10 @@ class AsyncClient(AsyncResources):
         """`Client.from_environment()` for the asynchronous client."""
         values = _overrides(None, overrides, (*_OVERRIDES, "async_http_client"))
         return cls(**values)  # pyright: ignore[reportArgumentType] -- the names are checked above; each value is checked by __init__
+
+    def _use_framework(self, name: str, framework_version: str) -> None:
+        """Internal: an integration names its framework once; the first stays."""
+        self._user_agent.use_framework(name, framework_version)
 
     async def aclose(self) -> None:
         """Release the connections."""
