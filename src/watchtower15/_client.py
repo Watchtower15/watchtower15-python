@@ -18,7 +18,7 @@ from watchtower15._generated.models.MeView import MeView
 from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
 from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
 from watchtower15._http._response import APIResponse
-from watchtower15._http._sender import AsyncSender, Sender, SenderCore
+from watchtower15._http._sender import AsyncSender, Sender, SenderCore, require_credential
 from watchtower15._types import RequestOptions
 from watchtower15.errors import ConfigurationError
 from watchtower15.ingest._publishers import AsyncIngestServices, IngestServices
@@ -146,6 +146,11 @@ class Client(Resources):
     def with_raw_response(self) -> ClientWithRawResponse:
         """`me()` and `request()` answering an `APIResponse` that also holds the status, headers and rate limit."""
         return ClientWithRawResponse(self._runner)
+
+    def _metrics_token_hash(self) -> str:
+        """Internal: `sha256` of the metrics token (a callable is called now), for a key the aggregator derives; refuses when none is configured."""
+        require_credential(self._secrets, METRICS, "metrics token hash")
+        return self._secrets.token_hash(METRICS) or ""
 
     def close(self) -> None:
         """Release the connections."""
