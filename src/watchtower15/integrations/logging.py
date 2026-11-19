@@ -11,6 +11,7 @@ import json
 import logging
 import threading
 import time
+import weakref
 from collections import deque
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -23,6 +24,12 @@ from watchtower15.logs._shipper import LogFlushReport, LogShipper
 _STANDARD = frozenset(logging.makeLogRecord({}).__dict__) | {"message", "asctime", "taskName"}
 _LEVELS = ((50, "critical"), (40, "error"), (30, "warning"), (20, "info"))
 DRAIN_TIMEOUT_S = 10.0
+_handlers: weakref.WeakSet[WatchTower15Handler] = weakref.WeakSet()
+
+
+def drain_all(timeout: float | None = None) -> list[LogFlushReport]:
+    """Drain every live handler (a serverless invocation's end, `per_request` mode); each report, never raising."""
+    return [handler.drain(timeout) for handler in list(_handlers)]
 
 
 def level_name(levelno: int) -> str:
@@ -80,6 +87,7 @@ class WatchTower15Handler(logging.Handler):
         self._overflow = 0
         self._internal = 0
         _fork.register(self)
+        _handlers.add(self)
 
     def reinit_after_fork(self) -> None:
         """In a forked child: new locks, an empty queue and no thread (started again at the first record)."""

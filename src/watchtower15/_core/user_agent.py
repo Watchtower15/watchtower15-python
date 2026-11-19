@@ -24,6 +24,27 @@ def package_version() -> str:
         return "dev"
 
 
+_process_framework: str | None = None
+
+
+def set_framework(name: str, framework_version: str) -> None:
+    """Name the framework the process runs under, for every client that names none of its own. The first stays and a later call is ignored (a DEBUG line on the `watchtower15` logger),
+    since the header carries one framework and a Django project's Celery worker loads both integrations: Django's `ready()` comes first, Celery's `worker_process_init` later."""
+    global _process_framework
+    if _FRAMEWORK_NAME.fullmatch(name) is None or _FRAMEWORK_VERSION.fullmatch(framework_version) is None:
+        raise ValueError("The framework name or version has an invalid form.")
+    if _process_framework is not None:
+        _LOG.debug("watchtower15: the framework is already %s; %s/%s is ignored", _process_framework, name, framework_version)
+        return
+    _process_framework = f"{name}/{framework_version}"
+
+
+def reset_framework() -> None:
+    """Forget the process's framework (for tests)."""
+    global _process_framework
+    _process_framework = None
+
+
 class UserAgent:
     """One client's identifier."""
 
@@ -31,6 +52,7 @@ class UserAgent:
         self._app_info = app_info
         self._framework: str | None = None
         self._built: str | None = None
+        self._built_framework: str | None = None
 
     def use_framework(self, name: str, framework_version: str) -> None:
         """Name the framework the client runs under; a second call is ignored (a DEBUG line on the `watchtower15` logger)."""
@@ -44,12 +66,14 @@ class UserAgent:
 
     def build(self) -> str:
         """The header: the version with a leading `v` removed, any character outside `[0-9A-Za-z.+-]` made `-`, cut to 44."""
-        if self._built is None:
+        framework = self._framework or _process_framework
+        if self._built is None or self._built_framework != framework:
+            self._built_framework = framework
             raw = package_version()
             raw = raw[1:] if raw.startswith("v") else raw
             header = f"watchtower15-python/{_UNSAFE.sub('-', raw)[:44] or 'dev'} python/{sys.version_info.major}.{sys.version_info.minor}"
-            if self._framework:
-                header += " " + self._framework
+            if framework:
+                header += " " + framework
             if self._app_info:
                 header += " " + self._app_info
             self._built = header
