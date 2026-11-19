@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._types import JsonValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class AlarmsListItem:
     acknowledged: bool
     """Whether the open incident has been acknowledged."""
@@ -61,7 +61,7 @@ class AlarmsListItem:
     """The alarm's own value, else the rule's default."""
     warning_window_minutes: int | None
     """The window, in minutes, the warning threshold is judged over; null when the alarm has none."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersIncidentsItemResolvedBy import ServersIncidentsItemResolvedBy
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersIncidentsItem:
     acknowledged_at: datetime | None
     """Epoch milliseconds. When the incident was acknowledged; null while it is not."""
@@ -57,7 +57,7 @@ class ServersIncidentsItem:
     """Epoch milliseconds. When the incident was triggered."""
     uuid: str
     """The UUID of the incident."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

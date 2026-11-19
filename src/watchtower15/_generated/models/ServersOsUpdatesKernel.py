@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesKernel:
     """The kernel: the one running, the newest one present on the host, and whether a newer one is waiting; null for a server that has not reported."""
     newest_present: str | None
@@ -21,7 +21,7 @@ class ServersOsUpdatesKernel:
     """The kernel release running now."""
     update_available: bool | None
     """Whether a newer kernel is waiting to be installed."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

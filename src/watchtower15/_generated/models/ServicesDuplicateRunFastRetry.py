@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,14 +12,14 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServicesDuplicateRunFastRetry:
     """The whole-run fast retry: how often a failed run is retried at once, and how long it waits between tries."""
     count: int
     """How many times a failed run is retried at once, 0 to 3."""
     interval_ms: int
     """The pause between fast retries, in milliseconds, 0 to 60,000."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

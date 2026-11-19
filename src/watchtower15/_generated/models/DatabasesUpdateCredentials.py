@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.DatabasesUpdateCredentialsKeys import DatabasesUpdateCredentialsKeys
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesUpdateCredentials:
     """Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (`file` `{method}`, `socket` and `aws_iam` `{method, user}`, `aws_secrets_manager` `{method, secret, keys}`, `aws_ssm_parameter` `{method, user, password_parameter, redaction_key_parameter}`); null when none is set. With `file` the collector reads `/etc/wt15-server-agent/databases.d/<database uuid>.cnf` on its server, a path WatchTower15 does not record. `PUT` takes the same object as `credential_ref`, so it can be sent back."""
     keys: DatabasesUpdateCredentialsKeys | None = None
@@ -28,7 +28,7 @@ class DatabasesUpdateCredentials:
     """With `aws_secrets_manager`: the ARN of the AWS Secrets Manager secret that holds the credentials, a reference, never its value."""
     user: str | None = None
     """The database user the collector signs in as; with `socket`, `aws_ssm_parameter` and `aws_iam`."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

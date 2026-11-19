@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.IncidentsResolveResolvedBy import IncidentsResolveResolvedBy
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class IncidentsResolve:
     """The incident after the call, with whether the call changed it and how the condition is treated."""
     changed: bool
@@ -30,7 +30,7 @@ class IncidentsResolve:
     """One of `open`, `acknowledged`, `resolved`."""
     uuid: str
     """The incident's uuid."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

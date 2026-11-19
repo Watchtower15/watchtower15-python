@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersSecurityFindingDismissal:
     """Null when the finding is not dismissed; `scope` is `server` or `organisation` for a posture check, `server` for a compromise indicator and null for a vulnerability."""
     at: datetime | None
@@ -26,7 +26,7 @@ class ServersSecurityFindingDismissal:
     """The day the dismissal is reviewed, `YYYY-MM-DD`; null when none was set."""
     scope: str | None
     """Whether a posture check is dismissed for this `server` or the whole `organisation`; `server` for a compromise indicator; null for a vulnerability."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

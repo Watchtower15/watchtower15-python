@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesCollectorHistoryItem:
     action: str
     """What happened: `promoted` (a standby became the active collector), `assigned` (a server was given a role), `demoted` (the active collector stopped) or `none` (the database was left with no collector)."""
@@ -27,7 +27,7 @@ class DatabasesCollectorHistoryItem:
     """`active` or `standby` on an `assigned` row; null on every other."""
     server_uuid: str | None
     """The uuid of the server the row is about; null when the row has none, as on every `none` row and on rows recorded before the uuid was kept."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

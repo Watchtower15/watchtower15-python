@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersDiskReportReport:
     """The report's state: when it was made and what it found. `generated_at` and the summary fields describe the snapshot served, so a failed run leaves them describing the report it kept."""
     alarm_incident_uuid: str | None
@@ -42,7 +42,7 @@ class ServersDiskReportReport:
     """Used space the walk could not attribute to a path, in bytes; can be negative. Null until one has finished."""
     walked_bytes: int | None
     """Bytes the walk counted under the volume; null until one has finished."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

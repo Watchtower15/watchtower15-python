@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.enums import SourceTypeValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class LogSourcesCreateBody:
     active: bool | None = None
     """Whether the source is switched on."""
@@ -31,7 +31,7 @@ class LogSourcesCreateBody:
     """The source's type; only `custom_source` can be created today."""
     tag_uuids: list[str | None] | None = None
     """The uuids of the tags to put on the source."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

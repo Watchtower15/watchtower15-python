@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class IncidentsViewNotificationsItem:
     channel: str
     """The channel it went out on, such as `email` or `slack`: an open set."""
@@ -21,7 +21,7 @@ class IncidentsViewNotificationsItem:
     """Epoch milliseconds. When the notification was sent; null when it was not sent."""
     status: str
     """How it went: `sent`, `failed`, `skipped` or `queued`, as the notifier records it; an open set."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

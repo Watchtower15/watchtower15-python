@@ -15,9 +15,7 @@ T = TypeVar("T")
 class OperationRunner(Protocol):
     """What the sync areas call (implemented by `_api/_runner.py`, never by the client's class)."""
 
-    def call(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
-    ) -> APIResponse[T]: ...
+    def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> APIResponse[T]: ...
 
     def page(
         self,
@@ -33,9 +31,7 @@ class OperationRunner(Protocol):
 class AsyncOperationRunner(Protocol):
     """What the async areas call."""
 
-    def call(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
-    ) -> Awaitable[APIResponse[T]]: ...
+    def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> Awaitable[APIResponse[T]]: ...
 
     def page(
         self,
@@ -69,9 +65,7 @@ class SyncAPIResource:
     def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: None) -> APIResponse[None]: ...
 
     @overload
-    def _call_raw(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]
-    ) -> APIResponse[T]: ...
+    def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]) -> APIResponse[T]: ...
 
     def _call_raw(
         self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
@@ -115,20 +109,14 @@ class AsyncAPIResource:
     @overload
     async def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]) -> T: ...
 
-    async def _call(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None
-    ) -> T | None:
+    async def _call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> T | None:
         raise NotImplementedError
 
     @overload
-    async def _call_raw(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: None
-    ) -> APIResponse[None]: ...
+    async def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: None) -> APIResponse[None]: ...
 
     @overload
-    async def _call_raw(
-        self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]
-    ) -> APIResponse[T]: ...
+    async def _call_raw(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T]) -> APIResponse[T]: ...
 
     async def _call_raw(
         self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None

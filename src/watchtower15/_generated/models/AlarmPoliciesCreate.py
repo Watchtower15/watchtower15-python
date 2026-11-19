@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.AlarmPoliciesCreateNotifiesItem import AlarmPoliciesCreateNotifiesItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class AlarmPoliciesCreate:
     """The created alarm policy."""
     all_channels: bool
@@ -34,7 +34,7 @@ class AlarmPoliciesCreate:
     """Who the policy notifies besides its `all_…` switches."""
     uuid: str
     """The policy's uuid."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

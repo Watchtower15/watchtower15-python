@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, Literal, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._types import JsonValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServicesParameterTestResult2:
     completed_at: JsonValue
     """Always null here: there is no test."""
@@ -23,7 +23,7 @@ class ServicesParameterTestResult2:
     """Always empty here: there is no test."""
     status: Literal["none"]
     """Always `none` here: no test has been asked for, or the last one was answered more than 10 minutes ago."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

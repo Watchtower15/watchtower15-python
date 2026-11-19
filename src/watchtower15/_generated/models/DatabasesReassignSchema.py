@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.DatabasesReassignSchemaObjectCounts import DatabasesReassignSchemaObjectCounts
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesReassignSchema:
     """The schema collector's state; its first seven fields are null while no pass has run."""
     history_started_at: datetime | None
@@ -35,7 +35,7 @@ class DatabasesReassignSchema:
     """Why passes are paused, when they are."""
     paused_since: datetime | None
     """Epoch milliseconds. Since when schema passes are paused; null when they are not."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

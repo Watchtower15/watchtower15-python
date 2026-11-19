@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, Literal, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._types import JsonValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersSecurityFindingsItemPosture:
     dismissed: bool
     """Whether the finding is dismissed."""
@@ -39,7 +39,7 @@ class ServersSecurityFindingsItemPosture:
     """The vulnerability id for a vulnerability, the check's title for a posture check, the indicator's title for a compromise indicator."""
     uuid: str
     """The UUID of the finding."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.AlarmPoliciesUpdateBodyNotifiesItem import AlarmPoliciesUpdateBodyNotifiesItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class AlarmPoliciesUpdateBody:
     all_channels: bool | None = None
     """Whether every alarm channel of the organisation is notified."""
@@ -30,7 +30,7 @@ class AlarmPoliciesUpdateBody:
     """The policy's name, up to 255 characters."""
     notifies: list[AlarmPoliciesUpdateBodyNotifiesItem] | None = None
     """Who the policy notifies besides its `all_…` switches, a full replacement of the saved ones: each a user, an alarm channel (`destination`) or a contact group. A kind whose `all_…` switch is on needs none."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

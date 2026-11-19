@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.MetricSourcesPreviewTagChangesRemovedItem import MetricSourcesPreviewTagChangesRemovedItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class MetricSourcesPreviewTagChanges:
     """The effect the tag change would have on the source's metrics."""
     added: list[MetricSourcesPreviewTagChangesAddedItem]
@@ -28,7 +28,7 @@ class MetricSourcesPreviewTagChanges:
     """How many metrics the source owns."""
     removed: list[MetricSourcesPreviewTagChangesRemovedItem]
     """The tags the change removes from the source, ordered by group then name, each with how many metrics it changes."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

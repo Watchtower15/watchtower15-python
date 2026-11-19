@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -14,14 +14,14 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.HealthSummaryScansServices import HealthSummaryScansServices
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class HealthSummaryScans:
     """How many scans ran recently, by kind of resource."""
     domains: HealthSummaryScansDomains
     """The domain scan counts, or `available: false` and nothing else when the key may not view domains."""
     services: HealthSummaryScansServices
     """The service scan counts, or `available: false` and nothing else when the key may not view services."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersOsUpdatesPackagesItemAdvisoriesItem import ServersOsUpdatesPackagesItemAdvisoriesItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesPackagesItem:
     advisories: list[ServersOsUpdatesPackagesItemAdvisoriesItem]
     """`latest` only: every advisory that names the package at a version newer than installed and not newer than the available one, worst severity first, then the id descending, at most 16; `cve_ids` are at most 32 CVE ids from Amazon's metadata and `cve_ids_truncated` says more exist, and `severity` is one of `critical`, `important`, `moderate`, `low`, `unknown`. Never null: it is empty on `host`, and empty when none is known, so a `latest` row with `advisory` set and `advisories` empty was matched before the advisories were kept, and has them after the next hourly match (about an hour for an `aarch64` server, about two for an `x86_64` one)."""
@@ -39,7 +39,7 @@ class ServersOsUpdatesPackagesItem:
     """One of `critical`, `important`, `moderate`, `low`, `unknown` for a security update (`unknown` when its advisory carries none of the four); null when it is not a security update."""
     vendor_severity: str | None
     """The vendor's own word for the severity; null when it gave none."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

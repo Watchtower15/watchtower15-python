@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersOsUpdatesReleaseLocked import ServersOsUpdatesReleaseLocked
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdates:
     """The server's OS-updates summary."""
     at_latest: ServersOsUpdatesAtLatest | None
@@ -48,7 +48,7 @@ class ServersOsUpdates:
     """Whether the last report is older than two days; null for a server that has not reported."""
     status: str
     """One of `ok`, `no_metadata`, `unsupported`, `failed`, `not_reported`: `not_reported` for a server that never reported (every other field is then null but `recheck`), `no_metadata` for a host whose package manager publishes no metadata, a Windows server included."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesVerifyCredentialsKeys:
     """With `aws_secrets_manager`: the names of the JSON keys inside the secret that hold the user, the password and the redaction key; names, never values."""
     password: str
@@ -21,7 +21,7 @@ class DatabasesVerifyCredentialsKeys:
     """The name of the JSON key inside the secret that holds the redaction key."""
     user: str
     """The name of the JSON key inside the secret that holds the user."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

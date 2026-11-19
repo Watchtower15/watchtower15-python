@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersOsUpdatesAtLatestSecurityByLevel import ServersOsUpdatesAtLatestSecurityByLevel
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesAtLatest:
     """What the host would have if it were at the latest Amazon Linux 2023 release, matched from its package inventory against Amazon's own metadata. `status` is one of `matched`, `no_inventory`, `index_unavailable`, `awaiting_match` (nothing is stored yet); the counts are null unless stored; `security_by_level` is null unless all five levels are stored, so a server last matched before they were added answers null until its next hourly match; `advisory_counts` counts the distinct advisories; `matched_at` and `checked_at` are epoch milliseconds (when the match was made, and last confirmed against a fresh index); `stale` is true when the confirmation is missing or older than two days. Null for a server that is not locked to a release: it follows `latest`, is not Amazon Linux 2023, or reported `unsupported`."""
     advisory_counts: ServersOsUpdatesAtLatestAdvisoryCounts | None
@@ -44,7 +44,7 @@ class ServersOsUpdatesAtLatest:
     """How many of them are security updates; null unless stored."""
     updates_total: int | None
     """How many updates the latest release would install; null unless stored."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

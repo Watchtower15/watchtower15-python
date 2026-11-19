@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.enums import AlarmChannelsCreateBodyTypeValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class AlarmChannelsCreateBody:
     active: bool | None = None
     """Whether the channel is switched on; defaults to on."""
@@ -23,7 +23,7 @@ class AlarmChannelsCreateBody:
     """The channel's type: `slack`, `teams` or `webhook`. It cannot be changed afterwards."""
     webhook_url: str
     """The destination: a public HTTPS URL (for Slack the incoming-webhook URL), up to 2048 characters. It is write-only: no answer returns it."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

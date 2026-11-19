@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersLatestSample import ServersLatestSample
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersLatest:
     """The server's current state."""
     agent_last_seen_at: datetime | None
@@ -40,7 +40,7 @@ class ServersLatest:
     """The server's Security Health, from the open incidents of its security alarms (vulnerabilities, updates, posture, exposure, compromise indicators, and the freshness of the package list and the posture facts those findings rest on): one of `unknown`, `healthy`, `warning`, `critical`. `unknown` until a security alarm has measured the server; a fresh package list or fresh posture facts alone never lift it."""
     uuid: str
     """The UUID of the server."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

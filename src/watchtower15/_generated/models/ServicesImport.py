@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServicesImportParametersNeededItem import ServicesImportParametersNeededItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServicesImport:
     """The step, the parameters it needs and what was not read."""
     parameters_needed: list[ServicesImportParametersNeededItem]
@@ -23,7 +23,7 @@ class ServicesImport:
     """The step the source makes, ready for `steps` in a create or an update. Every credential in it is a `{{param.name}}` reference."""
     unread_flags: list[str]
     """The flags or parts of the source that were not read."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

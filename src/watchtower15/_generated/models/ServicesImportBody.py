@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.enums import SourceValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServicesImportBody:
     operation: str | None = None
     """With `openapi`, the operation to read: its `operationId`, or `METHOD path` such as `GET /pets/{petId}`."""
@@ -23,7 +23,7 @@ class ServicesImportBody:
     """The pasted cURL command or OpenAPI document (JSON or YAML), up to 1 MB. It is never logged."""
     url: str | None = None
     """Refused: a document is pasted, never fetched."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersOsUpdatesHostSecurityByLevel import ServersOsUpdatesHostSecurityByLevel
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesHost:
     """What the host's own package manager sees inside its locked release. `updates_security` is null, never 0, when the host's package sources publish no security data (`security_published` false); `security_by_level` counts the security updates by advisory severity, `unknown` the ones whose advisory carries none of the four, and is null until the host's first report after the five levels were added and ALWAYS on an apt server (Ubuntu, Debian), whose agent sends the total and never the levels: an apt server's caller reads `updates_security`; `security_pending_since` is epoch milliseconds, the day the oldest waiting security update was first seen, null when none; `packages_truncated` is true when the stored list stopped at 500 packages. Null for a server that has not reported."""
     packages_truncated: bool
@@ -29,7 +29,7 @@ class ServersOsUpdatesHost:
     """How many of them are security updates; null, never 0, when the host's package sources publish no security data."""
     updates_total: int | None
     """How many updates the host's package manager lists inside its locked release; null when none is stored."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersUpdateBody:
     active: bool | None = None
     """Whether monitoring is switched on."""
@@ -26,7 +26,7 @@ class ServersUpdateBody:
     """The server profile, as `/v1/server-profiles` lists it; the new profile's alarm templates follow, as in the console."""
     tag_uuids: list[str | None] | None = None
     """The uuids of the tags the server carries."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

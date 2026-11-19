@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersOsUpdatesRecheckLast import ServersOsUpdatesRecheckLast
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesRecheck:
     """The recheck. `state` is the answer `servers.recheckOsUpdates` would give now: `available`, or one of `unsupported` (a Windows server), `container`, `agent_update` (the agent needs updating), `not_active`, `pending` (a recheck is waiting for the agent), `too_soon` (one every 10 minutes: `available_at`, epoch milliseconds, is when). `last` is the server's newest recheck: its `uuid`, its `status` (one of `pending`, `dispatched`, `completed`, `expired`) and times in epoch milliseconds; `completed` means a report arrived, and the counts are current only when this summary's `status` is `ok`. Null when the server has none."""
     available_at: datetime | None
@@ -23,7 +23,7 @@ class ServersOsUpdatesRecheck:
     """The server's newest recheck; null when it has none."""
     state: str
     """One of `available`, `unsupported`, `container`, `agent_update`, `not_active`, `pending`, `too_soon`."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

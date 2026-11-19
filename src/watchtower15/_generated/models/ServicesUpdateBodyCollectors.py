@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
 from collections.abc import Sequence
-from dataclasses import dataclass, field
-from typing import Any, Required, TYPE_CHECKING, TypedDict
+from typing import Any, TYPE_CHECKING, TypedDict
 
 from watchtower15._api import _decode
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.enums import SelectionValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServicesUpdateBodyCollectors:
     """The servers that run the check, chosen by hand or by tags; omit to leave the pool unchanged."""
     all: list[str] | None = None
@@ -25,7 +25,7 @@ class ServicesUpdateBodyCollectors:
     """`servers` for a hand-picked list, `tags` for servers chosen by their tags."""
     servers: list[str] | None = None
     """The uuids of the servers to use, in order, with selection `servers`; at most 50."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

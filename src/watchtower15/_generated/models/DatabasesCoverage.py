@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.DatabasesCoverageWindow import DatabasesCoverageWindow
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesCoverage:
     """The database's coverage share and bands for the window."""
     available: bool
@@ -29,7 +29,7 @@ class DatabasesCoverage:
     """The covered share of the time the database should have reported, from 0 to 1; null when nothing was expected yet (the database has not connected) or coverage is unavailable."""
     window: DatabasesCoverageWindow
     """The window the coverage covers."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
 from collections.abc import Sequence
-from dataclasses import dataclass, field
-from typing import Any, Required, TYPE_CHECKING, TypedDict
+from typing import Any, TYPE_CHECKING, TypedDict
 
 from watchtower15._api import _decode
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.enums import ChannelsValue, TargetTypeValue
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class AlarmPoliciesUpdateBodyNotifiesItem:
     channels: list[ChannelsValue] | None = None
     """For a user target, the ways the user is reached: `email`, `sms`, `whatsapp`; email when none is given."""
@@ -22,7 +22,7 @@ class AlarmPoliciesUpdateBodyNotifiesItem:
     """What the target is: `user`, `destination` (an alarm channel) or `contact_group`."""
     target_uuid: str | None = None
     """The target's uuid, in this organisation."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

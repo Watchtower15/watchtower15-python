@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersUpdateVolumeOpenIncidents import ServersUpdateVolumeOpenIncidents
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersUpdateVolume:
     """The volume after the change."""
     classification: str
@@ -47,7 +47,7 @@ class ServersUpdateVolume:
     """Space in use as a percentage; null when no usage is available."""
     uuid: str
     """The UUID of the volume."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.ServersDiskReportReport import ServersDiskReportReport
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersDiskReport:
     """The volume's disk usage report."""
     report: ServersDiskReportReport
@@ -23,7 +23,7 @@ class ServersDiskReport:
     """The snapshot of the last finished walk; null until one is stored, and when `snapshot_error` is set."""
     snapshot_error: str | None
     """One of `missing` (the stored object is gone), `too_large` (it inflates past the limit) or `corrupt` (it cannot be read); null when the snapshot was read, or there is none."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

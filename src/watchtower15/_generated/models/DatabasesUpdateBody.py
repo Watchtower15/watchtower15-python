@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.DatabasesUpdateBodyStorage import DatabasesUpdateBodyStorage
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesUpdateBody:
     auth_method: AuthMethodValue | None = None
     """How the collector signs in to the database; one of the methods the database's engine supports."""
@@ -57,7 +57,7 @@ class DatabasesUpdateBody:
     """How the collector secures its connection with TLS; one of the modes the database's engine supports."""
     tls_server_name: str | None = None
     """The server name the collector expects in the database's TLS certificate. Accepted, never returned."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class ServersOsUpdatesPackagesMeta:
     """Facts about the whole answer: the `scope` read (one of `host`, `latest`); `updates_total`, how many updates are pending in that scope as the summary counts them, null when none is stored, so a caller sees when the list holds fewer rows than are pending; `truncated`, true when the stored list stopped at 500 packages."""
     scope: str
@@ -21,7 +21,7 @@ class ServersOsUpdatesPackagesMeta:
     """Whether the stored list stopped at 500 packages."""
     updates_total: int | None
     """How many updates are pending in that scope, as the summary counts them; null when none is stored."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

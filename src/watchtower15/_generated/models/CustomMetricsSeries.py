@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.CustomMetricsSeriesWindow import CustomMetricsSeriesWindow
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class CustomMetricsSeries:
     """The metric's points over the window."""
     aggregation: str | None
@@ -34,7 +34,7 @@ class CustomMetricsSeries:
     """The width of one step in seconds, the `step` sent or the one the window's length chose: a point summarises the step that ends at its time."""
     window: CustomMetricsSeriesWindow
     """The window the series covers."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

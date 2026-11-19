@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesCapabilitiesLayersItem:
     availability: str
     """`available` (collected), `not_applicable` (this database cannot have the layer) or `not_collected` (it can, and is not collected yet)."""
@@ -22,7 +22,7 @@ class DatabasesCapabilitiesLayersItem:
     """A code for what would make the layer collected, such as `awaiting_probe`, `agent_update` or `waiting`; each layer has its own codes and more may be added; null unless `availability` is `not_collected`."""
     scope: str | None
     """Why a not applicable layer is not applicable: `engine`, `provider` or `endpoint`; null on any other state."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

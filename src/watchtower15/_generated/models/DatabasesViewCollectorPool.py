@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.DatabasesViewCollectorPoolServersItem import DatabasesViewCollectorPoolServersItem
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesViewCollectorPool:
     """The rule that picks the database's collectors, as stored; `GET /v1/databases/{database_uuid}/collectors` lists the servers it picks now, and `PUT` takes the same rule as `collectors`, by uuid."""
     all: list[DatabasesViewCollectorPoolAllItem]
@@ -26,7 +26,7 @@ class DatabasesViewCollectorPool:
     """`servers` (the servers listed, in order of preference), `tags` (the servers carrying the tags) or null when no rule is set."""
     servers: list[DatabasesViewCollectorPoolServersItem]
     """The servers listed, in order of preference; an archived or deleted server is left out."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

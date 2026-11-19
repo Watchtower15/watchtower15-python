@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, TYPE_CHECKING
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from typing import Self
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class DatabasesFailoversItem:
     at: datetime
     """Epoch milliseconds. When the failover was recorded, to the second; the window and the order follow it."""
@@ -21,7 +21,7 @@ class DatabasesFailoversItem:
     """Epoch milliseconds. When the collector's snapshot that showed the failover was taken; null on a failover whose snapshot did not carry it."""
     server_uuid: str | None
     """The uuid of the server whose collector reported the failover; null when the row has none."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod

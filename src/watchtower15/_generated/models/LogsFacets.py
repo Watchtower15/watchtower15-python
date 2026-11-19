@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
 from watchtower15._api import _decode
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from watchtower15._generated.models.LogsFacetsWindow import LogsFacetsWindow
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class LogsFacets:
     """The level and stream counts of the matching lines."""
     levels: list[LogsFacetsLevelsItem]
@@ -24,7 +24,7 @@ class LogsFacets:
     """The streams of the matching lines, with their line counts; the stream filter is not applied to this list."""
     window: LogsFacetsWindow
     """The time window the lines were counted in; a window that ended in the future ends now."""
-    _raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    _raw: dict[str, Any] = dataclasses.field(default_factory=dict[str, Any], repr=False, compare=False)
     """The mapping the server sent, which `to_dict()` writes the known fields over."""
 
     @classmethod
