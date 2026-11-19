@@ -30,5 +30,7 @@ class DatabasesAcceptKeyBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["fingerprint"] = _decode.encode(self.fingerprint)
+        v_fingerprint: Any = self.fingerprint
+        if v_fingerprint is not None or "fingerprint" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["fingerprint"] = _decode.encode(v_fingerprint)
         return out

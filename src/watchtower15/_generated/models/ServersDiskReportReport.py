@@ -68,17 +68,43 @@ class ServersDiskReportReport:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["alarm_incident_uuid"] = _decode.encode(self.alarm_incident_uuid)
-        out["duration_ms"] = _decode.encode(self.duration_ms)
-        out["entry_count"] = _decode.encode(self.entry_count)
-        out["error"] = _decode.encode(self.error)
-        out["generated_at"] = _decode.encode(self.generated_at)
-        out["largest_bytes"] = _decode.encode(self.largest_bytes)
-        out["largest_path"] = _decode.encode(self.largest_path)
-        out["requested_at"] = _decode.encode(self.requested_at)
-        out["status"] = _decode.encode(self.status)
-        out["trigger"] = _decode.encode(self.trigger)
-        out["truncated"] = _decode.encode(self.truncated)
-        out["unaccounted_bytes"] = _decode.encode(self.unaccounted_bytes)
-        out["walked_bytes"] = _decode.encode(self.walked_bytes)
+        v_alarm_incident_uuid: Any = self.alarm_incident_uuid
+        if v_alarm_incident_uuid is not None or "alarm_incident_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["alarm_incident_uuid"] = _decode.encode(v_alarm_incident_uuid)
+        v_duration_ms: Any = self.duration_ms
+        if v_duration_ms is not None or "duration_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["duration_ms"] = _decode.encode(v_duration_ms)
+        v_entry_count: Any = self.entry_count
+        if v_entry_count is not None or "entry_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["entry_count"] = _decode.encode(v_entry_count)
+        v_error: Any = self.error
+        if v_error is not None or "error" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error"] = _decode.encode(v_error)
+        v_generated_at: Any = self.generated_at
+        if v_generated_at is not None or "generated_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["generated_at"] = _decode.encode(v_generated_at)
+        v_largest_bytes: Any = self.largest_bytes
+        if v_largest_bytes is not None or "largest_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["largest_bytes"] = _decode.encode(v_largest_bytes)
+        v_largest_path: Any = self.largest_path
+        if v_largest_path is not None or "largest_path" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["largest_path"] = _decode.encode(v_largest_path)
+        v_requested_at: Any = self.requested_at
+        if v_requested_at is not None or "requested_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["requested_at"] = _decode.encode(v_requested_at)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_trigger: Any = self.trigger
+        if v_trigger is not None or "trigger" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["trigger"] = _decode.encode(v_trigger)
+        v_truncated: Any = self.truncated
+        if v_truncated is not None or "truncated" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["truncated"] = _decode.encode(v_truncated)
+        v_unaccounted_bytes: Any = self.unaccounted_bytes
+        if v_unaccounted_bytes is not None or "unaccounted_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unaccounted_bytes"] = _decode.encode(v_unaccounted_bytes)
+        v_walked_bytes: Any = self.walked_bytes
+        if v_walked_bytes is not None or "walked_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["walked_bytes"] = _decode.encode(v_walked_bytes)
         return out

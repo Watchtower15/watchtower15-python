@@ -34,7 +34,9 @@ class ServerProfilesCreateBodyLogFilesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["path"] = _decode.encode(self.path)
+        v_path: Any = self.path
+        if v_path is not None or "path" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["path"] = _decode.encode(v_path)
         if self.source_type is None:
             out.pop("source_type", None)
         else:

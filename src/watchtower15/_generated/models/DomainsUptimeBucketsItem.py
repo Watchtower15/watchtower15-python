@@ -46,10 +46,22 @@ class DomainsUptimeBucketsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["bucket"] = _decode.encode(self.bucket)
-        out["http_non_www"] = _decode.encode(self.http_non_www)
-        out["http_www"] = _decode.encode(self.http_www)
-        out["https_non_www"] = _decode.encode(self.https_non_www)
-        out["https_www"] = _decode.encode(self.https_www)
-        out["total"] = _decode.encode(self.total)
+        v_bucket: Any = self.bucket
+        if v_bucket is not None or "bucket" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bucket"] = _decode.encode(v_bucket)
+        v_http_non_www: Any = self.http_non_www
+        if v_http_non_www is not None or "http_non_www" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["http_non_www"] = _decode.encode(v_http_non_www)
+        v_http_www: Any = self.http_www
+        if v_http_www is not None or "http_www" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["http_www"] = _decode.encode(v_http_www)
+        v_https_non_www: Any = self.https_non_www
+        if v_https_non_www is not None or "https_non_www" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["https_non_www"] = _decode.encode(v_https_non_www)
+        v_https_www: Any = self.https_www
+        if v_https_www is not None or "https_www" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["https_www"] = _decode.encode(v_https_www)
+        v_total: Any = self.total
+        if v_total is not None or "total" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["total"] = _decode.encode(v_total)
         return out

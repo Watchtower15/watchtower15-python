@@ -104,7 +104,9 @@ class ServerProfilesUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["description"] = _decode.encode(self.description)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
         if self.interval_sysinfo is None:
             out.pop("interval_sysinfo", None)
         else:
@@ -117,14 +119,30 @@ class ServerProfilesUpdateBody:
             out.pop("limit_process_series", None)
         else:
             out["limit_process_series"] = _decode.encode(self.limit_process_series)
-        out["log_files"] = _decode.encode(self.log_files)
-        out["log_folders"] = _decode.encode(self.log_folders)
-        out["logging_disabled"] = _decode.encode(self.logging_disabled)
-        out["name"] = _decode.encode(self.name)
-        out["profile_type"] = _decode.encode(self.profile_type)
-        out["server_led_tag_filter_mode"] = _decode.encode(self.server_led_tag_filter_mode)
-        out["server_led_tag_group_uuids"] = _decode.encode(self.server_led_tag_group_uuids)
-        out["server_led_tagging"] = _decode.encode(self.server_led_tagging)
+        v_log_files: Any = self.log_files
+        if v_log_files is not None or "log_files" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["log_files"] = _decode.encode(v_log_files)
+        v_log_folders: Any = self.log_folders
+        if v_log_folders is not None or "log_folders" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["log_folders"] = _decode.encode(v_log_folders)
+        v_logging_disabled: Any = self.logging_disabled
+        if v_logging_disabled is not None or "logging_disabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["logging_disabled"] = _decode.encode(v_logging_disabled)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_profile_type: Any = self.profile_type
+        if v_profile_type is not None or "profile_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["profile_type"] = _decode.encode(v_profile_type)
+        v_server_led_tag_filter_mode: Any = self.server_led_tag_filter_mode
+        if v_server_led_tag_filter_mode is not None or "server_led_tag_filter_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_led_tag_filter_mode"] = _decode.encode(v_server_led_tag_filter_mode)
+        v_server_led_tag_group_uuids: Any = self.server_led_tag_group_uuids
+        if v_server_led_tag_group_uuids is not None or "server_led_tag_group_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_led_tag_group_uuids"] = _decode.encode(v_server_led_tag_group_uuids)
+        v_server_led_tagging: Any = self.server_led_tagging
+        if v_server_led_tagging is not None or "server_led_tagging" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_led_tagging"] = _decode.encode(v_server_led_tagging)
         if self.spool_database_cap_mb is None:
             out.pop("spool_database_cap_mb", None)
         else:
@@ -149,10 +167,22 @@ class ServerProfilesUpdateBody:
             out.pop("spool_min_free_disk_percent", None)
         else:
             out["spool_min_free_disk_percent"] = _decode.encode(self.spool_min_free_disk_percent)
-        out["sync_tags"] = _decode.encode(self.sync_tags)
-        out["sync_tags_mode"] = _decode.encode(self.sync_tags_mode)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
-        out["telemetry_capture_all"] = _decode.encode(self.telemetry_capture_all)
-        out["telemetry_disabled"] = _decode.encode(self.telemetry_disabled)
-        out["telemetry_options"] = _decode.encode(self.telemetry_options)
+        v_sync_tags: Any = self.sync_tags
+        if v_sync_tags is not None or "sync_tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sync_tags"] = _decode.encode(v_sync_tags)
+        v_sync_tags_mode: Any = self.sync_tags_mode
+        if v_sync_tags_mode is not None or "sync_tags_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sync_tags_mode"] = _decode.encode(v_sync_tags_mode)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
+        v_telemetry_capture_all: Any = self.telemetry_capture_all
+        if v_telemetry_capture_all is not None or "telemetry_capture_all" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_capture_all"] = _decode.encode(v_telemetry_capture_all)
+        v_telemetry_disabled: Any = self.telemetry_disabled
+        if v_telemetry_disabled is not None or "telemetry_disabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_disabled"] = _decode.encode(v_telemetry_disabled)
+        v_telemetry_options: Any = self.telemetry_options
+        if v_telemetry_options is not None or "telemetry_options" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_options"] = _decode.encode(v_telemetry_options)
         return out

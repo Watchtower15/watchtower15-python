@@ -51,11 +51,25 @@ class ServicesCollectorsCollectorsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["eligible"] = _decode.encode(self.eligible)
-        out["excluded_because"] = _decode.encode(self.excluded_because)
-        out["last_check_at"] = _decode.encode(self.last_check_at)
-        out["last_check_ok"] = _decode.encode(self.last_check_ok)
-        out["last_check_reason"] = _decode.encode(self.last_check_reason)
-        out["role"] = _decode.encode(self.role)
-        out["server"] = _decode.encode(self.server)
+        v_eligible: Any = self.eligible
+        if v_eligible is not None or "eligible" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["eligible"] = _decode.encode(v_eligible)
+        v_excluded_because: Any = self.excluded_because
+        if v_excluded_because is not None or "excluded_because" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["excluded_because"] = _decode.encode(v_excluded_because)
+        v_last_check_at: Any = self.last_check_at
+        if v_last_check_at is not None or "last_check_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_check_at"] = _decode.encode(v_last_check_at)
+        v_last_check_ok: Any = self.last_check_ok
+        if v_last_check_ok is not None or "last_check_ok" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_check_ok"] = _decode.encode(v_last_check_ok)
+        v_last_check_reason: Any = self.last_check_reason
+        if v_last_check_reason is not None or "last_check_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_check_reason"] = _decode.encode(v_last_check_reason)
+        v_role: Any = self.role
+        if v_role is not None or "role" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["role"] = _decode.encode(v_role)
+        v_server: Any = self.server
+        if v_server is not None or "server" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server"] = _decode.encode(v_server)
         return out

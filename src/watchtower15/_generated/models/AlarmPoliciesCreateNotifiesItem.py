@@ -39,8 +39,16 @@ class AlarmPoliciesCreateNotifiesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["channels"] = _decode.encode(self.channels)
-        out["label"] = _decode.encode(self.label)
-        out["target_type"] = _decode.encode(self.target_type)
-        out["target_uuid"] = _decode.encode(self.target_uuid)
+        v_channels: Any = self.channels
+        if v_channels is not None or "channels" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["channels"] = _decode.encode(v_channels)
+        v_label: Any = self.label
+        if v_label is not None or "label" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["label"] = _decode.encode(v_label)
+        v_target_type: Any = self.target_type
+        if v_target_type is not None or "target_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["target_type"] = _decode.encode(v_target_type)
+        v_target_uuid: Any = self.target_uuid
+        if v_target_uuid is not None or "target_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["target_uuid"] = _decode.encode(v_target_uuid)
         return out

@@ -41,8 +41,16 @@ class ServicesPauseLatestReachability:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["checked_at"] = _decode.encode(self.checked_at)
-        out["error_message"] = _decode.encode(self.error_message)
-        out["is_reachable"] = _decode.encode(self.is_reachable)
-        out["response_time_ms"] = _decode.encode(self.response_time_ms)
+        v_checked_at: Any = self.checked_at
+        if v_checked_at is not None or "checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checked_at"] = _decode.encode(v_checked_at)
+        v_error_message: Any = self.error_message
+        if v_error_message is not None or "error_message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error_message"] = _decode.encode(v_error_message)
+        v_is_reachable: Any = self.is_reachable
+        if v_is_reachable is not None or "is_reachable" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_reachable"] = _decode.encode(v_is_reachable)
+        v_response_time_ms: Any = self.response_time_ms
+        if v_response_time_ms is not None or "response_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response_time_ms"] = _decode.encode(v_response_time_ms)
         return out

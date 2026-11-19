@@ -93,22 +93,58 @@ class IncidentsListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["acknowledged_at"] = _decode.encode(self.acknowledged_at)
-        out["acknowledged_by"] = _decode.encode(self.acknowledged_by)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["entity"] = _decode.encode(self.entity)
-        out["message"] = _decode.encode(self.message)
-        out["metric_name"] = _decode.encode(self.metric_name)
-        out["notifications"] = _decode.encode(self.notifications)
-        out["parent_entity"] = _decode.encode(self.parent_entity)
-        out["resolved_at"] = _decode.encode(self.resolved_at)
-        out["resolved_by"] = _decode.encode(self.resolved_by)
-        out["resolved_by_system"] = _decode.encode(self.resolved_by_system)
-        out["rule_name"] = _decode.encode(self.rule_name)
-        out["rule_slug"] = _decode.encode(self.rule_slug)
-        out["scan_type"] = _decode.encode(self.scan_type)
-        out["severity"] = _decode.encode(self.severity)
-        out["status"] = _decode.encode(self.status)
-        out["triggered_at"] = _decode.encode(self.triggered_at)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_acknowledged_at: Any = self.acknowledged_at
+        if v_acknowledged_at is not None or "acknowledged_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged_at"] = _decode.encode(v_acknowledged_at)
+        v_acknowledged_by: Any = self.acknowledged_by
+        if v_acknowledged_by is not None or "acknowledged_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged_by"] = _decode.encode(v_acknowledged_by)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_entity: Any = self.entity
+        if v_entity is not None or "entity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["entity"] = _decode.encode(v_entity)
+        v_message: Any = self.message
+        if v_message is not None or "message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["message"] = _decode.encode(v_message)
+        v_metric_name: Any = self.metric_name
+        if v_metric_name is not None or "metric_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_name"] = _decode.encode(v_metric_name)
+        v_notifications: Any = self.notifications
+        if v_notifications is not None or "notifications" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notifications"] = _decode.encode(v_notifications)
+        v_parent_entity: Any = self.parent_entity
+        if v_parent_entity is not None or "parent_entity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["parent_entity"] = _decode.encode(v_parent_entity)
+        v_resolved_at: Any = self.resolved_at
+        if v_resolved_at is not None or "resolved_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_at"] = _decode.encode(v_resolved_at)
+        v_resolved_by: Any = self.resolved_by
+        if v_resolved_by is not None or "resolved_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_by"] = _decode.encode(v_resolved_by)
+        v_resolved_by_system: Any = self.resolved_by_system
+        if v_resolved_by_system is not None or "resolved_by_system" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_by_system"] = _decode.encode(v_resolved_by_system)
+        v_rule_name: Any = self.rule_name
+        if v_rule_name is not None or "rule_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rule_name"] = _decode.encode(v_rule_name)
+        v_rule_slug: Any = self.rule_slug
+        if v_rule_slug is not None or "rule_slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rule_slug"] = _decode.encode(v_rule_slug)
+        v_scan_type: Any = self.scan_type
+        if v_scan_type is not None or "scan_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scan_type"] = _decode.encode(v_scan_type)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_triggered_at: Any = self.triggered_at
+        if v_triggered_at is not None or "triggered_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["triggered_at"] = _decode.encode(v_triggered_at)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

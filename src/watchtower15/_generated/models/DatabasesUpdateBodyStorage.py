@@ -31,7 +31,9 @@ class DatabasesUpdateBodyStorage:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["ceiling_gib"] = _decode.encode(self.ceiling_gib)
+        v_ceiling_gib: Any = self.ceiling_gib
+        if v_ceiling_gib is not None or "ceiling_gib" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ceiling_gib"] = _decode.encode(v_ceiling_gib)
         return out
 
 

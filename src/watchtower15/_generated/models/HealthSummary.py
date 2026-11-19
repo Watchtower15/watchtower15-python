@@ -57,10 +57,22 @@ class HealthSummary:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["domains"] = _decode.encode(self.domains)
-        out["generated_at"] = _decode.encode(self.generated_at)
-        out["log_sources"] = _decode.encode(self.log_sources)
-        out["scans"] = _decode.encode(self.scans)
-        out["servers"] = _decode.encode(self.servers)
-        out["services"] = _decode.encode(self.services)
+        v_domains: Any = self.domains
+        if v_domains is not None or "domains" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["domains"] = _decode.encode(v_domains)
+        v_generated_at: Any = self.generated_at
+        if v_generated_at is not None or "generated_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["generated_at"] = _decode.encode(v_generated_at)
+        v_log_sources: Any = self.log_sources
+        if v_log_sources is not None or "log_sources" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["log_sources"] = _decode.encode(v_log_sources)
+        v_scans: Any = self.scans
+        if v_scans is not None or "scans" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scans"] = _decode.encode(v_scans)
+        v_servers: Any = self.servers
+        if v_servers is not None or "servers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["servers"] = _decode.encode(v_servers)
+        v_services: Any = self.services
+        if v_services is not None or "services" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["services"] = _decode.encode(v_services)
         return out

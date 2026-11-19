@@ -92,33 +92,67 @@ class DatabasesUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["auth_method"] = _decode.encode(self.auth_method)
-        out["ca_source"] = _decode.encode(self.ca_source)
-        out["collectors"] = _decode.encode(self.collectors)
-        out["connection_type"] = _decode.encode(self.connection_type)
-        out["credential_ref"] = _decode.encode(self.credential_ref)
-        out["description"] = _decode.encode(self.description)
-        out["endpoint_host"] = _decode.encode(self.endpoint_host)
-        out["endpoint_port"] = _decode.encode(self.endpoint_port)
-        out["host_server_uuid"] = _decode.encode(self.host_server_uuid)
+        v_auth_method: Any = self.auth_method
+        if v_auth_method is not None or "auth_method" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["auth_method"] = _decode.encode(v_auth_method)
+        v_ca_source: Any = self.ca_source
+        if v_ca_source is not None or "ca_source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ca_source"] = _decode.encode(v_ca_source)
+        v_collectors: Any = self.collectors
+        if v_collectors is not None or "collectors" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collectors"] = _decode.encode(v_collectors)
+        v_connection_type: Any = self.connection_type
+        if v_connection_type is not None or "connection_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["connection_type"] = _decode.encode(v_connection_type)
+        v_credential_ref: Any = self.credential_ref
+        if v_credential_ref is not None or "credential_ref" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["credential_ref"] = _decode.encode(v_credential_ref)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_endpoint_host: Any = self.endpoint_host
+        if v_endpoint_host is not None or "endpoint_host" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["endpoint_host"] = _decode.encode(v_endpoint_host)
+        v_endpoint_port: Any = self.endpoint_port
+        if v_endpoint_port is not None or "endpoint_port" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["endpoint_port"] = _decode.encode(v_endpoint_port)
+        v_host_server_uuid: Any = self.host_server_uuid
+        if v_host_server_uuid is not None or "host_server_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["host_server_uuid"] = _decode.encode(v_host_server_uuid)
         if self.name is None:
             out.pop("name", None)
         else:
             out["name"] = _decode.encode(self.name)
-        out["privacy_mode"] = _decode.encode(self.privacy_mode)
+        v_privacy_mode: Any = self.privacy_mode
+        if v_privacy_mode is not None or "privacy_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["privacy_mode"] = _decode.encode(v_privacy_mode)
         if self.provider is None:
             out.pop("provider", None)
         else:
             out["provider"] = _decode.encode(self.provider)
-        out["provider_edition"] = _decode.encode(self.provider_edition)
-        out["redaction_key_ref"] = _decode.encode(self.redaction_key_ref)
-        out["setup_complete"] = _decode.encode(self.setup_complete)
-        out["socket_path"] = _decode.encode(self.socket_path)
+        v_provider_edition: Any = self.provider_edition
+        if v_provider_edition is not None or "provider_edition" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["provider_edition"] = _decode.encode(v_provider_edition)
+        v_redaction_key_ref: Any = self.redaction_key_ref
+        if v_redaction_key_ref is not None or "redaction_key_ref" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["redaction_key_ref"] = _decode.encode(v_redaction_key_ref)
+        v_setup_complete: Any = self.setup_complete
+        if v_setup_complete is not None or "setup_complete" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["setup_complete"] = _decode.encode(v_setup_complete)
+        v_socket_path: Any = self.socket_path
+        if v_socket_path is not None or "socket_path" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["socket_path"] = _decode.encode(v_socket_path)
         if self.storage is None:
             out.pop("storage", None)
         else:
             out["storage"] = _decode.encode(self.storage)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
-        out["tls_mode"] = _decode.encode(self.tls_mode)
-        out["tls_server_name"] = _decode.encode(self.tls_server_name)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
+        v_tls_mode: Any = self.tls_mode
+        if v_tls_mode is not None or "tls_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tls_mode"] = _decode.encode(v_tls_mode)
+        v_tls_server_name: Any = self.tls_server_name
+        if v_tls_server_name is not None or "tls_server_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tls_server_name"] = _decode.encode(v_tls_server_name)
         return out

@@ -66,14 +66,34 @@ class AuditActionsListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["action"] = _decode.encode(self.action)
-        out["action_label"] = _decode.encode(self.action_label)
-        out["actor"] = _decode.encode(self.actor)
-        out["at"] = _decode.encode(self.at)
-        out["category"] = _decode.encode(self.category)
-        out["changes"] = _decode.encode(self.changes)
-        out["origin"] = _decode.encode(self.origin)
-        out["subject"] = _decode.encode(self.subject)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["via"] = _decode.encode(self.via)
+        v_action: Any = self.action
+        if v_action is not None or "action" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["action"] = _decode.encode(v_action)
+        v_action_label: Any = self.action_label
+        if v_action_label is not None or "action_label" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["action_label"] = _decode.encode(v_action_label)
+        v_actor: Any = self.actor
+        if v_actor is not None or "actor" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["actor"] = _decode.encode(v_actor)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_category: Any = self.category
+        if v_category is not None or "category" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["category"] = _decode.encode(v_category)
+        v_changes: Any = self.changes
+        if v_changes is not None or "changes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["changes"] = _decode.encode(v_changes)
+        v_origin: Any = self.origin
+        if v_origin is not None or "origin" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["origin"] = _decode.encode(v_origin)
+        v_subject: Any = self.subject
+        if v_subject is not None or "subject" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["subject"] = _decode.encode(v_subject)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_via: Any = self.via
+        if v_via is not None or "via" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["via"] = _decode.encode(v_via)
         return out

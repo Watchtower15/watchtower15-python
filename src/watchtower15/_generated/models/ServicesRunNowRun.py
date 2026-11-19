@@ -36,6 +36,10 @@ class ServicesRunNowRun:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["budget_seconds"] = _decode.encode(self.budget_seconds)
-        out["fast_retry"] = _decode.encode(self.fast_retry)
+        v_budget_seconds: Any = self.budget_seconds
+        if v_budget_seconds is not None or "budget_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["budget_seconds"] = _decode.encode(v_budget_seconds)
+        v_fast_retry: Any = self.fast_retry
+        if v_fast_retry is not None or "fast_retry" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["fast_retry"] = _decode.encode(v_fast_retry)
         return out

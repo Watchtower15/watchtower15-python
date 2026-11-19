@@ -36,7 +36,13 @@ class ServerProfilesViewLogFilesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["path"] = _decode.encode(self.path)
-        out["source_type"] = _decode.encode(self.source_type)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_path: Any = self.path
+        if v_path is not None or "path" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["path"] = _decode.encode(v_path)
+        v_source_type: Any = self.source_type
+        if v_source_type is not None or "source_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source_type"] = _decode.encode(v_source_type)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

@@ -33,6 +33,10 @@ class ServersUpdateVolumeBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["monitored"] = _decode.encode(self.monitored)
-        out["reset_override"] = _decode.encode(self.reset_override)
+        v_monitored: Any = self.monitored
+        if v_monitored is not None or "monitored" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["monitored"] = _decode.encode(v_monitored)
+        v_reset_override: Any = self.reset_override
+        if v_reset_override is not None or "reset_override" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reset_override"] = _decode.encode(v_reset_override)
         return out

@@ -79,20 +79,52 @@ class LogSourcesUpdate:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["description"] = _decode.encode(self.description)
-        out["has_ingest_token"] = _decode.encode(self.has_ingest_token)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["ingest_token_created_at"] = _decode.encode(self.ingest_token_created_at)
-        out["ingest_token_last_four"] = _decode.encode(self.ingest_token_last_four)
-        out["ingest_token_revoked_at"] = _decode.encode(self.ingest_token_revoked_at)
-        out["last_received_at"] = _decode.encode(self.last_received_at)
-        out["name"] = _decode.encode(self.name)
-        out["silence_critical_minutes"] = _decode.encode(self.silence_critical_minutes)
-        out["silence_warning_minutes"] = _decode.encode(self.silence_warning_minutes)
-        out["slug"] = _decode.encode(self.slug)
-        out["source_type"] = _decode.encode(self.source_type)
-        out["tags"] = _decode.encode(self.tags)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_has_ingest_token: Any = self.has_ingest_token
+        if v_has_ingest_token is not None or "has_ingest_token" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["has_ingest_token"] = _decode.encode(v_has_ingest_token)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_ingest_token_created_at: Any = self.ingest_token_created_at
+        if v_ingest_token_created_at is not None or "ingest_token_created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_created_at"] = _decode.encode(v_ingest_token_created_at)
+        v_ingest_token_last_four: Any = self.ingest_token_last_four
+        if v_ingest_token_last_four is not None or "ingest_token_last_four" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_last_four"] = _decode.encode(v_ingest_token_last_four)
+        v_ingest_token_revoked_at: Any = self.ingest_token_revoked_at
+        if v_ingest_token_revoked_at is not None or "ingest_token_revoked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_revoked_at"] = _decode.encode(v_ingest_token_revoked_at)
+        v_last_received_at: Any = self.last_received_at
+        if v_last_received_at is not None or "last_received_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_received_at"] = _decode.encode(v_last_received_at)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_silence_critical_minutes: Any = self.silence_critical_minutes
+        if v_silence_critical_minutes is not None or "silence_critical_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["silence_critical_minutes"] = _decode.encode(v_silence_critical_minutes)
+        v_silence_warning_minutes: Any = self.silence_warning_minutes
+        if v_silence_warning_minutes is not None or "silence_warning_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["silence_warning_minutes"] = _decode.encode(v_silence_warning_minutes)
+        v_slug: Any = self.slug
+        if v_slug is not None or "slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["slug"] = _decode.encode(v_slug)
+        v_source_type: Any = self.source_type
+        if v_source_type is not None or "source_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source_type"] = _decode.encode(v_source_type)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

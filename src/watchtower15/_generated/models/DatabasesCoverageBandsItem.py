@@ -40,8 +40,16 @@ class DatabasesCoverageBandsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["cause"] = _decode.encode(self.cause)
-        out["from"] = _decode.encode(self.from_)
-        out["reason"] = _decode.encode(self.reason)
-        out["to"] = _decode.encode(self.to)
+        v_cause: Any = self.cause
+        if v_cause is not None or "cause" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cause"] = _decode.encode(v_cause)
+        v_from_: Any = self.from_
+        if v_from_ is not None or "from" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["from"] = _decode.encode(v_from_)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_to: Any = self.to
+        if v_to is not None or "to" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["to"] = _decode.encode(v_to)
         return out

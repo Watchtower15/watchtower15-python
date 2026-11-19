@@ -39,8 +39,16 @@ class MetricSourcesMetricsListMetricsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["key"] = _decode.encode(self.key)
-        out["status"] = _decode.encode(self.status)
-        out["type"] = _decode.encode(self.type)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_key: Any = self.key
+        if v_key is not None or "key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["key"] = _decode.encode(v_key)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_type: Any = self.type
+        if v_type is not None or "type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["type"] = _decode.encode(v_type)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

@@ -39,8 +39,16 @@ class ServersReactivateNetworkInterfacesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["interface_name"] = _decode.encode(self.interface_name)
-        out["ipv4_address"] = _decode.encode(self.ipv4_address)
-        out["ipv6_address"] = _decode.encode(self.ipv6_address)
-        out["is_up"] = _decode.encode(self.is_up)
+        v_interface_name: Any = self.interface_name
+        if v_interface_name is not None or "interface_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["interface_name"] = _decode.encode(v_interface_name)
+        v_ipv4_address: Any = self.ipv4_address
+        if v_ipv4_address is not None or "ipv4_address" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ipv4_address"] = _decode.encode(v_ipv4_address)
+        v_ipv6_address: Any = self.ipv6_address
+        if v_ipv6_address is not None or "ipv6_address" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ipv6_address"] = _decode.encode(v_ipv6_address)
+        v_is_up: Any = self.is_up
+        if v_is_up is not None or "is_up" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_up"] = _decode.encode(v_is_up)
         return out

@@ -62,15 +62,37 @@ class ServerProfilesListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["description"] = _decode.encode(self.description)
-        out["logging_disabled"] = _decode.encode(self.logging_disabled)
-        out["name"] = _decode.encode(self.name)
-        out["profile_type"] = _decode.encode(self.profile_type)
-        out["servers_count"] = _decode.encode(self.servers_count)
-        out["slug"] = _decode.encode(self.slug)
-        out["tags"] = _decode.encode(self.tags)
-        out["telemetry_capture_all"] = _decode.encode(self.telemetry_capture_all)
-        out["telemetry_disabled"] = _decode.encode(self.telemetry_disabled)
-        out["telemetry_options_count"] = _decode.encode(self.telemetry_options_count)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_logging_disabled: Any = self.logging_disabled
+        if v_logging_disabled is not None or "logging_disabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["logging_disabled"] = _decode.encode(v_logging_disabled)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_profile_type: Any = self.profile_type
+        if v_profile_type is not None or "profile_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["profile_type"] = _decode.encode(v_profile_type)
+        v_servers_count: Any = self.servers_count
+        if v_servers_count is not None or "servers_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["servers_count"] = _decode.encode(v_servers_count)
+        v_slug: Any = self.slug
+        if v_slug is not None or "slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["slug"] = _decode.encode(v_slug)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_telemetry_capture_all: Any = self.telemetry_capture_all
+        if v_telemetry_capture_all is not None or "telemetry_capture_all" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_capture_all"] = _decode.encode(v_telemetry_capture_all)
+        v_telemetry_disabled: Any = self.telemetry_disabled
+        if v_telemetry_disabled is not None or "telemetry_disabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_disabled"] = _decode.encode(v_telemetry_disabled)
+        v_telemetry_options_count: Any = self.telemetry_options_count
+        if v_telemetry_options_count is not None or "telemetry_options_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["telemetry_options_count"] = _decode.encode(v_telemetry_options_count)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

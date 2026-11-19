@@ -40,8 +40,16 @@ class ServicesTestRunsViewResultReachability:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["error_message"] = _decode.encode(self.error_message)
-        out["is_reachable"] = _decode.encode(self.is_reachable)
-        out["reason"] = _decode.encode(self.reason)
-        out["response_time_ms"] = _decode.encode(self.response_time_ms)
+        v_error_message: Any = self.error_message
+        if v_error_message is not None or "error_message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error_message"] = _decode.encode(v_error_message)
+        v_is_reachable: Any = self.is_reachable
+        if v_is_reachable is not None or "is_reachable" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_reachable"] = _decode.encode(v_is_reachable)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_response_time_ms: Any = self.response_time_ms
+        if v_response_time_ms is not None or "response_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response_time_ms"] = _decode.encode(v_response_time_ms)
         return out

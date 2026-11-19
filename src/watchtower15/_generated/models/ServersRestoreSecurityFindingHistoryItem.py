@@ -43,8 +43,16 @@ class ServersRestoreSecurityFindingHistoryItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["by"] = _decode.encode(self.by)
-        out["context"] = _decode.encode(self.context)
-        out["event"] = _decode.encode(self.event)
-        out["occurred_at"] = _decode.encode(self.occurred_at)
+        v_by: Any = self.by
+        if v_by is not None or "by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["by"] = _decode.encode(v_by)
+        v_context: Any = self.context
+        if v_context is not None or "context" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["context"] = _decode.encode(v_context)
+        v_event: Any = self.event
+        if v_event is not None or "event" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["event"] = _decode.encode(v_event)
+        v_occurred_at: Any = self.occurred_at
+        if v_occurred_at is not None or "occurred_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["occurred_at"] = _decode.encode(v_occurred_at)
         return out

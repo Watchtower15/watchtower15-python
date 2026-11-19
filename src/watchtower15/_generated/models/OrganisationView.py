@@ -52,10 +52,22 @@ class OrganisationView:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["account_type"] = _decode.encode(self.account_type)
-        out["billing"] = _decode.encode(self.billing)
-        out["courtesy_until"] = _decode.encode(self.courtesy_until)
-        out["limits"] = _decode.encode(self.limits)
-        out["name"] = _decode.encode(self.name)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_account_type: Any = self.account_type
+        if v_account_type is not None or "account_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["account_type"] = _decode.encode(v_account_type)
+        v_billing: Any = self.billing
+        if v_billing is not None or "billing" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["billing"] = _decode.encode(v_billing)
+        v_courtesy_until: Any = self.courtesy_until
+        if v_courtesy_until is not None or "courtesy_until" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["courtesy_until"] = _decode.encode(v_courtesy_until)
+        v_limits: Any = self.limits
+        if v_limits is not None or "limits" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["limits"] = _decode.encode(v_limits)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

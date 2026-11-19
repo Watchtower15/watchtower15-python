@@ -73,19 +73,49 @@ class ServersSystemServicesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active_state"] = _decode.encode(self.active_state)
-        out["cpu_percent"] = _decode.encode(self.cpu_percent)
-        out["description"] = _decode.encode(self.description)
-        out["first_seen_at"] = _decode.encode(self.first_seen_at)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["load_state"] = _decode.encode(self.load_state)
-        out["memory_bytes"] = _decode.encode(self.memory_bytes)
-        out["missing_since"] = _decode.encode(self.missing_since)
-        out["monitored"] = _decode.encode(self.monitored)
-        out["restarts"] = _decode.encode(self.restarts)
-        out["state_changed_at"] = _decode.encode(self.state_changed_at)
-        out["sub_state"] = _decode.encode(self.sub_state)
-        out["unit_file_state"] = _decode.encode(self.unit_file_state)
-        out["unit_name"] = _decode.encode(self.unit_name)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active_state: Any = self.active_state
+        if v_active_state is not None or "active_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active_state"] = _decode.encode(v_active_state)
+        v_cpu_percent: Any = self.cpu_percent
+        if v_cpu_percent is not None or "cpu_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cpu_percent"] = _decode.encode(v_cpu_percent)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_first_seen_at: Any = self.first_seen_at
+        if v_first_seen_at is not None or "first_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_seen_at"] = _decode.encode(v_first_seen_at)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_load_state: Any = self.load_state
+        if v_load_state is not None or "load_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["load_state"] = _decode.encode(v_load_state)
+        v_memory_bytes: Any = self.memory_bytes
+        if v_memory_bytes is not None or "memory_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["memory_bytes"] = _decode.encode(v_memory_bytes)
+        v_missing_since: Any = self.missing_since
+        if v_missing_since is not None or "missing_since" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["missing_since"] = _decode.encode(v_missing_since)
+        v_monitored: Any = self.monitored
+        if v_monitored is not None or "monitored" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["monitored"] = _decode.encode(v_monitored)
+        v_restarts: Any = self.restarts
+        if v_restarts is not None or "restarts" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["restarts"] = _decode.encode(v_restarts)
+        v_state_changed_at: Any = self.state_changed_at
+        if v_state_changed_at is not None or "state_changed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state_changed_at"] = _decode.encode(v_state_changed_at)
+        v_sub_state: Any = self.sub_state
+        if v_sub_state is not None or "sub_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sub_state"] = _decode.encode(v_sub_state)
+        v_unit_file_state: Any = self.unit_file_state
+        if v_unit_file_state is not None or "unit_file_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit_file_state"] = _decode.encode(v_unit_file_state)
+        v_unit_name: Any = self.unit_name
+        if v_unit_name is not None or "unit_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit_name"] = _decode.encode(v_unit_name)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

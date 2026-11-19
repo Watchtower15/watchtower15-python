@@ -53,12 +53,28 @@ class ServicesPauseLatestResponse:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["body_match"] = _decode.encode(self.body_match)
-        out["checked_at"] = _decode.encode(self.checked_at)
-        out["content_type"] = _decode.encode(self.content_type)
-        out["error_message"] = _decode.encode(self.error_message)
-        out["http_status_code"] = _decode.encode(self.http_status_code)
-        out["is_up"] = _decode.encode(self.is_up)
-        out["response_time_ms"] = _decode.encode(self.response_time_ms)
-        out["status_match"] = _decode.encode(self.status_match)
+        v_body_match: Any = self.body_match
+        if v_body_match is not None or "body_match" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["body_match"] = _decode.encode(v_body_match)
+        v_checked_at: Any = self.checked_at
+        if v_checked_at is not None or "checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checked_at"] = _decode.encode(v_checked_at)
+        v_content_type: Any = self.content_type
+        if v_content_type is not None or "content_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["content_type"] = _decode.encode(v_content_type)
+        v_error_message: Any = self.error_message
+        if v_error_message is not None or "error_message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error_message"] = _decode.encode(v_error_message)
+        v_http_status_code: Any = self.http_status_code
+        if v_http_status_code is not None or "http_status_code" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["http_status_code"] = _decode.encode(v_http_status_code)
+        v_is_up: Any = self.is_up
+        if v_is_up is not None or "is_up" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_up"] = _decode.encode(v_is_up)
+        v_response_time_ms: Any = self.response_time_ms
+        if v_response_time_ms is not None or "response_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response_time_ms"] = _decode.encode(v_response_time_ms)
+        v_status_match: Any = self.status_match
+        if v_status_match is not None or "status_match" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status_match"] = _decode.encode(v_status_match)
         return out

@@ -65,16 +65,40 @@ class ServersOsUpdatesPackagesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["advisories"] = _decode.encode(self.advisories)
-        out["advisories_truncated"] = _decode.encode(self.advisories_truncated)
-        out["advisory"] = _decode.encode(self.advisory)
-        out["arch"] = _decode.encode(self.arch)
-        out["available_version"] = _decode.encode(self.available_version)
-        out["current_version"] = _decode.encode(self.current_version)
-        out["name"] = _decode.encode(self.name)
-        out["only_at_latest"] = _decode.encode(self.only_at_latest)
-        out["repository"] = _decode.encode(self.repository)
-        out["security"] = _decode.encode(self.security)
-        out["severity"] = _decode.encode(self.severity)
-        out["vendor_severity"] = _decode.encode(self.vendor_severity)
+        v_advisories: Any = self.advisories
+        if v_advisories is not None or "advisories" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["advisories"] = _decode.encode(v_advisories)
+        v_advisories_truncated: Any = self.advisories_truncated
+        if v_advisories_truncated is not None or "advisories_truncated" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["advisories_truncated"] = _decode.encode(v_advisories_truncated)
+        v_advisory: Any = self.advisory
+        if v_advisory is not None or "advisory" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["advisory"] = _decode.encode(v_advisory)
+        v_arch: Any = self.arch
+        if v_arch is not None or "arch" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["arch"] = _decode.encode(v_arch)
+        v_available_version: Any = self.available_version
+        if v_available_version is not None or "available_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available_version"] = _decode.encode(v_available_version)
+        v_current_version: Any = self.current_version
+        if v_current_version is not None or "current_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["current_version"] = _decode.encode(v_current_version)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_only_at_latest: Any = self.only_at_latest
+        if v_only_at_latest is not None or "only_at_latest" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["only_at_latest"] = _decode.encode(v_only_at_latest)
+        v_repository: Any = self.repository
+        if v_repository is not None or "repository" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["repository"] = _decode.encode(v_repository)
+        v_security: Any = self.security
+        if v_security is not None or "security" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["security"] = _decode.encode(v_security)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_vendor_severity: Any = self.vendor_severity
+        if v_vendor_severity is not None or "vendor_severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["vendor_severity"] = _decode.encode(v_vendor_severity)
         return out

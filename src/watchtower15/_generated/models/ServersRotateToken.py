@@ -37,7 +37,13 @@ class ServersRotateToken:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["agent_status"] = _decode.encode(self.agent_status)
-        out["enrollment_token"] = _decode.encode(self.enrollment_token)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_agent_status: Any = self.agent_status
+        if v_agent_status is not None or "agent_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["agent_status"] = _decode.encode(v_agent_status)
+        v_enrollment_token: Any = self.enrollment_token
+        if v_enrollment_token is not None or "enrollment_token" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["enrollment_token"] = _decode.encode(v_enrollment_token)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

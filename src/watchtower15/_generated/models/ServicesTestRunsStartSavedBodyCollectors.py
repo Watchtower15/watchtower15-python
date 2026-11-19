@@ -42,13 +42,19 @@ class ServicesTestRunsStartSavedBodyCollectors:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["all"] = _decode.encode(self.all)
-        out["any"] = _decode.encode(self.any)
+        v_all: Any = self.all
+        if v_all is not None or "all" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["all"] = _decode.encode(v_all)
+        v_any: Any = self.any
+        if v_any is not None or "any" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["any"] = _decode.encode(v_any)
         if self.selection is None:
             out.pop("selection", None)
         else:
             out["selection"] = _decode.encode(self.selection)
-        out["servers"] = _decode.encode(self.servers)
+        v_servers: Any = self.servers
+        if v_servers is not None or "servers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["servers"] = _decode.encode(v_servers)
         return out
 
 

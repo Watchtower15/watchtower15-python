@@ -39,7 +39,13 @@ class LogsHistogramBucketsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["by_level"] = _decode.encode(self.by_level)
-        out["start_at"] = _decode.encode(self.start_at)
-        out["total"] = _decode.encode(self.total)
+        v_by_level: Any = self.by_level
+        if v_by_level is not None or "by_level" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["by_level"] = _decode.encode(v_by_level)
+        v_start_at: Any = self.start_at
+        if v_start_at is not None or "start_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["start_at"] = _decode.encode(v_start_at)
+        v_total: Any = self.total
+        if v_total is not None or "total" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["total"] = _decode.encode(v_total)
         return out

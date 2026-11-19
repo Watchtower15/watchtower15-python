@@ -33,5 +33,7 @@ class HealthMap:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["types"] = _decode.encode(self.types)
+        v_types: Any = self.types
+        if v_types is not None or "types" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["types"] = _decode.encode(v_types)
         return out

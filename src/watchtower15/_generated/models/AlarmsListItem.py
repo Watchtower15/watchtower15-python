@@ -96,26 +96,70 @@ class AlarmsListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["acknowledged"] = _decode.encode(self.acknowledged)
-        out["active"] = _decode.encode(self.active)
-        out["aggregation"] = _decode.encode(self.aggregation)
-        out["alarm_type"] = _decode.encode(self.alarm_type)
-        out["classification"] = _decode.encode(self.classification)
-        out["comparison_operator"] = _decode.encode(self.comparison_operator)
-        out["critical_consecutive_failures_count"] = _decode.encode(self.critical_consecutive_failures_count)
-        out["critical_threshold"] = _decode.encode(self.critical_threshold)
-        out["critical_window_minutes"] = _decode.encode(self.critical_window_minutes)
-        out["description"] = _decode.encode(self.description)
-        out["inactive_reason"] = _decode.encode(self.inactive_reason)
-        out["metric_name"] = _decode.encode(self.metric_name)
-        out["name"] = _decode.encode(self.name)
-        out["rule_slug"] = _decode.encode(self.rule_slug)
-        out["self_resolving"] = _decode.encode(self.self_resolving)
-        out["state"] = _decode.encode(self.state)
-        out["state_since"] = _decode.encode(self.state_since)
-        out["unit"] = _decode.encode(self.unit)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["warning_consecutive_failures_count"] = _decode.encode(self.warning_consecutive_failures_count)
-        out["warning_threshold"] = _decode.encode(self.warning_threshold)
-        out["warning_window_minutes"] = _decode.encode(self.warning_window_minutes)
+        v_acknowledged: Any = self.acknowledged
+        if v_acknowledged is not None or "acknowledged" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged"] = _decode.encode(v_acknowledged)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_aggregation: Any = self.aggregation
+        if v_aggregation is not None or "aggregation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["aggregation"] = _decode.encode(v_aggregation)
+        v_alarm_type: Any = self.alarm_type
+        if v_alarm_type is not None or "alarm_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["alarm_type"] = _decode.encode(v_alarm_type)
+        v_classification: Any = self.classification
+        if v_classification is not None or "classification" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["classification"] = _decode.encode(v_classification)
+        v_comparison_operator: Any = self.comparison_operator
+        if v_comparison_operator is not None or "comparison_operator" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["comparison_operator"] = _decode.encode(v_comparison_operator)
+        v_critical_consecutive_failures_count: Any = self.critical_consecutive_failures_count
+        if v_critical_consecutive_failures_count is not None or "critical_consecutive_failures_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical_consecutive_failures_count"] = _decode.encode(v_critical_consecutive_failures_count)
+        v_critical_threshold: Any = self.critical_threshold
+        if v_critical_threshold is not None or "critical_threshold" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical_threshold"] = _decode.encode(v_critical_threshold)
+        v_critical_window_minutes: Any = self.critical_window_minutes
+        if v_critical_window_minutes is not None or "critical_window_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical_window_minutes"] = _decode.encode(v_critical_window_minutes)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_inactive_reason: Any = self.inactive_reason
+        if v_inactive_reason is not None or "inactive_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["inactive_reason"] = _decode.encode(v_inactive_reason)
+        v_metric_name: Any = self.metric_name
+        if v_metric_name is not None or "metric_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_name"] = _decode.encode(v_metric_name)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_rule_slug: Any = self.rule_slug
+        if v_rule_slug is not None or "rule_slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rule_slug"] = _decode.encode(v_rule_slug)
+        v_self_resolving: Any = self.self_resolving
+        if v_self_resolving is not None or "self_resolving" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["self_resolving"] = _decode.encode(v_self_resolving)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
+        v_state_since: Any = self.state_since
+        if v_state_since is not None or "state_since" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state_since"] = _decode.encode(v_state_since)
+        v_unit: Any = self.unit
+        if v_unit is not None or "unit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit"] = _decode.encode(v_unit)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_warning_consecutive_failures_count: Any = self.warning_consecutive_failures_count
+        if v_warning_consecutive_failures_count is not None or "warning_consecutive_failures_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning_consecutive_failures_count"] = _decode.encode(v_warning_consecutive_failures_count)
+        v_warning_threshold: Any = self.warning_threshold
+        if v_warning_threshold is not None or "warning_threshold" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning_threshold"] = _decode.encode(v_warning_threshold)
+        v_warning_window_minutes: Any = self.warning_window_minutes
+        if v_warning_window_minutes is not None or "warning_window_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning_window_minutes"] = _decode.encode(v_warning_window_minutes)
         return out

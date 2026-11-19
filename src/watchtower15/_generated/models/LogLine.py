@@ -59,7 +59,9 @@ class LogLine:
             out.pop("logged_at", None)
         else:
             out["logged_at"] = _decode.encode(self.logged_at)
-        out["message"] = _decode.encode(self.message)
+        v_message: Any = self.message
+        if v_message is not None or "message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["message"] = _decode.encode(v_message)
         if self.raw_line is None:
             out.pop("raw_line", None)
         else:

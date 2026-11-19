@@ -33,6 +33,10 @@ class LogsFacetsStreamsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["count"] = _decode.encode(self.count)
-        out["stream"] = _decode.encode(self.stream)
+        v_count: Any = self.count
+        if v_count is not None or "count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["count"] = _decode.encode(v_count)
+        v_stream: Any = self.stream
+        if v_stream is not None or "stream" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["stream"] = _decode.encode(v_stream)
         return out

@@ -34,6 +34,10 @@ class MetricSourcesMetricsListLimits:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["max_metrics"] = _decode.encode(self.max_metrics)
-        out["used"] = _decode.encode(self.used)
+        v_max_metrics: Any = self.max_metrics
+        if v_max_metrics is not None or "max_metrics" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_metrics"] = _decode.encode(v_max_metrics)
+        v_used: Any = self.used
+        if v_used is not None or "used" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used"] = _decode.encode(v_used)
         return out

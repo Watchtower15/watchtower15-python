@@ -41,7 +41,13 @@ class LogsHistogram:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["buckets"] = _decode.encode(self.buckets)
-        out["step_seconds"] = _decode.encode(self.step_seconds)
-        out["window"] = _decode.encode(self.window)
+        v_buckets: Any = self.buckets
+        if v_buckets is not None or "buckets" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["buckets"] = _decode.encode(v_buckets)
+        v_step_seconds: Any = self.step_seconds
+        if v_step_seconds is not None or "step_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_seconds"] = _decode.encode(v_step_seconds)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

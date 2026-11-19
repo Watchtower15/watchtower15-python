@@ -40,7 +40,13 @@ class ServersDiskReport:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["report"] = _decode.encode(self.report)
-        out["snapshot"] = _decode.encode(self.snapshot)
-        out["snapshot_error"] = _decode.encode(self.snapshot_error)
+        v_report: Any = self.report
+        if v_report is not None or "report" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["report"] = _decode.encode(v_report)
+        v_snapshot: Any = self.snapshot
+        if v_snapshot is not None or "snapshot" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["snapshot"] = _decode.encode(v_snapshot)
+        v_snapshot_error: Any = self.snapshot_error
+        if v_snapshot_error is not None or "snapshot_error" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["snapshot_error"] = _decode.encode(v_snapshot_error)
         return out

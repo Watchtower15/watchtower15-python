@@ -38,6 +38,10 @@ class HealthSummaryScans:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["domains"] = _decode.encode(self.domains)
-        out["services"] = _decode.encode(self.services)
+        v_domains: Any = self.domains
+        if v_domains is not None or "domains" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["domains"] = _decode.encode(v_domains)
+        v_services: Any = self.services
+        if v_services is not None or "services" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["services"] = _decode.encode(v_services)
         return out

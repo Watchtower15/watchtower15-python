@@ -76,20 +76,52 @@ class ServersPortsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["addresses"] = _decode.encode(self.addresses)
-        out["bind_scope"] = _decode.encode(self.bind_scope)
-        out["charted"] = _decode.encode(self.charted)
-        out["closed_at"] = _decode.encode(self.closed_at)
-        out["expected"] = _decode.encode(self.expected)
-        out["first_seen_at"] = _decode.encode(self.first_seen_at)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["is_open"] = _decode.encode(self.is_open)
-        out["opened_at"] = _decode.encode(self.opened_at)
-        out["port"] = _decode.encode(self.port)
-        out["process_name"] = _decode.encode(self.process_name)
-        out["protocol"] = _decode.encode(self.protocol)
-        out["retired_at"] = _decode.encode(self.retired_at)
-        out["state"] = _decode.encode(self.state)
-        out["tracked"] = _decode.encode(self.tracked)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_addresses: Any = self.addresses
+        if v_addresses is not None or "addresses" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["addresses"] = _decode.encode(v_addresses)
+        v_bind_scope: Any = self.bind_scope
+        if v_bind_scope is not None or "bind_scope" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bind_scope"] = _decode.encode(v_bind_scope)
+        v_charted: Any = self.charted
+        if v_charted is not None or "charted" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["charted"] = _decode.encode(v_charted)
+        v_closed_at: Any = self.closed_at
+        if v_closed_at is not None or "closed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["closed_at"] = _decode.encode(v_closed_at)
+        v_expected: Any = self.expected
+        if v_expected is not None or "expected" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expected"] = _decode.encode(v_expected)
+        v_first_seen_at: Any = self.first_seen_at
+        if v_first_seen_at is not None or "first_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_seen_at"] = _decode.encode(v_first_seen_at)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_is_open: Any = self.is_open
+        if v_is_open is not None or "is_open" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_open"] = _decode.encode(v_is_open)
+        v_opened_at: Any = self.opened_at
+        if v_opened_at is not None or "opened_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["opened_at"] = _decode.encode(v_opened_at)
+        v_port: Any = self.port
+        if v_port is not None or "port" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["port"] = _decode.encode(v_port)
+        v_process_name: Any = self.process_name
+        if v_process_name is not None or "process_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["process_name"] = _decode.encode(v_process_name)
+        v_protocol: Any = self.protocol
+        if v_protocol is not None or "protocol" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["protocol"] = _decode.encode(v_protocol)
+        v_retired_at: Any = self.retired_at
+        if v_retired_at is not None or "retired_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["retired_at"] = _decode.encode(v_retired_at)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
+        v_tracked: Any = self.tracked
+        if v_tracked is not None or "tracked" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tracked"] = _decode.encode(v_tracked)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

@@ -43,7 +43,13 @@ class LogsFacets:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["levels"] = _decode.encode(self.levels)
-        out["streams"] = _decode.encode(self.streams)
-        out["window"] = _decode.encode(self.window)
+        v_levels: Any = self.levels
+        if v_levels is not None or "levels" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["levels"] = _decode.encode(v_levels)
+        v_streams: Any = self.streams
+        if v_streams is not None or "streams" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["streams"] = _decode.encode(v_streams)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

@@ -50,10 +50,22 @@ class DatabasesCoverage:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available"] = _decode.encode(self.available)
-        out["bands"] = _decode.encode(self.bands)
-        out["covered_minutes"] = _decode.encode(self.covered_minutes)
-        out["expected_minutes"] = _decode.encode(self.expected_minutes)
-        out["share"] = _decode.encode(self.share)
-        out["window"] = _decode.encode(self.window)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_bands: Any = self.bands
+        if v_bands is not None or "bands" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bands"] = _decode.encode(v_bands)
+        v_covered_minutes: Any = self.covered_minutes
+        if v_covered_minutes is not None or "covered_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["covered_minutes"] = _decode.encode(v_covered_minutes)
+        v_expected_minutes: Any = self.expected_minutes
+        if v_expected_minutes is not None or "expected_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expected_minutes"] = _decode.encode(v_expected_minutes)
+        v_share: Any = self.share
+        if v_share is not None or "share" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["share"] = _decode.encode(v_share)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

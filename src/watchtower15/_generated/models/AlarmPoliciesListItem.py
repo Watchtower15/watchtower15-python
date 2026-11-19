@@ -48,11 +48,25 @@ class AlarmPoliciesListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["all_channels"] = _decode.encode(self.all_channels)
-        out["all_groups"] = _decode.encode(self.all_groups)
-        out["all_users"] = _decode.encode(self.all_users)
-        out["default"] = _decode.encode(self.default)
-        out["name"] = _decode.encode(self.name)
-        out["notifies_count"] = _decode.encode(self.notifies_count)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_all_channels: Any = self.all_channels
+        if v_all_channels is not None or "all_channels" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["all_channels"] = _decode.encode(v_all_channels)
+        v_all_groups: Any = self.all_groups
+        if v_all_groups is not None or "all_groups" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["all_groups"] = _decode.encode(v_all_groups)
+        v_all_users: Any = self.all_users
+        if v_all_users is not None or "all_users" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["all_users"] = _decode.encode(v_all_users)
+        v_default: Any = self.default
+        if v_default is not None or "default" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["default"] = _decode.encode(v_default)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_notifies_count: Any = self.notifies_count
+        if v_notifies_count is not None or "notifies_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notifies_count"] = _decode.encode(v_notifies_count)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

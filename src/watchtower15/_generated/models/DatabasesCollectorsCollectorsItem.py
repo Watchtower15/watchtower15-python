@@ -54,12 +54,28 @@ class DatabasesCollectorsCollectorsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["eligible"] = _decode.encode(self.eligible)
-        out["excluded_because"] = _decode.encode(self.excluded_because)
-        out["last_probe_at"] = _decode.encode(self.last_probe_at)
-        out["last_probe_ok"] = _decode.encode(self.last_probe_ok)
-        out["last_probe_reason"] = _decode.encode(self.last_probe_reason)
-        out["probe_pending"] = _decode.encode(self.probe_pending)
-        out["role"] = _decode.encode(self.role)
-        out["server"] = _decode.encode(self.server)
+        v_eligible: Any = self.eligible
+        if v_eligible is not None or "eligible" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["eligible"] = _decode.encode(v_eligible)
+        v_excluded_because: Any = self.excluded_because
+        if v_excluded_because is not None or "excluded_because" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["excluded_because"] = _decode.encode(v_excluded_because)
+        v_last_probe_at: Any = self.last_probe_at
+        if v_last_probe_at is not None or "last_probe_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_probe_at"] = _decode.encode(v_last_probe_at)
+        v_last_probe_ok: Any = self.last_probe_ok
+        if v_last_probe_ok is not None or "last_probe_ok" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_probe_ok"] = _decode.encode(v_last_probe_ok)
+        v_last_probe_reason: Any = self.last_probe_reason
+        if v_last_probe_reason is not None or "last_probe_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_probe_reason"] = _decode.encode(v_last_probe_reason)
+        v_probe_pending: Any = self.probe_pending
+        if v_probe_pending is not None or "probe_pending" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["probe_pending"] = _decode.encode(v_probe_pending)
+        v_role: Any = self.role
+        if v_role is not None or "role" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["role"] = _decode.encode(v_role)
+        v_server: Any = self.server
+        if v_server is not None or "server" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server"] = _decode.encode(v_server)
         return out

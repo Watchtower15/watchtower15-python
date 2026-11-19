@@ -33,6 +33,10 @@ class ServersUpdatePortBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["expected"] = _decode.encode(self.expected)
-        out["tracked"] = _decode.encode(self.tracked)
+        v_expected: Any = self.expected
+        if v_expected is not None or "expected" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expected"] = _decode.encode(v_expected)
+        v_tracked: Any = self.tracked
+        if v_tracked is not None or "tracked" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tracked"] = _decode.encode(v_tracked)
         return out

@@ -42,9 +42,19 @@ class DomainsUptimeEndpointsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["checks_30d"] = _decode.encode(self.checks_30d)
-        out["endpoint"] = _decode.encode(self.endpoint)
-        out["uptime_24h_percent"] = _decode.encode(self.uptime_24h_percent)
-        out["uptime_30d_percent"] = _decode.encode(self.uptime_30d_percent)
-        out["uptime_7d_percent"] = _decode.encode(self.uptime_7d_percent)
+        v_checks_30d: Any = self.checks_30d
+        if v_checks_30d is not None or "checks_30d" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checks_30d"] = _decode.encode(v_checks_30d)
+        v_endpoint: Any = self.endpoint
+        if v_endpoint is not None or "endpoint" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["endpoint"] = _decode.encode(v_endpoint)
+        v_uptime_24h_percent: Any = self.uptime_24h_percent
+        if v_uptime_24h_percent is not None or "uptime_24h_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uptime_24h_percent"] = _decode.encode(v_uptime_24h_percent)
+        v_uptime_30d_percent: Any = self.uptime_30d_percent
+        if v_uptime_30d_percent is not None or "uptime_30d_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uptime_30d_percent"] = _decode.encode(v_uptime_30d_percent)
+        v_uptime_7d_percent: Any = self.uptime_7d_percent
+        if v_uptime_7d_percent is not None or "uptime_7d_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uptime_7d_percent"] = _decode.encode(v_uptime_7d_percent)
         return out

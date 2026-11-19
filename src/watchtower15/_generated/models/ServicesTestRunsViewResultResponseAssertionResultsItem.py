@@ -51,12 +51,28 @@ class ServicesTestRunsViewResultResponseAssertionResultsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["comparison"] = _decode.encode(self.comparison)
-        out["observed"] = _decode.encode(self.observed)
-        out["observed_length"] = _decode.encode(self.observed_length)
-        out["observed_type"] = _decode.encode(self.observed_type)
-        out["passed"] = _decode.encode(self.passed)
-        out["reason"] = _decode.encode(self.reason)
-        out["select"] = _decode.encode(self.select)
-        out["value"] = _decode.encode(self.value)
+        v_comparison: Any = self.comparison
+        if v_comparison is not None or "comparison" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["comparison"] = _decode.encode(v_comparison)
+        v_observed: Any = self.observed
+        if v_observed is not None or "observed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["observed"] = _decode.encode(v_observed)
+        v_observed_length: Any = self.observed_length
+        if v_observed_length is not None or "observed_length" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["observed_length"] = _decode.encode(v_observed_length)
+        v_observed_type: Any = self.observed_type
+        if v_observed_type is not None or "observed_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["observed_type"] = _decode.encode(v_observed_type)
+        v_passed: Any = self.passed
+        if v_passed is not None or "passed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["passed"] = _decode.encode(v_passed)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_select: Any = self.select
+        if v_select is not None or "select" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["select"] = _decode.encode(v_select)
+        v_value: Any = self.value
+        if v_value is not None or "value" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["value"] = _decode.encode(v_value)
         return out

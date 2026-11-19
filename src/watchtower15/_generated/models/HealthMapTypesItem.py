@@ -49,7 +49,9 @@ class HealthMapTypesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available"] = _decode.encode(self.available)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
         if self.counts is None:
             out.pop("counts", None)
         else:
@@ -66,5 +68,7 @@ class HealthMapTypesItem:
             out.pop("total", None)
         else:
             out["total"] = _decode.encode(self.total)
-        out["type"] = _decode.encode(self.type)
+        v_type: Any = self.type
+        if v_type is not None or "type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["type"] = _decode.encode(v_type)
         return out

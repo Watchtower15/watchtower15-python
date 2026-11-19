@@ -42,8 +42,16 @@ class ServicesParameterTestResult1:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["completed_at"] = _decode.encode(self.completed_at)
-        out["requested_at"] = _decode.encode(self.requested_at)
-        out["results"] = _decode.encode(self.results)
-        out["status"] = _decode.encode(self.status)
+        v_completed_at: Any = self.completed_at
+        if v_completed_at is not None or "completed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["completed_at"] = _decode.encode(v_completed_at)
+        v_requested_at: Any = self.requested_at
+        if v_requested_at is not None or "requested_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["requested_at"] = _decode.encode(v_requested_at)
+        v_results: Any = self.results
+        if v_results is not None or "results" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["results"] = _decode.encode(v_results)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
         return out

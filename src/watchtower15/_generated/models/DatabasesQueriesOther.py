@@ -82,22 +82,58 @@ class DatabasesQueriesOther:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["avg_wait_us"] = _decode.encode(self.avg_wait_us)
-        out["calls"] = _decode.encode(self.calls)
-        out["errors"] = _decode.encode(self.errors)
-        out["full_joins"] = _decode.encode(self.full_joins)
-        out["full_scans"] = _decode.encode(self.full_scans)
-        out["lock_time_us"] = _decode.encode(self.lock_time_us)
-        out["no_good_index_used"] = _decode.encode(self.no_good_index_used)
-        out["no_index_share"] = _decode.encode(self.no_index_share)
-        out["no_index_used"] = _decode.encode(self.no_index_used)
-        out["rows_affected"] = _decode.encode(self.rows_affected)
-        out["rows_examined"] = _decode.encode(self.rows_examined)
-        out["rows_examined_per_row_sent"] = _decode.encode(self.rows_examined_per_row_sent)
-        out["rows_sent"] = _decode.encode(self.rows_sent)
-        out["sort_merge_passes"] = _decode.encode(self.sort_merge_passes)
-        out["tmp_disk_tables"] = _decode.encode(self.tmp_disk_tables)
-        out["tmp_tables"] = _decode.encode(self.tmp_tables)
-        out["total_wait_us"] = _decode.encode(self.total_wait_us)
-        out["warnings"] = _decode.encode(self.warnings)
+        v_avg_wait_us: Any = self.avg_wait_us
+        if v_avg_wait_us is not None or "avg_wait_us" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["avg_wait_us"] = _decode.encode(v_avg_wait_us)
+        v_calls: Any = self.calls
+        if v_calls is not None or "calls" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["calls"] = _decode.encode(v_calls)
+        v_errors: Any = self.errors
+        if v_errors is not None or "errors" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["errors"] = _decode.encode(v_errors)
+        v_full_joins: Any = self.full_joins
+        if v_full_joins is not None or "full_joins" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["full_joins"] = _decode.encode(v_full_joins)
+        v_full_scans: Any = self.full_scans
+        if v_full_scans is not None or "full_scans" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["full_scans"] = _decode.encode(v_full_scans)
+        v_lock_time_us: Any = self.lock_time_us
+        if v_lock_time_us is not None or "lock_time_us" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["lock_time_us"] = _decode.encode(v_lock_time_us)
+        v_no_good_index_used: Any = self.no_good_index_used
+        if v_no_good_index_used is not None or "no_good_index_used" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["no_good_index_used"] = _decode.encode(v_no_good_index_used)
+        v_no_index_share: Any = self.no_index_share
+        if v_no_index_share is not None or "no_index_share" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["no_index_share"] = _decode.encode(v_no_index_share)
+        v_no_index_used: Any = self.no_index_used
+        if v_no_index_used is not None or "no_index_used" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["no_index_used"] = _decode.encode(v_no_index_used)
+        v_rows_affected: Any = self.rows_affected
+        if v_rows_affected is not None or "rows_affected" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rows_affected"] = _decode.encode(v_rows_affected)
+        v_rows_examined: Any = self.rows_examined
+        if v_rows_examined is not None or "rows_examined" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rows_examined"] = _decode.encode(v_rows_examined)
+        v_rows_examined_per_row_sent: Any = self.rows_examined_per_row_sent
+        if v_rows_examined_per_row_sent is not None or "rows_examined_per_row_sent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rows_examined_per_row_sent"] = _decode.encode(v_rows_examined_per_row_sent)
+        v_rows_sent: Any = self.rows_sent
+        if v_rows_sent is not None or "rows_sent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rows_sent"] = _decode.encode(v_rows_sent)
+        v_sort_merge_passes: Any = self.sort_merge_passes
+        if v_sort_merge_passes is not None or "sort_merge_passes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sort_merge_passes"] = _decode.encode(v_sort_merge_passes)
+        v_tmp_disk_tables: Any = self.tmp_disk_tables
+        if v_tmp_disk_tables is not None or "tmp_disk_tables" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tmp_disk_tables"] = _decode.encode(v_tmp_disk_tables)
+        v_tmp_tables: Any = self.tmp_tables
+        if v_tmp_tables is not None or "tmp_tables" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tmp_tables"] = _decode.encode(v_tmp_tables)
+        v_total_wait_us: Any = self.total_wait_us
+        if v_total_wait_us is not None or "total_wait_us" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["total_wait_us"] = _decode.encode(v_total_wait_us)
+        v_warnings: Any = self.warnings
+        if v_warnings is not None or "warnings" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warnings"] = _decode.encode(v_warnings)
         return out

@@ -61,16 +61,32 @@ class ServersMetrics:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["conntrack_loaded"] = _decode.encode(self.conntrack_loaded)
-        out["family"] = _decode.encode(self.family)
-        out["files_host_limited"] = _decode.encode(self.files_host_limited)
+        v_conntrack_loaded: Any = self.conntrack_loaded
+        if v_conntrack_loaded is not None or "conntrack_loaded" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["conntrack_loaded"] = _decode.encode(v_conntrack_loaded)
+        v_family: Any = self.family
+        if v_family is not None or "family" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["family"] = _decode.encode(v_family)
+        v_files_host_limited: Any = self.files_host_limited
+        if v_files_host_limited is not None or "files_host_limited" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["files_host_limited"] = _decode.encode(v_files_host_limited)
         if self.oom_kills_in_window is None:
             out.pop("oom_kills_in_window", None)
         else:
             out["oom_kills_in_window"] = _decode.encode(self.oom_kills_in_window)
-        out["series"] = _decode.encode(self.series)
-        out["server"] = _decode.encode(self.server)
-        out["source"] = _decode.encode(self.source)
-        out["step_seconds"] = _decode.encode(self.step_seconds)
-        out["window"] = _decode.encode(self.window)
+        v_series: Any = self.series
+        if v_series is not None or "series" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["series"] = _decode.encode(v_series)
+        v_server: Any = self.server
+        if v_server is not None or "server" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server"] = _decode.encode(v_server)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
+        v_step_seconds: Any = self.step_seconds
+        if v_step_seconds is not None or "step_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_seconds"] = _decode.encode(v_step_seconds)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

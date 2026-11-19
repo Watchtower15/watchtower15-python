@@ -43,11 +43,21 @@ class DomainsUpdateBodyScansEnabled:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["dns"] = _decode.encode(self.dns)
-        out["expiry"] = _decode.encode(self.expiry)
-        out["reachability"] = _decode.encode(self.reachability)
-        out["ssl"] = _decode.encode(self.ssl)
-        out["whois"] = _decode.encode(self.whois)
+        v_dns: Any = self.dns
+        if v_dns is not None or "dns" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["dns"] = _decode.encode(v_dns)
+        v_expiry: Any = self.expiry
+        if v_expiry is not None or "expiry" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expiry"] = _decode.encode(v_expiry)
+        v_reachability: Any = self.reachability
+        if v_reachability is not None or "reachability" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reachability"] = _decode.encode(v_reachability)
+        v_ssl: Any = self.ssl
+        if v_ssl is not None or "ssl" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ssl"] = _decode.encode(v_ssl)
+        v_whois: Any = self.whois
+        if v_whois is not None or "whois" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["whois"] = _decode.encode(v_whois)
         return out
 
 

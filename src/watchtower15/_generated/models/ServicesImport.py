@@ -40,7 +40,13 @@ class ServicesImport:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["parameters_needed"] = _decode.encode(self.parameters_needed)
-        out["step"] = _decode.encode(self.step)
-        out["unread_flags"] = _decode.encode(self.unread_flags)
+        v_parameters_needed: Any = self.parameters_needed
+        if v_parameters_needed is not None or "parameters_needed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["parameters_needed"] = _decode.encode(v_parameters_needed)
+        v_step: Any = self.step
+        if v_step is not None or "step" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step"] = _decode.encode(v_step)
+        v_unread_flags: Any = self.unread_flags
+        if v_unread_flags is not None or "unread_flags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unread_flags"] = _decode.encode(v_unread_flags)
         return out

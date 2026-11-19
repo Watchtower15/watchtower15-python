@@ -56,13 +56,31 @@ class DomainsViewRegistration:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["checked_at"] = _decode.encode(self.checked_at)
-        out["days_until_expiry"] = _decode.encode(self.days_until_expiry)
-        out["expiry_date"] = _decode.encode(self.expiry_date)
-        out["is_expired"] = _decode.encode(self.is_expired)
-        out["nameservers"] = _decode.encode(self.nameservers)
-        out["registrar"] = _decode.encode(self.registrar)
-        out["registration_date"] = _decode.encode(self.registration_date)
-        out["status_codes"] = _decode.encode(self.status_codes)
-        out["updated_date"] = _decode.encode(self.updated_date)
+        v_checked_at: Any = self.checked_at
+        if v_checked_at is not None or "checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checked_at"] = _decode.encode(v_checked_at)
+        v_days_until_expiry: Any = self.days_until_expiry
+        if v_days_until_expiry is not None or "days_until_expiry" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_until_expiry"] = _decode.encode(v_days_until_expiry)
+        v_expiry_date: Any = self.expiry_date
+        if v_expiry_date is not None or "expiry_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expiry_date"] = _decode.encode(v_expiry_date)
+        v_is_expired: Any = self.is_expired
+        if v_is_expired is not None or "is_expired" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_expired"] = _decode.encode(v_is_expired)
+        v_nameservers: Any = self.nameservers
+        if v_nameservers is not None or "nameservers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["nameservers"] = _decode.encode(v_nameservers)
+        v_registrar: Any = self.registrar
+        if v_registrar is not None or "registrar" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registrar"] = _decode.encode(v_registrar)
+        v_registration_date: Any = self.registration_date
+        if v_registration_date is not None or "registration_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registration_date"] = _decode.encode(v_registration_date)
+        v_status_codes: Any = self.status_codes
+        if v_status_codes is not None or "status_codes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status_codes"] = _decode.encode(v_status_codes)
+        v_updated_date: Any = self.updated_date
+        if v_updated_date is not None or "updated_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updated_date"] = _decode.encode(v_updated_date)
         return out

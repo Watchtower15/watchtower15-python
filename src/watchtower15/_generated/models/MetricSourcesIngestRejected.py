@@ -73,19 +73,49 @@ class MetricSourcesIngestRejected:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["ambiguous_identifier"] = _decode.encode(self.ambiguous_identifier)
-        out["bad_metric_key"] = _decode.encode(self.bad_metric_key)
-        out["bad_metric_type"] = _decode.encode(self.bad_metric_type)
-        out["future_timestamp"] = _decode.encode(self.future_timestamp)
-        out["metric_awaiting_approval"] = _decode.encode(self.metric_awaiting_approval)
-        out["metric_create_busy"] = _decode.encode(self.metric_create_busy)
-        out["metric_key_deleted"] = _decode.encode(self.metric_key_deleted)
-        out["missing_idempotency_key"] = _decode.encode(self.missing_idempotency_key)
-        out["negative_on_count_metric"] = _decode.encode(self.negative_on_count_metric)
-        out["non_numeric"] = _decode.encode(self.non_numeric)
-        out["over_backfill_budget"] = _decode.encode(self.over_backfill_budget)
-        out["over_metric_cap"] = _decode.encode(self.over_metric_cap)
-        out["over_point_rate"] = _decode.encode(self.over_point_rate)
-        out["too_old"] = _decode.encode(self.too_old)
-        out["unknown_metric_uuid"] = _decode.encode(self.unknown_metric_uuid)
+        v_ambiguous_identifier: Any = self.ambiguous_identifier
+        if v_ambiguous_identifier is not None or "ambiguous_identifier" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ambiguous_identifier"] = _decode.encode(v_ambiguous_identifier)
+        v_bad_metric_key: Any = self.bad_metric_key
+        if v_bad_metric_key is not None or "bad_metric_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bad_metric_key"] = _decode.encode(v_bad_metric_key)
+        v_bad_metric_type: Any = self.bad_metric_type
+        if v_bad_metric_type is not None or "bad_metric_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bad_metric_type"] = _decode.encode(v_bad_metric_type)
+        v_future_timestamp: Any = self.future_timestamp
+        if v_future_timestamp is not None or "future_timestamp" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["future_timestamp"] = _decode.encode(v_future_timestamp)
+        v_metric_awaiting_approval: Any = self.metric_awaiting_approval
+        if v_metric_awaiting_approval is not None or "metric_awaiting_approval" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_awaiting_approval"] = _decode.encode(v_metric_awaiting_approval)
+        v_metric_create_busy: Any = self.metric_create_busy
+        if v_metric_create_busy is not None or "metric_create_busy" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_create_busy"] = _decode.encode(v_metric_create_busy)
+        v_metric_key_deleted: Any = self.metric_key_deleted
+        if v_metric_key_deleted is not None or "metric_key_deleted" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_key_deleted"] = _decode.encode(v_metric_key_deleted)
+        v_missing_idempotency_key: Any = self.missing_idempotency_key
+        if v_missing_idempotency_key is not None or "missing_idempotency_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["missing_idempotency_key"] = _decode.encode(v_missing_idempotency_key)
+        v_negative_on_count_metric: Any = self.negative_on_count_metric
+        if v_negative_on_count_metric is not None or "negative_on_count_metric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["negative_on_count_metric"] = _decode.encode(v_negative_on_count_metric)
+        v_non_numeric: Any = self.non_numeric
+        if v_non_numeric is not None or "non_numeric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["non_numeric"] = _decode.encode(v_non_numeric)
+        v_over_backfill_budget: Any = self.over_backfill_budget
+        if v_over_backfill_budget is not None or "over_backfill_budget" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["over_backfill_budget"] = _decode.encode(v_over_backfill_budget)
+        v_over_metric_cap: Any = self.over_metric_cap
+        if v_over_metric_cap is not None or "over_metric_cap" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["over_metric_cap"] = _decode.encode(v_over_metric_cap)
+        v_over_point_rate: Any = self.over_point_rate
+        if v_over_point_rate is not None or "over_point_rate" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["over_point_rate"] = _decode.encode(v_over_point_rate)
+        v_too_old: Any = self.too_old
+        if v_too_old is not None or "too_old" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["too_old"] = _decode.encode(v_too_old)
+        v_unknown_metric_uuid: Any = self.unknown_metric_uuid
+        if v_unknown_metric_uuid is not None or "unknown_metric_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unknown_metric_uuid"] = _decode.encode(v_unknown_metric_uuid)
         return out

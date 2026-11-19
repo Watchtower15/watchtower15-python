@@ -34,6 +34,10 @@ class DomainsCheckVerificationCheck:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["message"] = _decode.encode(self.message)
-        out["result"] = _decode.encode(self.result)
+        v_message: Any = self.message
+        if v_message is not None or "message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["message"] = _decode.encode(v_message)
+        v_result: Any = self.result
+        if v_result is not None or "result" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["result"] = _decode.encode(v_result)
         return out

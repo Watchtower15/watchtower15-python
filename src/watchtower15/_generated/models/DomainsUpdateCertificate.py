@@ -59,14 +59,34 @@ class DomainsUpdateCertificate:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["chain_valid"] = _decode.encode(self.chain_valid)
-        out["common_name"] = _decode.encode(self.common_name)
-        out["days_until_expiry"] = _decode.encode(self.days_until_expiry)
-        out["is_expired"] = _decode.encode(self.is_expired)
-        out["is_self_signed"] = _decode.encode(self.is_self_signed)
-        out["issuer_cn"] = _decode.encode(self.issuer_cn)
-        out["issuer_org"] = _decode.encode(self.issuer_org)
-        out["ssl_status"] = _decode.encode(self.ssl_status)
-        out["valid_from"] = _decode.encode(self.valid_from)
-        out["valid_until"] = _decode.encode(self.valid_until)
+        v_chain_valid: Any = self.chain_valid
+        if v_chain_valid is not None or "chain_valid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["chain_valid"] = _decode.encode(v_chain_valid)
+        v_common_name: Any = self.common_name
+        if v_common_name is not None or "common_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["common_name"] = _decode.encode(v_common_name)
+        v_days_until_expiry: Any = self.days_until_expiry
+        if v_days_until_expiry is not None or "days_until_expiry" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_until_expiry"] = _decode.encode(v_days_until_expiry)
+        v_is_expired: Any = self.is_expired
+        if v_is_expired is not None or "is_expired" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_expired"] = _decode.encode(v_is_expired)
+        v_is_self_signed: Any = self.is_self_signed
+        if v_is_self_signed is not None or "is_self_signed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_self_signed"] = _decode.encode(v_is_self_signed)
+        v_issuer_cn: Any = self.issuer_cn
+        if v_issuer_cn is not None or "issuer_cn" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issuer_cn"] = _decode.encode(v_issuer_cn)
+        v_issuer_org: Any = self.issuer_org
+        if v_issuer_org is not None or "issuer_org" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issuer_org"] = _decode.encode(v_issuer_org)
+        v_ssl_status: Any = self.ssl_status
+        if v_ssl_status is not None or "ssl_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ssl_status"] = _decode.encode(v_ssl_status)
+        v_valid_from: Any = self.valid_from
+        if v_valid_from is not None or "valid_from" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["valid_from"] = _decode.encode(v_valid_from)
+        v_valid_until: Any = self.valid_until
+        if v_valid_until is not None or "valid_until" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["valid_until"] = _decode.encode(v_valid_until)
         return out

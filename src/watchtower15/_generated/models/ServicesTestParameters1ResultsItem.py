@@ -45,10 +45,22 @@ class ServicesTestParameters1ResultsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["at"] = _decode.encode(self.at)
-        out["error"] = _decode.encode(self.error)
-        out["found"] = _decode.encode(self.found)
-        out["length"] = _decode.encode(self.length)
-        out["name"] = _decode.encode(self.name)
-        out["source"] = _decode.encode(self.source)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_error: Any = self.error
+        if v_error is not None or "error" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error"] = _decode.encode(v_error)
+        v_found: Any = self.found
+        if v_found is not None or "found" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["found"] = _decode.encode(v_found)
+        v_length: Any = self.length
+        if v_length is not None or "length" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["length"] = _decode.encode(v_length)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
         return out

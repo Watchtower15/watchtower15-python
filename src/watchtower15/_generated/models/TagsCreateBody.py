@@ -33,6 +33,10 @@ class TagsCreateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["name"] = _decode.encode(self.name)
-        out["tag_group_uuid"] = _decode.encode(self.tag_group_uuid)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_tag_group_uuid: Any = self.tag_group_uuid
+        if v_tag_group_uuid is not None or "tag_group_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_group_uuid"] = _decode.encode(v_tag_group_uuid)
         return out

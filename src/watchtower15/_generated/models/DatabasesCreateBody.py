@@ -36,7 +36,13 @@ class DatabasesCreateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["description"] = _decode.encode(self.description)
-        out["name"] = _decode.encode(self.name)
-        out["provider"] = _decode.encode(self.provider)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_provider: Any = self.provider
+        if v_provider is not None or "provider" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["provider"] = _decode.encode(v_provider)
         return out

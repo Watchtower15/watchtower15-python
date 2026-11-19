@@ -46,10 +46,22 @@ class DatabasesCollectorHistoryItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["action"] = _decode.encode(self.action)
-        out["at"] = _decode.encode(self.at)
-        out["epoch"] = _decode.encode(self.epoch)
-        out["reason"] = _decode.encode(self.reason)
-        out["role"] = _decode.encode(self.role)
-        out["server_uuid"] = _decode.encode(self.server_uuid)
+        v_action: Any = self.action
+        if v_action is not None or "action" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["action"] = _decode.encode(v_action)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_epoch: Any = self.epoch
+        if v_epoch is not None or "epoch" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["epoch"] = _decode.encode(v_epoch)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_role: Any = self.role
+        if v_role is not None or "role" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["role"] = _decode.encode(v_role)
+        v_server_uuid: Any = self.server_uuid
+        if v_server_uuid is not None or "server_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_uuid"] = _decode.encode(v_server_uuid)
         return out

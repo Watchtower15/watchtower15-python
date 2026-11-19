@@ -52,12 +52,28 @@ class DatabasesSchemaChangesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["action"] = _decode.encode(self.action)
-        out["details_unavailable"] = _decode.encode(self.details_unavailable)
-        out["detected_at"] = _decode.encode(self.detected_at)
-        out["kind"] = _decode.encode(self.kind)
-        out["names"] = _decode.encode(self.names)
-        out["object_key"] = _decode.encode(self.object_key)
-        out["previous_object_key"] = _decode.encode(self.previous_object_key)
-        out["schema_key"] = _decode.encode(self.schema_key)
+        v_action: Any = self.action
+        if v_action is not None or "action" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["action"] = _decode.encode(v_action)
+        v_details_unavailable: Any = self.details_unavailable
+        if v_details_unavailable is not None or "details_unavailable" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["details_unavailable"] = _decode.encode(v_details_unavailable)
+        v_detected_at: Any = self.detected_at
+        if v_detected_at is not None or "detected_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["detected_at"] = _decode.encode(v_detected_at)
+        v_kind: Any = self.kind
+        if v_kind is not None or "kind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["kind"] = _decode.encode(v_kind)
+        v_names: Any = self.names
+        if v_names is not None or "names" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["names"] = _decode.encode(v_names)
+        v_object_key: Any = self.object_key
+        if v_object_key is not None or "object_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["object_key"] = _decode.encode(v_object_key)
+        v_previous_object_key: Any = self.previous_object_key
+        if v_previous_object_key is not None or "previous_object_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["previous_object_key"] = _decode.encode(v_previous_object_key)
+        v_schema_key: Any = self.schema_key
+        if v_schema_key is not None or "schema_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["schema_key"] = _decode.encode(v_schema_key)
         return out

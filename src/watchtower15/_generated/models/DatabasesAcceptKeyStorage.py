@@ -47,10 +47,22 @@ class DatabasesAcceptKeyStorage:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["ceiling_gib"] = _decode.encode(self.ceiling_gib)
-        out["days_to_full"] = _decode.encode(self.days_to_full)
-        out["forecast_status"] = _decode.encode(self.forecast_status)
-        out["growth_30d_bytes"] = _decode.encode(self.growth_30d_bytes)
-        out["measured_at"] = _decode.encode(self.measured_at)
-        out["size_bytes"] = _decode.encode(self.size_bytes)
+        v_ceiling_gib: Any = self.ceiling_gib
+        if v_ceiling_gib is not None or "ceiling_gib" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ceiling_gib"] = _decode.encode(v_ceiling_gib)
+        v_days_to_full: Any = self.days_to_full
+        if v_days_to_full is not None or "days_to_full" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_to_full"] = _decode.encode(v_days_to_full)
+        v_forecast_status: Any = self.forecast_status
+        if v_forecast_status is not None or "forecast_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["forecast_status"] = _decode.encode(v_forecast_status)
+        v_growth_30d_bytes: Any = self.growth_30d_bytes
+        if v_growth_30d_bytes is not None or "growth_30d_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["growth_30d_bytes"] = _decode.encode(v_growth_30d_bytes)
+        v_measured_at: Any = self.measured_at
+        if v_measured_at is not None or "measured_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["measured_at"] = _decode.encode(v_measured_at)
+        v_size_bytes: Any = self.size_bytes
+        if v_size_bytes is not None or "size_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["size_bytes"] = _decode.encode(v_size_bytes)
         return out

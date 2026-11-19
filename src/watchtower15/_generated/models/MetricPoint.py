@@ -63,5 +63,7 @@ class MetricPoint:
             out.pop("recorded_at", None)
         else:
             out["recorded_at"] = _decode.encode(self.recorded_at)
-        out["value"] = _decode.encode(self.value)
+        v_value: Any = self.value
+        if v_value is not None or "value" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["value"] = _decode.encode(v_value)
         return out

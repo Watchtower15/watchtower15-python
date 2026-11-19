@@ -39,8 +39,16 @@ class DatabasesStorageSchemasItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["key"] = _decode.encode(self.key)
-        out["name"] = _decode.encode(self.name)
-        out["size_bytes"] = _decode.encode(self.size_bytes)
-        out["table_count"] = _decode.encode(self.table_count)
+        v_key: Any = self.key
+        if v_key is not None or "key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["key"] = _decode.encode(v_key)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_size_bytes: Any = self.size_bytes
+        if v_size_bytes is not None or "size_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["size_bytes"] = _decode.encode(v_size_bytes)
+        v_table_count: Any = self.table_count
+        if v_table_count is not None or "table_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["table_count"] = _decode.encode(v_table_count)
         return out

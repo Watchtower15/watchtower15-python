@@ -38,7 +38,9 @@ class AlarmPoliciesUpdateBodyNotifiesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["channels"] = _decode.encode(self.channels)
+        v_channels: Any = self.channels
+        if v_channels is not None or "channels" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["channels"] = _decode.encode(v_channels)
         if self.target_type is None:
             out.pop("target_type", None)
         else:

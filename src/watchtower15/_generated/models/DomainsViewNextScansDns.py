@@ -34,6 +34,10 @@ class DomainsViewNextScansDns:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["at"] = _decode.encode(self.at)
-        out["kind"] = _decode.encode(self.kind)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_kind: Any = self.kind
+        if v_kind is not None or "kind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["kind"] = _decode.encode(v_kind)
         return out

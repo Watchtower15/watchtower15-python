@@ -45,9 +45,19 @@ class ServicesVersionsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["created_by"] = _decode.encode(self.created_by)
-        out["step_count"] = _decode.encode(self.step_count)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["version"] = _decode.encode(self.version)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_created_by: Any = self.created_by
+        if v_created_by is not None or "created_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_by"] = _decode.encode(v_created_by)
+        v_step_count: Any = self.step_count
+        if v_step_count is not None or "step_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_count"] = _decode.encode(v_step_count)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_version: Any = self.version
+        if v_version is not None or "version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["version"] = _decode.encode(v_version)
         return out

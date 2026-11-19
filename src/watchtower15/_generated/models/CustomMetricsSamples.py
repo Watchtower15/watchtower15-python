@@ -50,10 +50,22 @@ class CustomMetricsSamples:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available"] = _decode.encode(self.available)
-        out["metric"] = _decode.encode(self.metric)
-        out["next_cursor"] = _decode.encode(self.next_cursor)
-        out["reason"] = _decode.encode(self.reason)
-        out["samples"] = _decode.encode(self.samples)
-        out["window"] = _decode.encode(self.window)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_metric: Any = self.metric
+        if v_metric is not None or "metric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric"] = _decode.encode(v_metric)
+        v_next_cursor: Any = self.next_cursor
+        if v_next_cursor is not None or "next_cursor" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["next_cursor"] = _decode.encode(v_next_cursor)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_samples: Any = self.samples
+        if v_samples is not None or "samples" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["samples"] = _decode.encode(v_samples)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

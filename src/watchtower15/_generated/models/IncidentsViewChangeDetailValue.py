@@ -33,6 +33,10 @@ class IncidentsViewChangeDetailValue:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["new"] = _decode.encode(self.new)
-        out["old"] = _decode.encode(self.old)
+        v_new: Any = self.new
+        if v_new is not None or "new" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["new"] = _decode.encode(v_new)
+        v_old: Any = self.old
+        if v_old is not None or "old" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["old"] = _decode.encode(v_old)
         return out

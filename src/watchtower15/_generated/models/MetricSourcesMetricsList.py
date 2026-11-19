@@ -38,6 +38,10 @@ class MetricSourcesMetricsList:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["limits"] = _decode.encode(self.limits)
-        out["metrics"] = _decode.encode(self.metrics)
+        v_limits: Any = self.limits
+        if v_limits is not None or "limits" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["limits"] = _decode.encode(v_limits)
+        v_metrics: Any = self.metrics
+        if v_metrics is not None or "metrics" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics"] = _decode.encode(v_metrics)
         return out

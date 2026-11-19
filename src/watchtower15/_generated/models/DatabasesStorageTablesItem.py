@@ -42,9 +42,19 @@ class DatabasesStorageTablesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["key"] = _decode.encode(self.key)
-        out["name"] = _decode.encode(self.name)
-        out["rows_estimate"] = _decode.encode(self.rows_estimate)
-        out["schema_key"] = _decode.encode(self.schema_key)
-        out["size_bytes"] = _decode.encode(self.size_bytes)
+        v_key: Any = self.key
+        if v_key is not None or "key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["key"] = _decode.encode(v_key)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_rows_estimate: Any = self.rows_estimate
+        if v_rows_estimate is not None or "rows_estimate" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rows_estimate"] = _decode.encode(v_rows_estimate)
+        v_schema_key: Any = self.schema_key
+        if v_schema_key is not None or "schema_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["schema_key"] = _decode.encode(v_schema_key)
+        v_size_bytes: Any = self.size_bytes
+        if v_size_bytes is not None or "size_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["size_bytes"] = _decode.encode(v_size_bytes)
         return out

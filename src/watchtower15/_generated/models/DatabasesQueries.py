@@ -54,10 +54,22 @@ class DatabasesQueries:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available"] = _decode.encode(self.available)
-        out["other"] = _decode.encode(self.other)
-        out["reason"] = _decode.encode(self.reason)
-        out["statements"] = _decode.encode(self.statements)
-        out["totals"] = _decode.encode(self.totals)
-        out["window"] = _decode.encode(self.window)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_other: Any = self.other
+        if v_other is not None or "other" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["other"] = _decode.encode(v_other)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_statements: Any = self.statements
+        if v_statements is not None or "statements" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["statements"] = _decode.encode(v_statements)
+        v_totals: Any = self.totals
+        if v_totals is not None or "totals" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["totals"] = _decode.encode(v_totals)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

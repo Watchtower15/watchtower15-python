@@ -34,6 +34,10 @@ class OrganisationViewBilling:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["currency"] = _decode.encode(self.currency)
-        out["emails"] = _decode.encode(self.emails)
+        v_currency: Any = self.currency
+        if v_currency is not None or "currency" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["currency"] = _decode.encode(v_currency)
+        v_emails: Any = self.emails
+        if v_emails is not None or "emails" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["emails"] = _decode.encode(v_emails)
         return out

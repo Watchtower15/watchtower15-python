@@ -39,7 +39,13 @@ class OrganisationViewLimitsApi:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["per_day"] = _decode.encode(self.per_day)
-        out["per_key_per_minute"] = _decode.encode(self.per_key_per_minute)
-        out["per_organisation_per_minute"] = _decode.encode(self.per_organisation_per_minute)
+        v_per_day: Any = self.per_day
+        if v_per_day is not None or "per_day" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["per_day"] = _decode.encode(v_per_day)
+        v_per_key_per_minute: Any = self.per_key_per_minute
+        if v_per_key_per_minute is not None or "per_key_per_minute" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["per_key_per_minute"] = _decode.encode(v_per_key_per_minute)
+        v_per_organisation_per_minute: Any = self.per_organisation_per_minute
+        if v_per_organisation_per_minute is not None or "per_organisation_per_minute" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["per_organisation_per_minute"] = _decode.encode(v_per_organisation_per_minute)
         return out

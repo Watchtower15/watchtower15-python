@@ -69,17 +69,43 @@ class MetricSourcesSummaryItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available"] = _decode.encode(self.available)
-        out["avg"] = _decode.encode(self.avg)
-        out["first_at"] = _decode.encode(self.first_at)
-        out["last"] = _decode.encode(self.last)
-        out["last_at"] = _decode.encode(self.last_at)
-        out["max"] = _decode.encode(self.max)
-        out["metric"] = _decode.encode(self.metric)
-        out["min"] = _decode.encode(self.min)
-        out["p50"] = _decode.encode(self.p50)
-        out["p95"] = _decode.encode(self.p95)
-        out["reason"] = _decode.encode(self.reason)
-        out["sample_count"] = _decode.encode(self.sample_count)
-        out["sum"] = _decode.encode(self.sum)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_avg: Any = self.avg
+        if v_avg is not None or "avg" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["avg"] = _decode.encode(v_avg)
+        v_first_at: Any = self.first_at
+        if v_first_at is not None or "first_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_at"] = _decode.encode(v_first_at)
+        v_last: Any = self.last
+        if v_last is not None or "last" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last"] = _decode.encode(v_last)
+        v_last_at: Any = self.last_at
+        if v_last_at is not None or "last_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_at"] = _decode.encode(v_last_at)
+        v_max: Any = self.max
+        if v_max is not None or "max" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max"] = _decode.encode(v_max)
+        v_metric: Any = self.metric
+        if v_metric is not None or "metric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric"] = _decode.encode(v_metric)
+        v_min: Any = self.min
+        if v_min is not None or "min" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["min"] = _decode.encode(v_min)
+        v_p50: Any = self.p50
+        if v_p50 is not None or "p50" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["p50"] = _decode.encode(v_p50)
+        v_p95: Any = self.p95
+        if v_p95 is not None or "p95" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["p95"] = _decode.encode(v_p95)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_sample_count: Any = self.sample_count
+        if v_sample_count is not None or "sample_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sample_count"] = _decode.encode(v_sample_count)
+        v_sum: Any = self.sum
+        if v_sum is not None or "sum" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sum"] = _decode.encode(v_sum)
         return out

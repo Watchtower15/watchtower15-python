@@ -46,10 +46,22 @@ class ServersOsUpdatesReleaseLocked:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["current"] = _decode.encode(self.current)
-        out["days_behind"] = _decode.encode(self.days_behind)
-        out["follows_latest"] = _decode.encode(self.follows_latest)
-        out["latest"] = _decode.encode(self.latest)
-        out["latest_released_on"] = _decode.encode(self.latest_released_on)
-        out["releases_behind"] = _decode.encode(self.releases_behind)
+        v_current: Any = self.current
+        if v_current is not None or "current" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["current"] = _decode.encode(v_current)
+        v_days_behind: Any = self.days_behind
+        if v_days_behind is not None or "days_behind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_behind"] = _decode.encode(v_days_behind)
+        v_follows_latest: Any = self.follows_latest
+        if v_follows_latest is not None or "follows_latest" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["follows_latest"] = _decode.encode(v_follows_latest)
+        v_latest: Any = self.latest
+        if v_latest is not None or "latest" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["latest"] = _decode.encode(v_latest)
+        v_latest_released_on: Any = self.latest_released_on
+        if v_latest_released_on is not None or "latest_released_on" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["latest_released_on"] = _decode.encode(v_latest_released_on)
+        v_releases_behind: Any = self.releases_behind
+        if v_releases_behind is not None or "releases_behind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["releases_behind"] = _decode.encode(v_releases_behind)
         return out

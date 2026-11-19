@@ -48,10 +48,22 @@ class ServicesCollectors:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["collector_status"] = _decode.encode(self.collector_status)
-        out["collector_status_reason"] = _decode.encode(self.collector_status_reason)
-        out["collectors"] = _decode.encode(self.collectors)
-        out["member_limit"] = _decode.encode(self.member_limit)
-        out["pool_mode"] = _decode.encode(self.pool_mode)
-        out["quorum_n"] = _decode.encode(self.quorum_n)
+        v_collector_status: Any = self.collector_status
+        if v_collector_status is not None or "collector_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector_status"] = _decode.encode(v_collector_status)
+        v_collector_status_reason: Any = self.collector_status_reason
+        if v_collector_status_reason is not None or "collector_status_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector_status_reason"] = _decode.encode(v_collector_status_reason)
+        v_collectors: Any = self.collectors
+        if v_collectors is not None or "collectors" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collectors"] = _decode.encode(v_collectors)
+        v_member_limit: Any = self.member_limit
+        if v_member_limit is not None or "member_limit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["member_limit"] = _decode.encode(v_member_limit)
+        v_pool_mode: Any = self.pool_mode
+        if v_pool_mode is not None or "pool_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pool_mode"] = _decode.encode(v_pool_mode)
+        v_quorum_n: Any = self.quorum_n
+        if v_quorum_n is not None or "quorum_n" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["quorum_n"] = _decode.encode(v_quorum_n)
         return out

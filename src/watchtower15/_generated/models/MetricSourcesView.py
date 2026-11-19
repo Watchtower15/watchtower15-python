@@ -108,27 +108,73 @@ class MetricSourcesView:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["custom_metrics_count"] = _decode.encode(self.custom_metrics_count)
-        out["description"] = _decode.encode(self.description)
-        out["has_ingest_token"] = _decode.encode(self.has_ingest_token)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["ingest_token_created_at"] = _decode.encode(self.ingest_token_created_at)
-        out["ingest_token_last_four"] = _decode.encode(self.ingest_token_last_four)
-        out["ingest_token_revoked_at"] = _decode.encode(self.ingest_token_revoked_at)
-        out["last_received_at"] = _decode.encode(self.last_received_at)
-        out["linked_server_all_tags"] = _decode.encode(self.linked_server_all_tags)
-        out["linked_server_any_tags"] = _decode.encode(self.linked_server_any_tags)
-        out["linked_servers"] = _decode.encode(self.linked_servers)
-        out["linked_servers_count"] = _decode.encode(self.linked_servers_count)
-        out["max_requests_per_minute"] = _decode.encode(self.max_requests_per_minute)
-        out["name"] = _decode.encode(self.name)
-        out["shown_metrics_count"] = _decode.encode(self.shown_metrics_count)
-        out["shown_on_servers"] = _decode.encode(self.shown_on_servers)
-        out["shown_on_servers_count"] = _decode.encode(self.shown_on_servers_count)
-        out["slug"] = _decode.encode(self.slug)
-        out["source_type"] = _decode.encode(self.source_type)
-        out["tags"] = _decode.encode(self.tags)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_custom_metrics_count: Any = self.custom_metrics_count
+        if v_custom_metrics_count is not None or "custom_metrics_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["custom_metrics_count"] = _decode.encode(v_custom_metrics_count)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_has_ingest_token: Any = self.has_ingest_token
+        if v_has_ingest_token is not None or "has_ingest_token" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["has_ingest_token"] = _decode.encode(v_has_ingest_token)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_ingest_token_created_at: Any = self.ingest_token_created_at
+        if v_ingest_token_created_at is not None or "ingest_token_created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_created_at"] = _decode.encode(v_ingest_token_created_at)
+        v_ingest_token_last_four: Any = self.ingest_token_last_four
+        if v_ingest_token_last_four is not None or "ingest_token_last_four" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_last_four"] = _decode.encode(v_ingest_token_last_four)
+        v_ingest_token_revoked_at: Any = self.ingest_token_revoked_at
+        if v_ingest_token_revoked_at is not None or "ingest_token_revoked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_revoked_at"] = _decode.encode(v_ingest_token_revoked_at)
+        v_last_received_at: Any = self.last_received_at
+        if v_last_received_at is not None or "last_received_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_received_at"] = _decode.encode(v_last_received_at)
+        v_linked_server_all_tags: Any = self.linked_server_all_tags
+        if v_linked_server_all_tags is not None or "linked_server_all_tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_all_tags"] = _decode.encode(v_linked_server_all_tags)
+        v_linked_server_any_tags: Any = self.linked_server_any_tags
+        if v_linked_server_any_tags is not None or "linked_server_any_tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_any_tags"] = _decode.encode(v_linked_server_any_tags)
+        v_linked_servers: Any = self.linked_servers
+        if v_linked_servers is not None or "linked_servers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_servers"] = _decode.encode(v_linked_servers)
+        v_linked_servers_count: Any = self.linked_servers_count
+        if v_linked_servers_count is not None or "linked_servers_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_servers_count"] = _decode.encode(v_linked_servers_count)
+        v_max_requests_per_minute: Any = self.max_requests_per_minute
+        if v_max_requests_per_minute is not None or "max_requests_per_minute" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_requests_per_minute"] = _decode.encode(v_max_requests_per_minute)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_shown_metrics_count: Any = self.shown_metrics_count
+        if v_shown_metrics_count is not None or "shown_metrics_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["shown_metrics_count"] = _decode.encode(v_shown_metrics_count)
+        v_shown_on_servers: Any = self.shown_on_servers
+        if v_shown_on_servers is not None or "shown_on_servers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["shown_on_servers"] = _decode.encode(v_shown_on_servers)
+        v_shown_on_servers_count: Any = self.shown_on_servers_count
+        if v_shown_on_servers_count is not None or "shown_on_servers_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["shown_on_servers_count"] = _decode.encode(v_shown_on_servers_count)
+        v_slug: Any = self.slug
+        if v_slug is not None or "slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["slug"] = _decode.encode(v_slug)
+        v_source_type: Any = self.source_type
+        if v_source_type is not None or "source_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source_type"] = _decode.encode(v_source_type)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

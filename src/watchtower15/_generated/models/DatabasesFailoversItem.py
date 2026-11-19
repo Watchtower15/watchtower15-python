@@ -37,7 +37,13 @@ class DatabasesFailoversItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["at"] = _decode.encode(self.at)
-        out["observed_at"] = _decode.encode(self.observed_at)
-        out["server_uuid"] = _decode.encode(self.server_uuid)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_observed_at: Any = self.observed_at
+        if v_observed_at is not None or "observed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["observed_at"] = _decode.encode(v_observed_at)
+        v_server_uuid: Any = self.server_uuid
+        if v_server_uuid is not None or "server_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_uuid"] = _decode.encode(v_server_uuid)
         return out

@@ -83,22 +83,58 @@ class ServersLatestSample:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["cpu_usage_percent"] = _decode.encode(self.cpu_usage_percent)
-        out["disk_free_gb"] = _decode.encode(self.disk_free_gb)
-        out["disk_io_read_mbps"] = _decode.encode(self.disk_io_read_mbps)
-        out["disk_io_write_mbps"] = _decode.encode(self.disk_io_write_mbps)
-        out["disk_usage_percent"] = _decode.encode(self.disk_usage_percent)
-        out["disk_used_gb"] = _decode.encode(self.disk_used_gb)
-        out["load_avg_15m"] = _decode.encode(self.load_avg_15m)
-        out["load_avg_1m"] = _decode.encode(self.load_avg_1m)
-        out["load_avg_5m"] = _decode.encode(self.load_avg_5m)
-        out["memory_free_mb"] = _decode.encode(self.memory_free_mb)
-        out["memory_usage_percent"] = _decode.encode(self.memory_usage_percent)
-        out["memory_used_mb"] = _decode.encode(self.memory_used_mb)
-        out["net_in_mbps"] = _decode.encode(self.net_in_mbps)
-        out["net_out_mbps"] = _decode.encode(self.net_out_mbps)
-        out["process_count"] = _decode.encode(self.process_count)
-        out["sampled_at"] = _decode.encode(self.sampled_at)
-        out["swap_usage_percent"] = _decode.encode(self.swap_usage_percent)
-        out["swap_used_mb"] = _decode.encode(self.swap_used_mb)
+        v_cpu_usage_percent: Any = self.cpu_usage_percent
+        if v_cpu_usage_percent is not None or "cpu_usage_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cpu_usage_percent"] = _decode.encode(v_cpu_usage_percent)
+        v_disk_free_gb: Any = self.disk_free_gb
+        if v_disk_free_gb is not None or "disk_free_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["disk_free_gb"] = _decode.encode(v_disk_free_gb)
+        v_disk_io_read_mbps: Any = self.disk_io_read_mbps
+        if v_disk_io_read_mbps is not None or "disk_io_read_mbps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["disk_io_read_mbps"] = _decode.encode(v_disk_io_read_mbps)
+        v_disk_io_write_mbps: Any = self.disk_io_write_mbps
+        if v_disk_io_write_mbps is not None or "disk_io_write_mbps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["disk_io_write_mbps"] = _decode.encode(v_disk_io_write_mbps)
+        v_disk_usage_percent: Any = self.disk_usage_percent
+        if v_disk_usage_percent is not None or "disk_usage_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["disk_usage_percent"] = _decode.encode(v_disk_usage_percent)
+        v_disk_used_gb: Any = self.disk_used_gb
+        if v_disk_used_gb is not None or "disk_used_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["disk_used_gb"] = _decode.encode(v_disk_used_gb)
+        v_load_avg_15m: Any = self.load_avg_15m
+        if v_load_avg_15m is not None or "load_avg_15m" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["load_avg_15m"] = _decode.encode(v_load_avg_15m)
+        v_load_avg_1m: Any = self.load_avg_1m
+        if v_load_avg_1m is not None or "load_avg_1m" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["load_avg_1m"] = _decode.encode(v_load_avg_1m)
+        v_load_avg_5m: Any = self.load_avg_5m
+        if v_load_avg_5m is not None or "load_avg_5m" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["load_avg_5m"] = _decode.encode(v_load_avg_5m)
+        v_memory_free_mb: Any = self.memory_free_mb
+        if v_memory_free_mb is not None or "memory_free_mb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["memory_free_mb"] = _decode.encode(v_memory_free_mb)
+        v_memory_usage_percent: Any = self.memory_usage_percent
+        if v_memory_usage_percent is not None or "memory_usage_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["memory_usage_percent"] = _decode.encode(v_memory_usage_percent)
+        v_memory_used_mb: Any = self.memory_used_mb
+        if v_memory_used_mb is not None or "memory_used_mb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["memory_used_mb"] = _decode.encode(v_memory_used_mb)
+        v_net_in_mbps: Any = self.net_in_mbps
+        if v_net_in_mbps is not None or "net_in_mbps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["net_in_mbps"] = _decode.encode(v_net_in_mbps)
+        v_net_out_mbps: Any = self.net_out_mbps
+        if v_net_out_mbps is not None or "net_out_mbps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["net_out_mbps"] = _decode.encode(v_net_out_mbps)
+        v_process_count: Any = self.process_count
+        if v_process_count is not None or "process_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["process_count"] = _decode.encode(v_process_count)
+        v_sampled_at: Any = self.sampled_at
+        if v_sampled_at is not None or "sampled_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sampled_at"] = _decode.encode(v_sampled_at)
+        v_swap_usage_percent: Any = self.swap_usage_percent
+        if v_swap_usage_percent is not None or "swap_usage_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["swap_usage_percent"] = _decode.encode(v_swap_usage_percent)
+        v_swap_used_mb: Any = self.swap_used_mb
+        if v_swap_used_mb is not None or "swap_used_mb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["swap_used_mb"] = _decode.encode(v_swap_used_mb)
         return out

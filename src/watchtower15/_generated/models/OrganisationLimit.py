@@ -33,6 +33,10 @@ class OrganisationLimit:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["limit"] = _decode.encode(self.limit)
-        out["used"] = _decode.encode(self.used)
+        v_limit: Any = self.limit
+        if v_limit is not None or "limit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["limit"] = _decode.encode(v_limit)
+        v_used: Any = self.used
+        if v_used is not None or "used" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used"] = _decode.encode(v_used)
         return out

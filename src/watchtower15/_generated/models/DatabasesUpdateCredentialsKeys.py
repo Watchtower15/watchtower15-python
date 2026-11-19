@@ -37,7 +37,13 @@ class DatabasesUpdateCredentialsKeys:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["password"] = _decode.encode(self.password)
-        out["redaction_key"] = _decode.encode(self.redaction_key)
-        out["user"] = _decode.encode(self.user)
+        v_password: Any = self.password
+        if v_password is not None or "password" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["password"] = _decode.encode(v_password)
+        v_redaction_key: Any = self.redaction_key
+        if v_redaction_key is not None or "redaction_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["redaction_key"] = _decode.encode(v_redaction_key)
+        v_user: Any = self.user
+        if v_user is not None or "user" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["user"] = _decode.encode(v_user)
         return out

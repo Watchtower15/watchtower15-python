@@ -117,30 +117,82 @@ class CustomMetricsResetSeries:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["alarms_count"] = _decode.encode(self.alarms_count)
-        out["approved_at"] = _decode.encode(self.approved_at)
-        out["auto_created"] = _decode.encode(self.auto_created)
-        out["backfill_tier_days"] = _decode.encode(self.backfill_tier_days)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["deactivated_at"] = _decode.encode(self.deactivated_at)
-        out["description"] = _decode.encode(self.description)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["last_received_at"] = _decode.encode(self.last_received_at)
-        out["linked_server_all_tags"] = _decode.encode(self.linked_server_all_tags)
-        out["linked_server_any_tags"] = _decode.encode(self.linked_server_any_tags)
-        out["linked_servers"] = _decode.encode(self.linked_servers)
-        out["linked_servers_count"] = _decode.encode(self.linked_servers_count)
-        out["max_backfill_points_per_day"] = _decode.encode(self.max_backfill_points_per_day)
-        out["max_points_per_day"] = _decode.encode(self.max_points_per_day)
-        out["metric_key"] = _decode.encode(self.metric_key)
-        out["metric_source"] = _decode.encode(self.metric_source)
-        out["metric_type"] = _decode.encode(self.metric_type)
-        out["name"] = _decode.encode(self.name)
-        out["retention_days"] = _decode.encode(self.retention_days)
-        out["supported_aggregations"] = _decode.encode(self.supported_aggregations)
-        out["tags"] = _decode.encode(self.tags)
-        out["unit"] = _decode.encode(self.unit)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_alarms_count: Any = self.alarms_count
+        if v_alarms_count is not None or "alarms_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["alarms_count"] = _decode.encode(v_alarms_count)
+        v_approved_at: Any = self.approved_at
+        if v_approved_at is not None or "approved_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["approved_at"] = _decode.encode(v_approved_at)
+        v_auto_created: Any = self.auto_created
+        if v_auto_created is not None or "auto_created" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["auto_created"] = _decode.encode(v_auto_created)
+        v_backfill_tier_days: Any = self.backfill_tier_days
+        if v_backfill_tier_days is not None or "backfill_tier_days" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["backfill_tier_days"] = _decode.encode(v_backfill_tier_days)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_deactivated_at: Any = self.deactivated_at
+        if v_deactivated_at is not None or "deactivated_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["deactivated_at"] = _decode.encode(v_deactivated_at)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_last_received_at: Any = self.last_received_at
+        if v_last_received_at is not None or "last_received_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_received_at"] = _decode.encode(v_last_received_at)
+        v_linked_server_all_tags: Any = self.linked_server_all_tags
+        if v_linked_server_all_tags is not None or "linked_server_all_tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_all_tags"] = _decode.encode(v_linked_server_all_tags)
+        v_linked_server_any_tags: Any = self.linked_server_any_tags
+        if v_linked_server_any_tags is not None or "linked_server_any_tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_any_tags"] = _decode.encode(v_linked_server_any_tags)
+        v_linked_servers: Any = self.linked_servers
+        if v_linked_servers is not None or "linked_servers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_servers"] = _decode.encode(v_linked_servers)
+        v_linked_servers_count: Any = self.linked_servers_count
+        if v_linked_servers_count is not None or "linked_servers_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_servers_count"] = _decode.encode(v_linked_servers_count)
+        v_max_backfill_points_per_day: Any = self.max_backfill_points_per_day
+        if v_max_backfill_points_per_day is not None or "max_backfill_points_per_day" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_backfill_points_per_day"] = _decode.encode(v_max_backfill_points_per_day)
+        v_max_points_per_day: Any = self.max_points_per_day
+        if v_max_points_per_day is not None or "max_points_per_day" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_points_per_day"] = _decode.encode(v_max_points_per_day)
+        v_metric_key: Any = self.metric_key
+        if v_metric_key is not None or "metric_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_key"] = _decode.encode(v_metric_key)
+        v_metric_source: Any = self.metric_source
+        if v_metric_source is not None or "metric_source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_source"] = _decode.encode(v_metric_source)
+        v_metric_type: Any = self.metric_type
+        if v_metric_type is not None or "metric_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_type"] = _decode.encode(v_metric_type)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_retention_days: Any = self.retention_days
+        if v_retention_days is not None or "retention_days" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["retention_days"] = _decode.encode(v_retention_days)
+        v_supported_aggregations: Any = self.supported_aggregations
+        if v_supported_aggregations is not None or "supported_aggregations" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["supported_aggregations"] = _decode.encode(v_supported_aggregations)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_unit: Any = self.unit
+        if v_unit is not None or "unit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit"] = _decode.encode(v_unit)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

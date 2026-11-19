@@ -58,13 +58,31 @@ class DatabasesUpdateSchema:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["history_started_at"] = _decode.encode(self.history_started_at)
-        out["last_attempt_at"] = _decode.encode(self.last_attempt_at)
-        out["last_change_at"] = _decode.encode(self.last_change_at)
-        out["last_pass_at"] = _decode.encode(self.last_pass_at)
-        out["next_pass_at"] = _decode.encode(self.next_pass_at)
-        out["object_counts"] = _decode.encode(self.object_counts)
-        out["outcome"] = _decode.encode(self.outcome)
-        out["paused_reason"] = _decode.encode(self.paused_reason)
-        out["paused_since"] = _decode.encode(self.paused_since)
+        v_history_started_at: Any = self.history_started_at
+        if v_history_started_at is not None or "history_started_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["history_started_at"] = _decode.encode(v_history_started_at)
+        v_last_attempt_at: Any = self.last_attempt_at
+        if v_last_attempt_at is not None or "last_attempt_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_attempt_at"] = _decode.encode(v_last_attempt_at)
+        v_last_change_at: Any = self.last_change_at
+        if v_last_change_at is not None or "last_change_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_change_at"] = _decode.encode(v_last_change_at)
+        v_last_pass_at: Any = self.last_pass_at
+        if v_last_pass_at is not None or "last_pass_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_pass_at"] = _decode.encode(v_last_pass_at)
+        v_next_pass_at: Any = self.next_pass_at
+        if v_next_pass_at is not None or "next_pass_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["next_pass_at"] = _decode.encode(v_next_pass_at)
+        v_object_counts: Any = self.object_counts
+        if v_object_counts is not None or "object_counts" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["object_counts"] = _decode.encode(v_object_counts)
+        v_outcome: Any = self.outcome
+        if v_outcome is not None or "outcome" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["outcome"] = _decode.encode(v_outcome)
+        v_paused_reason: Any = self.paused_reason
+        if v_paused_reason is not None or "paused_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["paused_reason"] = _decode.encode(v_paused_reason)
+        v_paused_since: Any = self.paused_since
+        if v_paused_since is not None or "paused_since" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["paused_since"] = _decode.encode(v_paused_since)
         return out

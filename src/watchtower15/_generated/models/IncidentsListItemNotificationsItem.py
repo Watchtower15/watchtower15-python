@@ -37,7 +37,13 @@ class IncidentsListItemNotificationsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["channel"] = _decode.encode(self.channel)
-        out["sent_at"] = _decode.encode(self.sent_at)
-        out["status"] = _decode.encode(self.status)
+        v_channel: Any = self.channel
+        if v_channel is not None or "channel" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["channel"] = _decode.encode(v_channel)
+        v_sent_at: Any = self.sent_at
+        if v_sent_at is not None or "sent_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sent_at"] = _decode.encode(v_sent_at)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
         return out

@@ -37,7 +37,13 @@ class LogSourcesIngest:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["accepted"] = _decode.encode(self.accepted)
-        out["batch_id"] = _decode.encode(self.batch_id)
-        out["lines"] = _decode.encode(self.lines)
+        v_accepted: Any = self.accepted
+        if v_accepted is not None or "accepted" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["accepted"] = _decode.encode(v_accepted)
+        v_batch_id: Any = self.batch_id
+        if v_batch_id is not None or "batch_id" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["batch_id"] = _decode.encode(v_batch_id)
+        v_lines: Any = self.lines
+        if v_lines is not None or "lines" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["lines"] = _decode.encode(v_lines)
         return out

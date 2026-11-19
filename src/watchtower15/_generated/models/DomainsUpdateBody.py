@@ -46,15 +46,21 @@ class DomainsUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
         if self.checks is None:
             out.pop("checks", None)
         else:
             out["checks"] = _decode.encode(self.checks)
-        out["notes"] = _decode.encode(self.notes)
+        v_notes: Any = self.notes
+        if v_notes is not None or "notes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notes"] = _decode.encode(v_notes)
         if self.scans_enabled is None:
             out.pop("scans_enabled", None)
         else:
             out["scans_enabled"] = _decode.encode(self.scans_enabled)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
         return out

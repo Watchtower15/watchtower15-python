@@ -37,6 +37,10 @@ class DomainsViewDns:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["checked_at"] = _decode.encode(self.checked_at)
-        out["records"] = _decode.encode(self.records)
+        v_checked_at: Any = self.checked_at
+        if v_checked_at is not None or "checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checked_at"] = _decode.encode(v_checked_at)
+        v_records: Any = self.records
+        if v_records is not None or "records" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["records"] = _decode.encode(v_records)
         return out

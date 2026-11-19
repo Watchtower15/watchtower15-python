@@ -42,9 +42,19 @@ class MetricSourcesPreviewTagChangesRemovedItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["group"] = _decode.encode(self.group)
-        out["metrics_losing"] = _decode.encode(self.metrics_losing)
-        out["metrics_without"] = _decode.encode(self.metrics_without)
-        out["name"] = _decode.encode(self.name)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_group: Any = self.group
+        if v_group is not None or "group" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["group"] = _decode.encode(v_group)
+        v_metrics_losing: Any = self.metrics_losing
+        if v_metrics_losing is not None or "metrics_losing" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics_losing"] = _decode.encode(v_metrics_losing)
+        v_metrics_without: Any = self.metrics_without
+        if v_metrics_without is not None or "metrics_without" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics_without"] = _decode.encode(v_metrics_without)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

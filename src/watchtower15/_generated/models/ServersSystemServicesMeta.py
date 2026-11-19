@@ -35,6 +35,10 @@ class ServersSystemServicesMeta:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["reported_at"] = _decode.encode(self.reported_at)
-        out["service_manager"] = _decode.encode(self.service_manager)
+        v_reported_at: Any = self.reported_at
+        if v_reported_at is not None or "reported_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reported_at"] = _decode.encode(v_reported_at)
+        v_service_manager: Any = self.service_manager
+        if v_service_manager is not None or "service_manager" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["service_manager"] = _decode.encode(v_service_manager)
         return out

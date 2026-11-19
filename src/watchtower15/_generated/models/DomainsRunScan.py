@@ -44,9 +44,19 @@ class DomainsRunScan:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["domain_uuid"] = _decode.encode(self.domain_uuid)
-        out["queued_at"] = _decode.encode(self.queued_at)
-        out["scan_type"] = _decode.encode(self.scan_type)
-        out["scan_uuid"] = _decode.encode(self.scan_uuid)
-        out["status"] = _decode.encode(self.status)
+        v_domain_uuid: Any = self.domain_uuid
+        if v_domain_uuid is not None or "domain_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["domain_uuid"] = _decode.encode(v_domain_uuid)
+        v_queued_at: Any = self.queued_at
+        if v_queued_at is not None or "queued_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["queued_at"] = _decode.encode(v_queued_at)
+        v_scan_type: Any = self.scan_type
+        if v_scan_type is not None or "scan_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scan_type"] = _decode.encode(v_scan_type)
+        v_scan_uuid: Any = self.scan_uuid
+        if v_scan_uuid is not None or "scan_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scan_uuid"] = _decode.encode(v_scan_uuid)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
         return out

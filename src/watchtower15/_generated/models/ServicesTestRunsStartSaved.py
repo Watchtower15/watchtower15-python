@@ -54,11 +54,25 @@ class ServicesTestRunsStartSaved:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["collector"] = _decode.encode(self.collector)
-        out["completed_at"] = _decode.encode(self.completed_at)
-        out["picked_up_at"] = _decode.encode(self.picked_up_at)
-        out["requested_at"] = _decode.encode(self.requested_at)
-        out["result"] = _decode.encode(self.result)
-        out["status"] = _decode.encode(self.status)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_collector: Any = self.collector
+        if v_collector is not None or "collector" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector"] = _decode.encode(v_collector)
+        v_completed_at: Any = self.completed_at
+        if v_completed_at is not None or "completed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["completed_at"] = _decode.encode(v_completed_at)
+        v_picked_up_at: Any = self.picked_up_at
+        if v_picked_up_at is not None or "picked_up_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["picked_up_at"] = _decode.encode(v_picked_up_at)
+        v_requested_at: Any = self.requested_at
+        if v_requested_at is not None or "requested_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["requested_at"] = _decode.encode(v_requested_at)
+        v_result: Any = self.result
+        if v_result is not None or "result" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["result"] = _decode.encode(v_result)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

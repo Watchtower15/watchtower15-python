@@ -58,12 +58,28 @@ class CustomMetricsSeries:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["aggregation"] = _decode.encode(self.aggregation)
-        out["available"] = _decode.encode(self.available)
-        out["metric"] = _decode.encode(self.metric)
-        out["reason"] = _decode.encode(self.reason)
-        out["series"] = _decode.encode(self.series)
-        out["source"] = _decode.encode(self.source)
-        out["step_seconds"] = _decode.encode(self.step_seconds)
-        out["window"] = _decode.encode(self.window)
+        v_aggregation: Any = self.aggregation
+        if v_aggregation is not None or "aggregation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["aggregation"] = _decode.encode(v_aggregation)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_metric: Any = self.metric
+        if v_metric is not None or "metric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric"] = _decode.encode(v_metric)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_series: Any = self.series
+        if v_series is not None or "series" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["series"] = _decode.encode(v_series)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
+        v_step_seconds: Any = self.step_seconds
+        if v_step_seconds is not None or "step_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_seconds"] = _decode.encode(v_step_seconds)
+        v_window: Any = self.window
+        if v_window is not None or "window" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["window"] = _decode.encode(v_window)
         return out

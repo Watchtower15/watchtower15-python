@@ -37,7 +37,13 @@ class ServersOsUpdatesPackagesMeta:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["scope"] = _decode.encode(self.scope)
-        out["truncated"] = _decode.encode(self.truncated)
-        out["updates_total"] = _decode.encode(self.updates_total)
+        v_scope: Any = self.scope
+        if v_scope is not None or "scope" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scope"] = _decode.encode(v_scope)
+        v_truncated: Any = self.truncated
+        if v_truncated is not None or "truncated" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["truncated"] = _decode.encode(v_truncated)
+        v_updates_total: Any = self.updates_total
+        if v_updates_total is not None or "updates_total" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updates_total"] = _decode.encode(v_updates_total)
         return out

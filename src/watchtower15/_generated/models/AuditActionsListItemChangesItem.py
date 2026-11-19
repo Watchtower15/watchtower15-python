@@ -33,6 +33,10 @@ class AuditActionsListItemChangesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["field"] = _decode.encode(self.field)
-        out["label"] = _decode.encode(self.label)
+        v_field: Any = self.field
+        if v_field is not None or "field" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["field"] = _decode.encode(v_field)
+        v_label: Any = self.label
+        if v_label is not None or "label" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["label"] = _decode.encode(v_label)
         return out

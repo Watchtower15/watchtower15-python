@@ -42,9 +42,19 @@ class ServerProfilesDuplicateLogFoldersItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["extensions"] = _decode.encode(self.extensions)
-        out["match_mode"] = _decode.encode(self.match_mode)
-        out["path"] = _decode.encode(self.path)
-        out["pattern"] = _decode.encode(self.pattern)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_extensions: Any = self.extensions
+        if v_extensions is not None or "extensions" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["extensions"] = _decode.encode(v_extensions)
+        v_match_mode: Any = self.match_mode
+        if v_match_mode is not None or "match_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["match_mode"] = _decode.encode(v_match_mode)
+        v_path: Any = self.path
+        if v_path is not None or "path" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["path"] = _decode.encode(v_path)
+        v_pattern: Any = self.pattern
+        if v_pattern is not None or "pattern" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pattern"] = _decode.encode(v_pattern)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

@@ -33,6 +33,10 @@ class ServicesCollectorPreviewWarningsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["code"] = _decode.encode(self.code)
-        out["message"] = _decode.encode(self.message)
+        v_code: Any = self.code
+        if v_code is not None or "code" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["code"] = _decode.encode(v_code)
+        v_message: Any = self.message
+        if v_message is not None or "message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["message"] = _decode.encode(v_message)
         return out

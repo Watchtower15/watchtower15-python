@@ -73,18 +73,46 @@ class DomainsListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["dns_last_changed_at"] = _decode.encode(self.dns_last_changed_at)
-        out["domain_type"] = _decode.encode(self.domain_type)
-        out["expiry_date"] = _decode.encode(self.expiry_date)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["name"] = _decode.encode(self.name)
-        out["registrar"] = _decode.encode(self.registrar)
-        out["scans_enabled"] = _decode.encode(self.scans_enabled)
-        out["ssl_expiry_date"] = _decode.encode(self.ssl_expiry_date)
-        out["ssl_status"] = _decode.encode(self.ssl_status)
-        out["status"] = _decode.encode(self.status)
-        out["uptime_7d_percent"] = _decode.encode(self.uptime_7d_percent)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_dns_last_changed_at: Any = self.dns_last_changed_at
+        if v_dns_last_changed_at is not None or "dns_last_changed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["dns_last_changed_at"] = _decode.encode(v_dns_last_changed_at)
+        v_domain_type: Any = self.domain_type
+        if v_domain_type is not None or "domain_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["domain_type"] = _decode.encode(v_domain_type)
+        v_expiry_date: Any = self.expiry_date
+        if v_expiry_date is not None or "expiry_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expiry_date"] = _decode.encode(v_expiry_date)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_registrar: Any = self.registrar
+        if v_registrar is not None or "registrar" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registrar"] = _decode.encode(v_registrar)
+        v_scans_enabled: Any = self.scans_enabled
+        if v_scans_enabled is not None or "scans_enabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scans_enabled"] = _decode.encode(v_scans_enabled)
+        v_ssl_expiry_date: Any = self.ssl_expiry_date
+        if v_ssl_expiry_date is not None or "ssl_expiry_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ssl_expiry_date"] = _decode.encode(v_ssl_expiry_date)
+        v_ssl_status: Any = self.ssl_status
+        if v_ssl_status is not None or "ssl_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ssl_status"] = _decode.encode(v_ssl_status)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uptime_7d_percent: Any = self.uptime_7d_percent
+        if v_uptime_7d_percent is not None or "uptime_7d_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uptime_7d_percent"] = _decode.encode(v_uptime_7d_percent)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

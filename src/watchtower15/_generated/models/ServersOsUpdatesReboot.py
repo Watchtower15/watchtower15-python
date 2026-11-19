@@ -41,8 +41,16 @@ class ServersOsUpdatesReboot:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["package_count"] = _decode.encode(self.package_count)
-        out["required"] = _decode.encode(self.required)
-        out["since"] = _decode.encode(self.since)
-        out["source"] = _decode.encode(self.source)
+        v_package_count: Any = self.package_count
+        if v_package_count is not None or "package_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["package_count"] = _decode.encode(v_package_count)
+        v_required: Any = self.required
+        if v_required is not None or "required" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["required"] = _decode.encode(v_required)
+        v_since: Any = self.since
+        if v_since is not None or "since" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["since"] = _decode.encode(v_since)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
         return out

@@ -37,7 +37,13 @@ class ServersProcessesMetaOther:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["cpu_percent"] = _decode.encode(self.cpu_percent)
-        out["memory_mb"] = _decode.encode(self.memory_mb)
-        out["process_count"] = _decode.encode(self.process_count)
+        v_cpu_percent: Any = self.cpu_percent
+        if v_cpu_percent is not None or "cpu_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cpu_percent"] = _decode.encode(v_cpu_percent)
+        v_memory_mb: Any = self.memory_mb
+        if v_memory_mb is not None or "memory_mb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["memory_mb"] = _decode.encode(v_memory_mb)
+        v_process_count: Any = self.process_count
+        if v_process_count is not None or "process_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["process_count"] = _decode.encode(v_process_count)
         return out

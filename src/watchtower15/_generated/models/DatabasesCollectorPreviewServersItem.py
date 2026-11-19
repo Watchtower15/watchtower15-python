@@ -48,11 +48,25 @@ class DatabasesCollectorPreviewServersItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["agent_version"] = _decode.encode(self.agent_version)
-        out["carries"] = _decode.encode(self.carries)
-        out["database_capability"] = _decode.encode(self.database_capability)
-        out["excluded_because"] = _decode.encode(self.excluded_because)
-        out["name"] = _decode.encode(self.name)
-        out["role"] = _decode.encode(self.role)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_agent_version: Any = self.agent_version
+        if v_agent_version is not None or "agent_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["agent_version"] = _decode.encode(v_agent_version)
+        v_carries: Any = self.carries
+        if v_carries is not None or "carries" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["carries"] = _decode.encode(v_carries)
+        v_database_capability: Any = self.database_capability
+        if v_database_capability is not None or "database_capability" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["database_capability"] = _decode.encode(v_database_capability)
+        v_excluded_because: Any = self.excluded_because
+        if v_excluded_because is not None or "excluded_because" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["excluded_because"] = _decode.encode(v_excluded_because)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_role: Any = self.role
+        if v_role is not None or "role" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["role"] = _decode.encode(v_role)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

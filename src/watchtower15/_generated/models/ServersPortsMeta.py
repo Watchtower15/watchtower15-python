@@ -35,6 +35,10 @@ class ServersPortsMeta:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["capped"] = _decode.encode(self.capped)
-        out["reported_at"] = _decode.encode(self.reported_at)
+        v_capped: Any = self.capped
+        if v_capped is not None or "capped" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["capped"] = _decode.encode(v_capped)
+        v_reported_at: Any = self.reported_at
+        if v_reported_at is not None or "reported_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reported_at"] = _decode.encode(v_reported_at)
         return out

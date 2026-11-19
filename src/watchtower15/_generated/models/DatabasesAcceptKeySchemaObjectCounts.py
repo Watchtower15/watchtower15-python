@@ -37,7 +37,13 @@ class DatabasesAcceptKeySchemaObjectCounts:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["routines"] = _decode.encode(self.routines)
-        out["tables"] = _decode.encode(self.tables)
-        out["views"] = _decode.encode(self.views)
+        v_routines: Any = self.routines
+        if v_routines is not None or "routines" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["routines"] = _decode.encode(v_routines)
+        v_tables: Any = self.tables
+        if v_tables is not None or "tables" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tables"] = _decode.encode(v_tables)
+        v_views: Any = self.views
+        if v_views is not None or "views" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["views"] = _decode.encode(v_views)
         return out

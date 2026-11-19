@@ -34,6 +34,10 @@ class ServicesResumeRunFastRetry:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["count"] = _decode.encode(self.count)
-        out["interval_ms"] = _decode.encode(self.interval_ms)
+        v_count: Any = self.count
+        if v_count is not None or "count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["count"] = _decode.encode(v_count)
+        v_interval_ms: Any = self.interval_ms
+        if v_interval_ms is not None or "interval_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["interval_ms"] = _decode.encode(v_interval_ms)
         return out

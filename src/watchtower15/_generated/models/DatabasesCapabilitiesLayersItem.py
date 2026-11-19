@@ -39,8 +39,16 @@ class DatabasesCapabilitiesLayersItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["availability"] = _decode.encode(self.availability)
-        out["key"] = _decode.encode(self.key)
-        out["remedy"] = _decode.encode(self.remedy)
-        out["scope"] = _decode.encode(self.scope)
+        v_availability: Any = self.availability
+        if v_availability is not None or "availability" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["availability"] = _decode.encode(v_availability)
+        v_key: Any = self.key
+        if v_key is not None or "key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["key"] = _decode.encode(v_key)
+        v_remedy: Any = self.remedy
+        if v_remedy is not None or "remedy" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["remedy"] = _decode.encode(v_remedy)
+        v_scope: Any = self.scope
+        if v_scope is not None or "scope" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scope"] = _decode.encode(v_scope)
         return out

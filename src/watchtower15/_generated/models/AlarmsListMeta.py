@@ -33,5 +33,7 @@ class AlarmsListMeta:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["entity"] = _decode.encode(self.entity)
+        v_entity: Any = self.entity
+        if v_entity is not None or "entity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["entity"] = _decode.encode(v_entity)
         return out

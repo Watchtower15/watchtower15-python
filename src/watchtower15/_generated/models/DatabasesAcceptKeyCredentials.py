@@ -52,7 +52,9 @@ class DatabasesAcceptKeyCredentials:
             out.pop("keys", None)
         else:
             out["keys"] = _decode.encode(self.keys)
-        out["method"] = _decode.encode(self.method)
+        v_method: Any = self.method
+        if v_method is not None or "method" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["method"] = _decode.encode(v_method)
         if self.password_parameter is None:
             out.pop("password_parameter", None)
         else:

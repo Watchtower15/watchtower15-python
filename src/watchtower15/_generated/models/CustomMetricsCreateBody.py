@@ -67,17 +67,43 @@ class CustomMetricsCreateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["description"] = _decode.encode(self.description)
-        out["linked_server_all_tag_uuids"] = _decode.encode(self.linked_server_all_tag_uuids)
-        out["linked_server_any_tag_uuids"] = _decode.encode(self.linked_server_any_tag_uuids)
-        out["linked_server_uuids"] = _decode.encode(self.linked_server_uuids)
-        out["max_backfill_points_per_day"] = _decode.encode(self.max_backfill_points_per_day)
-        out["max_points_per_day"] = _decode.encode(self.max_points_per_day)
-        out["metric_key"] = _decode.encode(self.metric_key)
-        out["metric_source_uuid"] = _decode.encode(self.metric_source_uuid)
-        out["metric_type"] = _decode.encode(self.metric_type)
-        out["name"] = _decode.encode(self.name)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
-        out["unit"] = _decode.encode(self.unit)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_linked_server_all_tag_uuids: Any = self.linked_server_all_tag_uuids
+        if v_linked_server_all_tag_uuids is not None or "linked_server_all_tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_all_tag_uuids"] = _decode.encode(v_linked_server_all_tag_uuids)
+        v_linked_server_any_tag_uuids: Any = self.linked_server_any_tag_uuids
+        if v_linked_server_any_tag_uuids is not None or "linked_server_any_tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_any_tag_uuids"] = _decode.encode(v_linked_server_any_tag_uuids)
+        v_linked_server_uuids: Any = self.linked_server_uuids
+        if v_linked_server_uuids is not None or "linked_server_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["linked_server_uuids"] = _decode.encode(v_linked_server_uuids)
+        v_max_backfill_points_per_day: Any = self.max_backfill_points_per_day
+        if v_max_backfill_points_per_day is not None or "max_backfill_points_per_day" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_backfill_points_per_day"] = _decode.encode(v_max_backfill_points_per_day)
+        v_max_points_per_day: Any = self.max_points_per_day
+        if v_max_points_per_day is not None or "max_points_per_day" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_points_per_day"] = _decode.encode(v_max_points_per_day)
+        v_metric_key: Any = self.metric_key
+        if v_metric_key is not None or "metric_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_key"] = _decode.encode(v_metric_key)
+        v_metric_source_uuid: Any = self.metric_source_uuid
+        if v_metric_source_uuid is not None or "metric_source_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_source_uuid"] = _decode.encode(v_metric_source_uuid)
+        v_metric_type: Any = self.metric_type
+        if v_metric_type is not None or "metric_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_type"] = _decode.encode(v_metric_type)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
+        v_unit: Any = self.unit
+        if v_unit is not None or "unit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit"] = _decode.encode(v_unit)
         return out

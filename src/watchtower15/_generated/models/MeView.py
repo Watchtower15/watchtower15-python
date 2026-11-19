@@ -43,7 +43,13 @@ class MeView:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["key"] = _decode.encode(self.key)
-        out["organisation"] = _decode.encode(self.organisation)
-        out["user"] = _decode.encode(self.user)
+        v_key: Any = self.key
+        if v_key is not None or "key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["key"] = _decode.encode(v_key)
+        v_organisation: Any = self.organisation
+        if v_organisation is not None or "organisation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["organisation"] = _decode.encode(v_organisation)
+        v_user: Any = self.user
+        if v_user is not None or "user" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["user"] = _decode.encode(v_user)
         return out

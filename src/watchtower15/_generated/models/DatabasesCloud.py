@@ -65,16 +65,40 @@ class DatabasesCloud:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["allocated_bytes"] = _decode.encode(self.allocated_bytes)
-        out["facts_at"] = _decode.encode(self.facts_at)
-        out["instance_class"] = _decode.encode(self.instance_class)
-        out["iops"] = _decode.encode(self.iops)
-        out["max_allocated_bytes"] = _decode.encode(self.max_allocated_bytes)
-        out["metric_count"] = _decode.encode(self.metric_count)
-        out["multi_az"] = _decode.encode(self.multi_az)
-        out["performance_insights_enabled"] = _decode.encode(self.performance_insights_enabled)
-        out["reason"] = _decode.encode(self.reason)
-        out["role"] = _decode.encode(self.role)
-        out["status"] = _decode.encode(self.status)
-        out["storage_type"] = _decode.encode(self.storage_type)
+        v_allocated_bytes: Any = self.allocated_bytes
+        if v_allocated_bytes is not None or "allocated_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["allocated_bytes"] = _decode.encode(v_allocated_bytes)
+        v_facts_at: Any = self.facts_at
+        if v_facts_at is not None or "facts_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["facts_at"] = _decode.encode(v_facts_at)
+        v_instance_class: Any = self.instance_class
+        if v_instance_class is not None or "instance_class" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["instance_class"] = _decode.encode(v_instance_class)
+        v_iops: Any = self.iops
+        if v_iops is not None or "iops" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["iops"] = _decode.encode(v_iops)
+        v_max_allocated_bytes: Any = self.max_allocated_bytes
+        if v_max_allocated_bytes is not None or "max_allocated_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["max_allocated_bytes"] = _decode.encode(v_max_allocated_bytes)
+        v_metric_count: Any = self.metric_count
+        if v_metric_count is not None or "metric_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_count"] = _decode.encode(v_metric_count)
+        v_multi_az: Any = self.multi_az
+        if v_multi_az is not None or "multi_az" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["multi_az"] = _decode.encode(v_multi_az)
+        v_performance_insights_enabled: Any = self.performance_insights_enabled
+        if v_performance_insights_enabled is not None or "performance_insights_enabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["performance_insights_enabled"] = _decode.encode(v_performance_insights_enabled)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_role: Any = self.role
+        if v_role is not None or "role" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["role"] = _decode.encode(v_role)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_storage_type: Any = self.storage_type
+        if v_storage_type is not None or "storage_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["storage_type"] = _decode.encode(v_storage_type)
         return out

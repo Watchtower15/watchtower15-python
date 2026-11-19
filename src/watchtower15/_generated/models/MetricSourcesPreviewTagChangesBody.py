@@ -33,7 +33,9 @@ class MetricSourcesPreviewTagChangesBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
         if self.tags_before_uuids is None:
             out.pop("tags_before_uuids", None)
         else:

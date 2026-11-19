@@ -47,10 +47,22 @@ class MeViewKey:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["expires_at"] = _decode.encode(self.expires_at)
-        out["last_four"] = _decode.encode(self.last_four)
-        out["name"] = _decode.encode(self.name)
-        out["scopes"] = _decode.encode(self.scopes)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_expires_at: Any = self.expires_at
+        if v_expires_at is not None or "expires_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expires_at"] = _decode.encode(v_expires_at)
+        v_last_four: Any = self.last_four
+        if v_last_four is not None or "last_four" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_four"] = _decode.encode(v_last_four)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_scopes: Any = self.scopes
+        if v_scopes is not None or "scopes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scopes"] = _decode.encode(v_scopes)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

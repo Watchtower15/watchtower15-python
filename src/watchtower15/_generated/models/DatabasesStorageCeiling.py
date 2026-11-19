@@ -34,6 +34,10 @@ class DatabasesStorageCeiling:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["bytes"] = _decode.encode(self.bytes)
-        out["source"] = _decode.encode(self.source)
+        v_bytes: Any = self.bytes
+        if v_bytes is not None or "bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bytes"] = _decode.encode(v_bytes)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
         return out

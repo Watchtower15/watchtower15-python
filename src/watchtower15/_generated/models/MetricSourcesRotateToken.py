@@ -37,7 +37,13 @@ class MetricSourcesRotateToken:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["ingest_token"] = _decode.encode(self.ingest_token)
-        out["ingest_token_last_four"] = _decode.encode(self.ingest_token_last_four)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_ingest_token: Any = self.ingest_token
+        if v_ingest_token is not None or "ingest_token" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token"] = _decode.encode(v_ingest_token)
+        v_ingest_token_last_four: Any = self.ingest_token_last_four
+        if v_ingest_token_last_four is not None or "ingest_token_last_four" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ingest_token_last_four"] = _decode.encode(v_ingest_token_last_four)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

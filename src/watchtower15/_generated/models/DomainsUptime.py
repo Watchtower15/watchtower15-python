@@ -42,5 +42,7 @@ class DomainsUptime:
             out.pop("buckets", None)
         else:
             out["buckets"] = _decode.encode(self.buckets)
-        out["endpoints"] = _decode.encode(self.endpoints)
+        v_endpoints: Any = self.endpoints
+        if v_endpoints is not None or "endpoints" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["endpoints"] = _decode.encode(v_endpoints)
         return out

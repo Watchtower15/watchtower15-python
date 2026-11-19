@@ -36,6 +36,10 @@ class DatabasesCollectors:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["collectors"] = _decode.encode(self.collectors)
-        out["lease_epoch"] = _decode.encode(self.lease_epoch)
+        v_collectors: Any = self.collectors
+        if v_collectors is not None or "collectors" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collectors"] = _decode.encode(v_collectors)
+        v_lease_epoch: Any = self.lease_epoch
+        if v_lease_epoch is not None or "lease_epoch" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["lease_epoch"] = _decode.encode(v_lease_epoch)
         return out

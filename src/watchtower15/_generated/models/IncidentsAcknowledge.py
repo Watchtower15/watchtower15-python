@@ -46,9 +46,19 @@ class IncidentsAcknowledge:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["acknowledged_at"] = _decode.encode(self.acknowledged_at)
-        out["acknowledged_by"] = _decode.encode(self.acknowledged_by)
-        out["changed"] = _decode.encode(self.changed)
-        out["status"] = _decode.encode(self.status)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_acknowledged_at: Any = self.acknowledged_at
+        if v_acknowledged_at is not None or "acknowledged_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged_at"] = _decode.encode(v_acknowledged_at)
+        v_acknowledged_by: Any = self.acknowledged_by
+        if v_acknowledged_by is not None or "acknowledged_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged_by"] = _decode.encode(v_acknowledged_by)
+        v_changed: Any = self.changed
+        if v_changed is not None or "changed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["changed"] = _decode.encode(v_changed)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

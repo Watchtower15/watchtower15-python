@@ -45,10 +45,22 @@ class ServersUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["display_name"] = _decode.encode(self.display_name)
-        out["notes"] = _decode.encode(self.notes)
-        out["os_type"] = _decode.encode(self.os_type)
-        out["server_profile_uuid"] = _decode.encode(self.server_profile_uuid)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_display_name: Any = self.display_name
+        if v_display_name is not None or "display_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["display_name"] = _decode.encode(v_display_name)
+        v_notes: Any = self.notes
+        if v_notes is not None or "notes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notes"] = _decode.encode(v_notes)
+        v_os_type: Any = self.os_type
+        if v_os_type is not None or "os_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["os_type"] = _decode.encode(v_os_type)
+        v_server_profile_uuid: Any = self.server_profile_uuid
+        if v_server_profile_uuid is not None or "server_profile_uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server_profile_uuid"] = _decode.encode(v_server_profile_uuid)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
         return out

@@ -84,22 +84,58 @@ class ServersListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["agent_last_seen_at"] = _decode.encode(self.agent_last_seen_at)
-        out["agent_status"] = _decode.encode(self.agent_status)
-        out["agent_version"] = _decode.encode(self.agent_version)
-        out["archived_at"] = _decode.encode(self.archived_at)
-        out["connectivity_state"] = _decode.encode(self.connectivity_state)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["hostname"] = _decode.encode(self.hostname)
-        out["ip_address"] = _decode.encode(self.ip_address)
-        out["monitoring_health_status"] = _decode.encode(self.monitoring_health_status)
-        out["name"] = _decode.encode(self.name)
-        out["os_type"] = _decode.encode(self.os_type)
-        out["overall_health_status"] = _decode.encode(self.overall_health_status)
-        out["pending_reason"] = _decode.encode(self.pending_reason)
-        out["security_health_status"] = _decode.encode(self.security_health_status)
-        out["tags"] = _decode.encode(self.tags)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_agent_last_seen_at: Any = self.agent_last_seen_at
+        if v_agent_last_seen_at is not None or "agent_last_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["agent_last_seen_at"] = _decode.encode(v_agent_last_seen_at)
+        v_agent_status: Any = self.agent_status
+        if v_agent_status is not None or "agent_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["agent_status"] = _decode.encode(v_agent_status)
+        v_agent_version: Any = self.agent_version
+        if v_agent_version is not None or "agent_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["agent_version"] = _decode.encode(v_agent_version)
+        v_archived_at: Any = self.archived_at
+        if v_archived_at is not None or "archived_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["archived_at"] = _decode.encode(v_archived_at)
+        v_connectivity_state: Any = self.connectivity_state
+        if v_connectivity_state is not None or "connectivity_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["connectivity_state"] = _decode.encode(v_connectivity_state)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_hostname: Any = self.hostname
+        if v_hostname is not None or "hostname" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["hostname"] = _decode.encode(v_hostname)
+        v_ip_address: Any = self.ip_address
+        if v_ip_address is not None or "ip_address" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ip_address"] = _decode.encode(v_ip_address)
+        v_monitoring_health_status: Any = self.monitoring_health_status
+        if v_monitoring_health_status is not None or "monitoring_health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["monitoring_health_status"] = _decode.encode(v_monitoring_health_status)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_os_type: Any = self.os_type
+        if v_os_type is not None or "os_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["os_type"] = _decode.encode(v_os_type)
+        v_overall_health_status: Any = self.overall_health_status
+        if v_overall_health_status is not None or "overall_health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["overall_health_status"] = _decode.encode(v_overall_health_status)
+        v_pending_reason: Any = self.pending_reason
+        if v_pending_reason is not None or "pending_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pending_reason"] = _decode.encode(v_pending_reason)
+        v_security_health_status: Any = self.security_health_status
+        if v_security_health_status is not None or "security_health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["security_health_status"] = _decode.encode(v_security_health_status)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

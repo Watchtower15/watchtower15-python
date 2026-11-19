@@ -76,19 +76,49 @@ class ServersUpdateVolume:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["classification"] = _decode.encode(self.classification)
-        out["device"] = _decode.encode(self.device)
-        out["filesystem_type"] = _decode.encode(self.filesystem_type)
-        out["first_seen_at"] = _decode.encode(self.first_seen_at)
-        out["free_bytes"] = _decode.encode(self.free_bytes)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["inodes_used_percent"] = _decode.encode(self.inodes_used_percent)
-        out["monitored"] = _decode.encode(self.monitored)
-        out["mount_point"] = _decode.encode(self.mount_point)
-        out["open_incidents"] = _decode.encode(self.open_incidents)
-        out["read_only"] = _decode.encode(self.read_only)
-        out["total_gb"] = _decode.encode(self.total_gb)
-        out["used_bytes"] = _decode.encode(self.used_bytes)
-        out["used_percent"] = _decode.encode(self.used_percent)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_classification: Any = self.classification
+        if v_classification is not None or "classification" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["classification"] = _decode.encode(v_classification)
+        v_device: Any = self.device
+        if v_device is not None or "device" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["device"] = _decode.encode(v_device)
+        v_filesystem_type: Any = self.filesystem_type
+        if v_filesystem_type is not None or "filesystem_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["filesystem_type"] = _decode.encode(v_filesystem_type)
+        v_first_seen_at: Any = self.first_seen_at
+        if v_first_seen_at is not None or "first_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_seen_at"] = _decode.encode(v_first_seen_at)
+        v_free_bytes: Any = self.free_bytes
+        if v_free_bytes is not None or "free_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["free_bytes"] = _decode.encode(v_free_bytes)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_inodes_used_percent: Any = self.inodes_used_percent
+        if v_inodes_used_percent is not None or "inodes_used_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["inodes_used_percent"] = _decode.encode(v_inodes_used_percent)
+        v_monitored: Any = self.monitored
+        if v_monitored is not None or "monitored" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["monitored"] = _decode.encode(v_monitored)
+        v_mount_point: Any = self.mount_point
+        if v_mount_point is not None or "mount_point" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["mount_point"] = _decode.encode(v_mount_point)
+        v_open_incidents: Any = self.open_incidents
+        if v_open_incidents is not None or "open_incidents" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["open_incidents"] = _decode.encode(v_open_incidents)
+        v_read_only: Any = self.read_only
+        if v_read_only is not None or "read_only" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["read_only"] = _decode.encode(v_read_only)
+        v_total_gb: Any = self.total_gb
+        if v_total_gb is not None or "total_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["total_gb"] = _decode.encode(v_total_gb)
+        v_used_bytes: Any = self.used_bytes
+        if v_used_bytes is not None or "used_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used_bytes"] = _decode.encode(v_used_bytes)
+        v_used_percent: Any = self.used_percent
+        if v_used_percent is not None or "used_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used_percent"] = _decode.encode(v_used_percent)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

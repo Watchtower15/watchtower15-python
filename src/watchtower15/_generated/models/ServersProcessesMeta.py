@@ -42,7 +42,13 @@ class ServersProcessesMeta:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["other"] = _decode.encode(self.other)
-        out["sampled_at"] = _decode.encode(self.sampled_at)
-        out["server"] = _decode.encode(self.server)
+        v_other: Any = self.other
+        if v_other is not None or "other" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["other"] = _decode.encode(v_other)
+        v_sampled_at: Any = self.sampled_at
+        if v_sampled_at is not None or "sampled_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["sampled_at"] = _decode.encode(v_sampled_at)
+        v_server: Any = self.server
+        if v_server is not None or "server" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["server"] = _decode.encode(v_server)
         return out

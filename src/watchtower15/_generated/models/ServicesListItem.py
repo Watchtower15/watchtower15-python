@@ -77,20 +77,52 @@ class ServicesListItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["check_interval_seconds"] = _decode.encode(self.check_interval_seconds)
-        out["collector_status"] = _decode.encode(self.collector_status)
-        out["collector_status_reason"] = _decode.encode(self.collector_status_reason)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["latest_checked_at"] = _decode.encode(self.latest_checked_at)
-        out["latest_response_time_ms"] = _decode.encode(self.latest_response_time_ms)
-        out["member_count"] = _decode.encode(self.member_count)
-        out["name"] = _decode.encode(self.name)
-        out["pool_mode"] = _decode.encode(self.pool_mode)
-        out["run_budget_seconds"] = _decode.encode(self.run_budget_seconds)
-        out["status"] = _decode.encode(self.status)
-        out["step_count"] = _decode.encode(self.step_count)
-        out["step_types"] = _decode.encode(self.step_types)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_check_interval_seconds: Any = self.check_interval_seconds
+        if v_check_interval_seconds is not None or "check_interval_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["check_interval_seconds"] = _decode.encode(v_check_interval_seconds)
+        v_collector_status: Any = self.collector_status
+        if v_collector_status is not None or "collector_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector_status"] = _decode.encode(v_collector_status)
+        v_collector_status_reason: Any = self.collector_status_reason
+        if v_collector_status_reason is not None or "collector_status_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector_status_reason"] = _decode.encode(v_collector_status_reason)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_latest_checked_at: Any = self.latest_checked_at
+        if v_latest_checked_at is not None or "latest_checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["latest_checked_at"] = _decode.encode(v_latest_checked_at)
+        v_latest_response_time_ms: Any = self.latest_response_time_ms
+        if v_latest_response_time_ms is not None or "latest_response_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["latest_response_time_ms"] = _decode.encode(v_latest_response_time_ms)
+        v_member_count: Any = self.member_count
+        if v_member_count is not None or "member_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["member_count"] = _decode.encode(v_member_count)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_pool_mode: Any = self.pool_mode
+        if v_pool_mode is not None or "pool_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pool_mode"] = _decode.encode(v_pool_mode)
+        v_run_budget_seconds: Any = self.run_budget_seconds
+        if v_run_budget_seconds is not None or "run_budget_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["run_budget_seconds"] = _decode.encode(v_run_budget_seconds)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_step_count: Any = self.step_count
+        if v_step_count is not None or "step_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_count"] = _decode.encode(v_step_count)
+        v_step_types: Any = self.step_types
+        if v_step_types is not None or "step_types" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["step_types"] = _decode.encode(v_step_types)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

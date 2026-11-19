@@ -49,13 +49,23 @@ class MetricSourcesIngestEnvelope:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["data"] = _decode.encode(self.data)
+        v_data: Any = self.data
+        if v_data is not None or "data" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["data"] = _decode.encode(v_data)
         if self.message is None:
             out.pop("message", None)
         else:
             out["message"] = _decode.encode(self.message)
-        out["request_id"] = _decode.encode(self.request_id)
-        out["status"] = _decode.encode(self.status)
-        out["status_code"] = _decode.encode(self.status_code)
-        out["timestamp"] = _decode.encode(self.timestamp)
+        v_request_id: Any = self.request_id
+        if v_request_id is not None or "request_id" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["request_id"] = _decode.encode(v_request_id)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_status_code: Any = self.status_code
+        if v_status_code is not None or "status_code" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status_code"] = _decode.encode(v_status_code)
+        v_timestamp: Any = self.timestamp
+        if v_timestamp is not None or "timestamp" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["timestamp"] = _decode.encode(v_timestamp)
         return out

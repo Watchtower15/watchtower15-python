@@ -45,9 +45,19 @@ class LogsSearchItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["level"] = _decode.encode(self.level)
-        out["logged_at"] = _decode.encode(self.logged_at)
-        out["message"] = _decode.encode(self.message)
-        out["source"] = _decode.encode(self.source)
-        out["stream"] = _decode.encode(self.stream)
+        v_level: Any = self.level
+        if v_level is not None or "level" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["level"] = _decode.encode(v_level)
+        v_logged_at: Any = self.logged_at
+        if v_logged_at is not None or "logged_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["logged_at"] = _decode.encode(v_logged_at)
+        v_message: Any = self.message
+        if v_message is not None or "message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["message"] = _decode.encode(v_message)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
+        v_stream: Any = self.stream
+        if v_stream is not None or "stream" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["stream"] = _decode.encode(v_stream)
         return out

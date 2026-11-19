@@ -40,8 +40,16 @@ class DatabasesStorageProjections:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["days_180"] = _decode.encode(self.days_180)
-        out["days_30"] = _decode.encode(self.days_30)
-        out["days_365"] = _decode.encode(self.days_365)
-        out["days_90"] = _decode.encode(self.days_90)
+        v_days_180: Any = self.days_180
+        if v_days_180 is not None or "days_180" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_180"] = _decode.encode(v_days_180)
+        v_days_30: Any = self.days_30
+        if v_days_30 is not None or "days_30" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_30"] = _decode.encode(v_days_30)
+        v_days_365: Any = self.days_365
+        if v_days_365 is not None or "days_365" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_365"] = _decode.encode(v_days_365)
+        v_days_90: Any = self.days_90
+        if v_days_90 is not None or "days_90" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_90"] = _decode.encode(v_days_90)
         return out

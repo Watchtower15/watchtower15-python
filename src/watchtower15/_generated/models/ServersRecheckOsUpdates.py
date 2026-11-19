@@ -40,7 +40,13 @@ class ServersRecheckOsUpdates:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["available_at"] = _decode.encode(self.available_at)
-        out["last"] = _decode.encode(self.last)
-        out["state"] = _decode.encode(self.state)
+        v_available_at: Any = self.available_at
+        if v_available_at is not None or "available_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available_at"] = _decode.encode(v_available_at)
+        v_last: Any = self.last
+        if v_last is not None or "last" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last"] = _decode.encode(v_last)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
         return out

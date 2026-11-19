@@ -33,6 +33,10 @@ class ServersDismissSecurityFindingBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["reason"] = _decode.encode(self.reason)
-        out["review_on"] = _decode.encode(self.review_on)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_review_on: Any = self.review_on
+        if v_review_on is not None or "review_on" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["review_on"] = _decode.encode(v_review_on)
         return out

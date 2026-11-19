@@ -44,9 +44,19 @@ class DatabasesMetricsSeriesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["labels"] = _decode.encode(self.labels)
-        out["name"] = _decode.encode(self.name)
-        out["point_meaning"] = _decode.encode(self.point_meaning)
-        out["points"] = _decode.encode(self.points)
-        out["unit"] = _decode.encode(self.unit)
+        v_labels: Any = self.labels
+        if v_labels is not None or "labels" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["labels"] = _decode.encode(v_labels)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_point_meaning: Any = self.point_meaning
+        if v_point_meaning is not None or "point_meaning" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["point_meaning"] = _decode.encode(v_point_meaning)
+        v_points: Any = self.points
+        if v_points is not None or "points" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["points"] = _decode.encode(v_points)
+        v_unit: Any = self.unit
+        if v_unit is not None or "unit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit"] = _decode.encode(v_unit)
         return out

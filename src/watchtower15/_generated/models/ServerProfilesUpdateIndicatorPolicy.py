@@ -64,15 +64,37 @@ class ServerProfilesUpdateIndicatorPolicy:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["indicator"] = _decode.encode(self.indicator)
-        out["known_folders"] = _decode.encode(self.known_folders)
-        out["reason"] = _decode.encode(self.reason)
-        out["review_due"] = _decode.encode(self.review_due)
-        out["review_on"] = _decode.encode(self.review_on)
-        out["scope"] = _decode.encode(self.scope)
-        out["severity"] = _decode.encode(self.severity)
-        out["state"] = _decode.encode(self.state)
-        out["updated_at"] = _decode.encode(self.updated_at)
-        out["updated_by"] = _decode.encode(self.updated_by)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_indicator: Any = self.indicator
+        if v_indicator is not None or "indicator" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["indicator"] = _decode.encode(v_indicator)
+        v_known_folders: Any = self.known_folders
+        if v_known_folders is not None or "known_folders" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["known_folders"] = _decode.encode(v_known_folders)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_review_due: Any = self.review_due
+        if v_review_due is not None or "review_due" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["review_due"] = _decode.encode(v_review_due)
+        v_review_on: Any = self.review_on
+        if v_review_on is not None or "review_on" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["review_on"] = _decode.encode(v_review_on)
+        v_scope: Any = self.scope
+        if v_scope is not None or "scope" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scope"] = _decode.encode(v_scope)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
+        v_updated_at: Any = self.updated_at
+        if v_updated_at is not None or "updated_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updated_at"] = _decode.encode(v_updated_at)
+        v_updated_by: Any = self.updated_by
+        if v_updated_by is not None or "updated_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updated_by"] = _decode.encode(v_updated_by)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

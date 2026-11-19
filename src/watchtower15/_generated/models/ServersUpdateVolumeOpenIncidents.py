@@ -37,7 +37,13 @@ class ServersUpdateVolumeOpenIncidents:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["acknowledged"] = _decode.encode(self.acknowledged)
-        out["critical"] = _decode.encode(self.critical)
-        out["warning"] = _decode.encode(self.warning)
+        v_acknowledged: Any = self.acknowledged
+        if v_acknowledged is not None or "acknowledged" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["acknowledged"] = _decode.encode(v_acknowledged)
+        v_critical: Any = self.critical
+        if v_critical is not None or "critical" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical"] = _decode.encode(v_critical)
+        v_warning: Any = self.warning
+        if v_warning is not None or "warning" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning"] = _decode.encode(v_warning)
         return out

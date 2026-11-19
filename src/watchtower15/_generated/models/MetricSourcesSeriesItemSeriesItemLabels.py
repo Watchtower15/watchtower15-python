@@ -43,9 +43,19 @@ class MetricSourcesSeriesItemSeriesItemLabels:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["cpu"] = _decode.encode(self.cpu)
-        out["device"] = _decode.encode(self.device)
-        out["interface"] = _decode.encode(self.interface)
-        out["mount"] = _decode.encode(self.mount)
-        out["state"] = _decode.encode(self.state)
+        v_cpu: Any = self.cpu
+        if v_cpu is not None or "cpu" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cpu"] = _decode.encode(v_cpu)
+        v_device: Any = self.device
+        if v_device is not None or "device" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["device"] = _decode.encode(v_device)
+        v_interface: Any = self.interface
+        if v_interface is not None or "interface" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["interface"] = _decode.encode(v_interface)
+        v_mount: Any = self.mount
+        if v_mount is not None or "mount" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["mount"] = _decode.encode(v_mount)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
         return out

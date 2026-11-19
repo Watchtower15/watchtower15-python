@@ -44,9 +44,19 @@ class ServersDismissSecurityFindingDismissal:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["at"] = _decode.encode(self.at)
-        out["by"] = _decode.encode(self.by)
-        out["reason"] = _decode.encode(self.reason)
-        out["review_on"] = _decode.encode(self.review_on)
-        out["scope"] = _decode.encode(self.scope)
+        v_at: Any = self.at
+        if v_at is not None or "at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at"] = _decode.encode(v_at)
+        v_by: Any = self.by
+        if v_by is not None or "by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["by"] = _decode.encode(v_by)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_review_on: Any = self.review_on
+        if v_review_on is not None or "review_on" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["review_on"] = _decode.encode(v_review_on)
+        v_scope: Any = self.scope
+        if v_scope is not None or "scope" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scope"] = _decode.encode(v_scope)
         return out

@@ -89,18 +89,46 @@ class DomainsCreate:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["certificate"] = _decode.encode(self.certificate)
-        out["checks"] = _decode.encode(self.checks)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["dns"] = _decode.encode(self.dns)
-        out["domain_type"] = _decode.encode(self.domain_type)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["name"] = _decode.encode(self.name)
-        out["next_scans"] = _decode.encode(self.next_scans)
-        out["registration"] = _decode.encode(self.registration)
-        out["scans_enabled"] = _decode.encode(self.scans_enabled)
-        out["status"] = _decode.encode(self.status)
-        out["tags"] = _decode.encode(self.tags)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_certificate: Any = self.certificate
+        if v_certificate is not None or "certificate" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["certificate"] = _decode.encode(v_certificate)
+        v_checks: Any = self.checks
+        if v_checks is not None or "checks" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["checks"] = _decode.encode(v_checks)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_dns: Any = self.dns
+        if v_dns is not None or "dns" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["dns"] = _decode.encode(v_dns)
+        v_domain_type: Any = self.domain_type
+        if v_domain_type is not None or "domain_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["domain_type"] = _decode.encode(v_domain_type)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_next_scans: Any = self.next_scans
+        if v_next_scans is not None or "next_scans" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["next_scans"] = _decode.encode(v_next_scans)
+        v_registration: Any = self.registration
+        if v_registration is not None or "registration" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registration"] = _decode.encode(v_registration)
+        v_scans_enabled: Any = self.scans_enabled
+        if v_scans_enabled is not None or "scans_enabled" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["scans_enabled"] = _decode.encode(v_scans_enabled)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

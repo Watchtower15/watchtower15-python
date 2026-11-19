@@ -41,13 +41,19 @@ class ServerProfilesUpdateBodyLogFoldersItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["extensions"] = _decode.encode(self.extensions)
-        out["match_mode"] = _decode.encode(self.match_mode)
+        v_extensions: Any = self.extensions
+        if v_extensions is not None or "extensions" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["extensions"] = _decode.encode(v_extensions)
+        v_match_mode: Any = self.match_mode
+        if v_match_mode is not None or "match_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["match_mode"] = _decode.encode(v_match_mode)
         if self.path is None:
             out.pop("path", None)
         else:
             out["path"] = _decode.encode(self.path)
-        out["pattern"] = _decode.encode(self.pattern)
+        v_pattern: Any = self.pattern
+        if v_pattern is not None or "pattern" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pattern"] = _decode.encode(v_pattern)
         return out
 
 

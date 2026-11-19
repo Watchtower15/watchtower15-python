@@ -38,6 +38,10 @@ class ServicesTestRunsStartSavedResult:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["reachability"] = _decode.encode(self.reachability)
-        out["response"] = _decode.encode(self.response)
+        v_reachability: Any = self.reachability
+        if v_reachability is not None or "reachability" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reachability"] = _decode.encode(v_reachability)
+        v_response: Any = self.response
+        if v_response is not None or "response" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response"] = _decode.encode(v_response)
         return out

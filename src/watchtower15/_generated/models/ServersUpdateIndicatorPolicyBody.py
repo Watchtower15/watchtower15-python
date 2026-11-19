@@ -43,9 +43,19 @@ class ServersUpdateIndicatorPolicyBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["known_folders"] = _decode.encode(self.known_folders)
-        out["reason"] = _decode.encode(self.reason)
-        out["review_on"] = _decode.encode(self.review_on)
-        out["severity"] = _decode.encode(self.severity)
-        out["state"] = _decode.encode(self.state)
+        v_known_folders: Any = self.known_folders
+        if v_known_folders is not None or "known_folders" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["known_folders"] = _decode.encode(v_known_folders)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_review_on: Any = self.review_on
+        if v_review_on is not None or "review_on" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["review_on"] = _decode.encode(v_review_on)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_state: Any = self.state
+        if v_state is not None or "state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["state"] = _decode.encode(v_state)
         return out

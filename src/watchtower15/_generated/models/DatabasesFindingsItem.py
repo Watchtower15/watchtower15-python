@@ -67,17 +67,43 @@ class DatabasesFindingsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["dismissed_at"] = _decode.encode(self.dismissed_at)
-        out["first_seen_at"] = _decode.encode(self.first_seen_at)
-        out["group"] = _decode.encode(self.group)
-        out["last_seen_at"] = _decode.encode(self.last_seen_at)
-        out["object_key"] = _decode.encode(self.object_key)
-        out["object_kind"] = _decode.encode(self.object_kind)
-        out["object_names"] = _decode.encode(self.object_names)
-        out["resolved_at"] = _decode.encode(self.resolved_at)
-        out["rule_key"] = _decode.encode(self.rule_key)
-        out["severity"] = _decode.encode(self.severity)
-        out["statement_text"] = _decode.encode(self.statement_text)
-        out["status"] = _decode.encode(self.status)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_dismissed_at: Any = self.dismissed_at
+        if v_dismissed_at is not None or "dismissed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["dismissed_at"] = _decode.encode(v_dismissed_at)
+        v_first_seen_at: Any = self.first_seen_at
+        if v_first_seen_at is not None or "first_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_seen_at"] = _decode.encode(v_first_seen_at)
+        v_group: Any = self.group
+        if v_group is not None or "group" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["group"] = _decode.encode(v_group)
+        v_last_seen_at: Any = self.last_seen_at
+        if v_last_seen_at is not None or "last_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_seen_at"] = _decode.encode(v_last_seen_at)
+        v_object_key: Any = self.object_key
+        if v_object_key is not None or "object_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["object_key"] = _decode.encode(v_object_key)
+        v_object_kind: Any = self.object_kind
+        if v_object_kind is not None or "object_kind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["object_kind"] = _decode.encode(v_object_kind)
+        v_object_names: Any = self.object_names
+        if v_object_names is not None or "object_names" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["object_names"] = _decode.encode(v_object_names)
+        v_resolved_at: Any = self.resolved_at
+        if v_resolved_at is not None or "resolved_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_at"] = _decode.encode(v_resolved_at)
+        v_rule_key: Any = self.rule_key
+        if v_rule_key is not None or "rule_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rule_key"] = _decode.encode(v_rule_key)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_statement_text: Any = self.statement_text
+        if v_statement_text is not None or "statement_text" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["statement_text"] = _decode.encode(v_statement_text)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

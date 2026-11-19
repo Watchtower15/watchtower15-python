@@ -50,10 +50,22 @@ class IncidentsResolve:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["changed"] = _decode.encode(self.changed)
-        out["resolution"] = _decode.encode(self.resolution)
-        out["resolved_at"] = _decode.encode(self.resolved_at)
-        out["resolved_by"] = _decode.encode(self.resolved_by)
-        out["status"] = _decode.encode(self.status)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_changed: Any = self.changed
+        if v_changed is not None or "changed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["changed"] = _decode.encode(v_changed)
+        v_resolution: Any = self.resolution
+        if v_resolution is not None or "resolution" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolution"] = _decode.encode(v_resolution)
+        v_resolved_at: Any = self.resolved_at
+        if v_resolved_at is not None or "resolved_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_at"] = _decode.encode(v_resolved_at)
+        v_resolved_by: Any = self.resolved_by
+        if v_resolved_by is not None or "resolved_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resolved_by"] = _decode.encode(v_resolved_by)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

@@ -34,6 +34,10 @@ class IncidentsListItemParentEntity:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["type"] = _decode.encode(self.type)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_type: Any = self.type
+        if v_type is not None or "type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["type"] = _decode.encode(v_type)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

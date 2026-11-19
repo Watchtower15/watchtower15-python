@@ -52,12 +52,28 @@ class DomainsScansItemRecords:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["a"] = _decode.encode(self.a)
-        out["aaaa"] = _decode.encode(self.aaaa)
-        out["caa"] = _decode.encode(self.caa)
-        out["cname"] = _decode.encode(self.cname)
-        out["mx"] = _decode.encode(self.mx)
-        out["ns"] = _decode.encode(self.ns)
-        out["soa"] = _decode.encode(self.soa)
-        out["txt"] = _decode.encode(self.txt)
+        v_a: Any = self.a
+        if v_a is not None or "a" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["a"] = _decode.encode(v_a)
+        v_aaaa: Any = self.aaaa
+        if v_aaaa is not None or "aaaa" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["aaaa"] = _decode.encode(v_aaaa)
+        v_caa: Any = self.caa
+        if v_caa is not None or "caa" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["caa"] = _decode.encode(v_caa)
+        v_cname: Any = self.cname
+        if v_cname is not None or "cname" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cname"] = _decode.encode(v_cname)
+        v_mx: Any = self.mx
+        if v_mx is not None or "mx" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["mx"] = _decode.encode(v_mx)
+        v_ns: Any = self.ns
+        if v_ns is not None or "ns" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ns"] = _decode.encode(v_ns)
+        v_soa: Any = self.soa
+        if v_soa is not None or "soa" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["soa"] = _decode.encode(v_soa)
+        v_txt: Any = self.txt
+        if v_txt is not None or "txt" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["txt"] = _decode.encode(v_txt)
         return out

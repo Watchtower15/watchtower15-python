@@ -39,8 +39,16 @@ class ServersOsUpdatesPackagesItemAdvisoriesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["cve_ids"] = _decode.encode(self.cve_ids)
-        out["cve_ids_truncated"] = _decode.encode(self.cve_ids_truncated)
-        out["id"] = _decode.encode(self.id)
-        out["severity"] = _decode.encode(self.severity)
+        v_cve_ids: Any = self.cve_ids
+        if v_cve_ids is not None or "cve_ids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cve_ids"] = _decode.encode(v_cve_ids)
+        v_cve_ids_truncated: Any = self.cve_ids_truncated
+        if v_cve_ids_truncated is not None or "cve_ids_truncated" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["cve_ids_truncated"] = _decode.encode(v_cve_ids_truncated)
+        v_id: Any = self.id
+        if v_id is not None or "id" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["id"] = _decode.encode(v_id)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
         return out

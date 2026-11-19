@@ -43,9 +43,19 @@ class MetricSourcesSeriesItemMetric:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["metric_key"] = _decode.encode(self.metric_key)
-        out["metric_type"] = _decode.encode(self.metric_type)
-        out["name"] = _decode.encode(self.name)
-        out["unit"] = _decode.encode(self.unit)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_metric_key: Any = self.metric_key
+        if v_metric_key is not None or "metric_key" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_key"] = _decode.encode(v_metric_key)
+        v_metric_type: Any = self.metric_type
+        if v_metric_type is not None or "metric_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric_type"] = _decode.encode(v_metric_type)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_unit: Any = self.unit
+        if v_unit is not None or "unit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unit"] = _decode.encode(v_unit)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

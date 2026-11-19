@@ -41,8 +41,16 @@ class ServersForgetPort:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["deleted"] = _decode.encode(self.deleted)
-        out["incidents_resolved"] = _decode.encode(self.incidents_resolved)
-        out["retired_at"] = _decode.encode(self.retired_at)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_deleted: Any = self.deleted
+        if v_deleted is not None or "deleted" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["deleted"] = _decode.encode(v_deleted)
+        v_incidents_resolved: Any = self.incidents_resolved
+        if v_incidents_resolved is not None or "incidents_resolved" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["incidents_resolved"] = _decode.encode(v_incidents_resolved)
+        v_retired_at: Any = self.retired_at
+        if v_retired_at is not None or "retired_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["retired_at"] = _decode.encode(v_retired_at)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

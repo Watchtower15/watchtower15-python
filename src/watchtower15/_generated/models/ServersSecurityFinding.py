@@ -64,14 +64,34 @@ class ServersSecurityFinding:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["dismissal"] = _decode.encode(self.dismissal)
-        out["history"] = _decode.encode(self.history)
-        out["indicator"] = _decode.encode(self.indicator)
-        out["kind"] = _decode.encode(self.kind)
-        out["posture"] = _decode.encode(self.posture)
-        out["severity"] = _decode.encode(self.severity)
-        out["status"] = _decode.encode(self.status)
-        out["title"] = _decode.encode(self.title)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["vulnerability"] = _decode.encode(self.vulnerability)
+        v_dismissal: Any = self.dismissal
+        if v_dismissal is not None or "dismissal" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["dismissal"] = _decode.encode(v_dismissal)
+        v_history: Any = self.history
+        if v_history is not None or "history" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["history"] = _decode.encode(v_history)
+        v_indicator: Any = self.indicator
+        if v_indicator is not None or "indicator" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["indicator"] = _decode.encode(v_indicator)
+        v_kind: Any = self.kind
+        if v_kind is not None or "kind" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["kind"] = _decode.encode(v_kind)
+        v_posture: Any = self.posture
+        if v_posture is not None or "posture" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["posture"] = _decode.encode(v_posture)
+        v_severity: Any = self.severity
+        if v_severity is not None or "severity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["severity"] = _decode.encode(v_severity)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_title: Any = self.title
+        if v_title is not None or "title" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["title"] = _decode.encode(v_title)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_vulnerability: Any = self.vulnerability
+        if v_vulnerability is not None or "vulnerability" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["vulnerability"] = _decode.encode(v_vulnerability)
         return out

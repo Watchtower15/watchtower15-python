@@ -46,10 +46,22 @@ class HealthMapTypesItemCounts:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["critical"] = _decode.encode(self.critical)
-        out["healthy"] = _decode.encode(self.healthy)
-        out["unknown"] = _decode.encode(self.unknown)
-        out["unreachable"] = _decode.encode(self.unreachable)
-        out["unwatched"] = _decode.encode(self.unwatched)
-        out["warning"] = _decode.encode(self.warning)
+        v_critical: Any = self.critical
+        if v_critical is not None or "critical" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical"] = _decode.encode(v_critical)
+        v_healthy: Any = self.healthy
+        if v_healthy is not None or "healthy" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["healthy"] = _decode.encode(v_healthy)
+        v_unknown: Any = self.unknown
+        if v_unknown is not None or "unknown" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unknown"] = _decode.encode(v_unknown)
+        v_unreachable: Any = self.unreachable
+        if v_unreachable is not None or "unreachable" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unreachable"] = _decode.encode(v_unreachable)
+        v_unwatched: Any = self.unwatched
+        if v_unwatched is not None or "unwatched" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unwatched"] = _decode.encode(v_unwatched)
+        v_warning: Any = self.warning
+        if v_warning is not None or "warning" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning"] = _decode.encode(v_warning)
         return out

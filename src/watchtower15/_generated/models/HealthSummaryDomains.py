@@ -44,7 +44,9 @@ class HealthSummaryDomains:
             out.pop("active", None)
         else:
             out["active"] = _decode.encode(self.active)
-        out["available"] = _decode.encode(self.available)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
         if self.critical is None:
             out.pop("critical", None)
         else:

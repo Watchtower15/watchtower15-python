@@ -49,9 +49,19 @@ class MetricSourcesPreviewTagChanges:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["added"] = _decode.encode(self.added)
-        out["metrics"] = _decode.encode(self.metrics)
-        out["metrics_changing"] = _decode.encode(self.metrics_changing)
-        out["metrics_count"] = _decode.encode(self.metrics_count)
-        out["removed"] = _decode.encode(self.removed)
+        v_added: Any = self.added
+        if v_added is not None or "added" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["added"] = _decode.encode(v_added)
+        v_metrics: Any = self.metrics
+        if v_metrics is not None or "metrics" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics"] = _decode.encode(v_metrics)
+        v_metrics_changing: Any = self.metrics_changing
+        if v_metrics_changing is not None or "metrics_changing" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics_changing"] = _decode.encode(v_metrics_changing)
+        v_metrics_count: Any = self.metrics_count
+        if v_metrics_count is not None or "metrics_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metrics_count"] = _decode.encode(v_metrics_count)
+        v_removed: Any = self.removed
+        if v_removed is not None or "removed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["removed"] = _decode.encode(v_removed)
         return out

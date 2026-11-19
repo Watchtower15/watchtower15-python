@@ -55,13 +55,31 @@ class LogsHistogramBucketsItemByLevel:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["alert"] = _decode.encode(self.alert)
-        out["critical"] = _decode.encode(self.critical)
-        out["debug"] = _decode.encode(self.debug)
-        out["emergency"] = _decode.encode(self.emergency)
-        out["error"] = _decode.encode(self.error)
-        out["info"] = _decode.encode(self.info)
-        out["notice"] = _decode.encode(self.notice)
-        out["unknown"] = _decode.encode(self.unknown)
-        out["warning"] = _decode.encode(self.warning)
+        v_alert: Any = self.alert
+        if v_alert is not None or "alert" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["alert"] = _decode.encode(v_alert)
+        v_critical: Any = self.critical
+        if v_critical is not None or "critical" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["critical"] = _decode.encode(v_critical)
+        v_debug: Any = self.debug
+        if v_debug is not None or "debug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["debug"] = _decode.encode(v_debug)
+        v_emergency: Any = self.emergency
+        if v_emergency is not None or "emergency" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["emergency"] = _decode.encode(v_emergency)
+        v_error: Any = self.error
+        if v_error is not None or "error" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error"] = _decode.encode(v_error)
+        v_info: Any = self.info
+        if v_info is not None or "info" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["info"] = _decode.encode(v_info)
+        v_notice: Any = self.notice
+        if v_notice is not None or "notice" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notice"] = _decode.encode(v_notice)
+        v_unknown: Any = self.unknown
+        if v_unknown is not None or "unknown" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["unknown"] = _decode.encode(v_unknown)
+        v_warning: Any = self.warning
+        if v_warning is not None or "warning" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["warning"] = _decode.encode(v_warning)
         return out

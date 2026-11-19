@@ -45,10 +45,22 @@ class LogSourcesUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["description"] = _decode.encode(self.description)
-        out["name"] = _decode.encode(self.name)
-        out["silence_critical_minutes"] = _decode.encode(self.silence_critical_minutes)
-        out["silence_warning_minutes"] = _decode.encode(self.silence_warning_minutes)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_silence_critical_minutes: Any = self.silence_critical_minutes
+        if v_silence_critical_minutes is not None or "silence_critical_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["silence_critical_minutes"] = _decode.encode(v_silence_critical_minutes)
+        v_silence_warning_minutes: Any = self.silence_warning_minutes
+        if v_silence_warning_minutes is not None or "silence_warning_minutes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["silence_warning_minutes"] = _decode.encode(v_silence_warning_minutes)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
         return out

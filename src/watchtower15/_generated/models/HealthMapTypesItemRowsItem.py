@@ -56,12 +56,28 @@ class HealthMapTypesItemRowsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["bucket"] = _decode.encode(self.bucket)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["entity"] = _decode.encode(self.entity)
-        out["health"] = _decode.encode(self.health)
-        out["issue_count"] = _decode.encode(self.issue_count)
-        out["issues"] = _decode.encode(self.issues)
-        out["note"] = _decode.encode(self.note)
-        out["since_at"] = _decode.encode(self.since_at)
+        v_bucket: Any = self.bucket
+        if v_bucket is not None or "bucket" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["bucket"] = _decode.encode(v_bucket)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_entity: Any = self.entity
+        if v_entity is not None or "entity" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["entity"] = _decode.encode(v_entity)
+        v_health: Any = self.health
+        if v_health is not None or "health" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health"] = _decode.encode(v_health)
+        v_issue_count: Any = self.issue_count
+        if v_issue_count is not None or "issue_count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issue_count"] = _decode.encode(v_issue_count)
+        v_issues: Any = self.issues
+        if v_issues is not None or "issues" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issues"] = _decode.encode(v_issues)
+        v_note: Any = self.note
+        if v_note is not None or "note" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["note"] = _decode.encode(v_note)
+        v_since_at: Any = self.since_at
+        if v_since_at is not None or "since_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["since_at"] = _decode.encode(v_since_at)
         return out

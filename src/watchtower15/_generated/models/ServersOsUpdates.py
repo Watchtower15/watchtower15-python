@@ -80,17 +80,43 @@ class ServersOsUpdates:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["at_latest"] = _decode.encode(self.at_latest)
-        out["host"] = _decode.encode(self.host)
-        out["kernel"] = _decode.encode(self.kernel)
-        out["metadata_refreshed_at"] = _decode.encode(self.metadata_refreshed_at)
-        out["observed_at"] = _decode.encode(self.observed_at)
-        out["package_manager"] = _decode.encode(self.package_manager)
-        out["reason"] = _decode.encode(self.reason)
-        out["reboot"] = _decode.encode(self.reboot)
-        out["recheck"] = _decode.encode(self.recheck)
-        out["release_locked"] = _decode.encode(self.release_locked)
-        out["reported_at"] = _decode.encode(self.reported_at)
-        out["stale"] = _decode.encode(self.stale)
-        out["status"] = _decode.encode(self.status)
+        v_at_latest: Any = self.at_latest
+        if v_at_latest is not None or "at_latest" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["at_latest"] = _decode.encode(v_at_latest)
+        v_host: Any = self.host
+        if v_host is not None or "host" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["host"] = _decode.encode(v_host)
+        v_kernel: Any = self.kernel
+        if v_kernel is not None or "kernel" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["kernel"] = _decode.encode(v_kernel)
+        v_metadata_refreshed_at: Any = self.metadata_refreshed_at
+        if v_metadata_refreshed_at is not None or "metadata_refreshed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metadata_refreshed_at"] = _decode.encode(v_metadata_refreshed_at)
+        v_observed_at: Any = self.observed_at
+        if v_observed_at is not None or "observed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["observed_at"] = _decode.encode(v_observed_at)
+        v_package_manager: Any = self.package_manager
+        if v_package_manager is not None or "package_manager" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["package_manager"] = _decode.encode(v_package_manager)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_reboot: Any = self.reboot
+        if v_reboot is not None or "reboot" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reboot"] = _decode.encode(v_reboot)
+        v_recheck: Any = self.recheck
+        if v_recheck is not None or "recheck" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["recheck"] = _decode.encode(v_recheck)
+        v_release_locked: Any = self.release_locked
+        if v_release_locked is not None or "release_locked" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["release_locked"] = _decode.encode(v_release_locked)
+        v_reported_at: Any = self.reported_at
+        if v_reported_at is not None or "reported_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reported_at"] = _decode.encode(v_reported_at)
+        v_stale: Any = self.stale
+        if v_stale is not None or "stale" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["stale"] = _decode.encode(v_stale)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
         return out

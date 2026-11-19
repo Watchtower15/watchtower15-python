@@ -40,9 +40,15 @@ class ServicesImportBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["operation"] = _decode.encode(self.operation)
-        out["source"] = _decode.encode(self.source)
-        out["source_text"] = _decode.encode(self.source_text)
+        v_operation: Any = self.operation
+        if v_operation is not None or "operation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["operation"] = _decode.encode(v_operation)
+        v_source: Any = self.source
+        if v_source is not None or "source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source"] = _decode.encode(v_source)
+        v_source_text: Any = self.source_text
+        if v_source_text is not None or "source_text" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["source_text"] = _decode.encode(v_source_text)
         if self.url is None:
             out.pop("url", None)
         else:

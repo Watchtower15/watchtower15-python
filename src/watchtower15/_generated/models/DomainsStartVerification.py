@@ -82,20 +82,52 @@ class DomainsStartVerification:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["apex"] = _decode.encode(self.apex)
-        out["authorised_at"] = _decode.encode(self.authorised_at)
-        out["authorised_by"] = _decode.encode(self.authorised_by)
-        out["consecutive_absent"] = _decode.encode(self.consecutive_absent)
-        out["covers"] = _decode.encode(self.covers)
-        out["first_verified_at"] = _decode.encode(self.first_verified_at)
-        out["last_absent_at"] = _decode.encode(self.last_absent_at)
-        out["last_check_result"] = _decode.encode(self.last_check_result)
-        out["last_checked_at"] = _decode.encode(self.last_checked_at)
-        out["lost_at"] = _decode.encode(self.lost_at)
-        out["recheck_until"] = _decode.encode(self.recheck_until)
-        out["status"] = _decode.encode(self.status)
-        out["terms_version"] = _decode.encode(self.terms_version)
-        out["txt_host"] = _decode.encode(self.txt_host)
-        out["txt_value"] = _decode.encode(self.txt_value)
-        out["verified_at"] = _decode.encode(self.verified_at)
+        v_apex: Any = self.apex
+        if v_apex is not None or "apex" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["apex"] = _decode.encode(v_apex)
+        v_authorised_at: Any = self.authorised_at
+        if v_authorised_at is not None or "authorised_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["authorised_at"] = _decode.encode(v_authorised_at)
+        v_authorised_by: Any = self.authorised_by
+        if v_authorised_by is not None or "authorised_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["authorised_by"] = _decode.encode(v_authorised_by)
+        v_consecutive_absent: Any = self.consecutive_absent
+        if v_consecutive_absent is not None or "consecutive_absent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["consecutive_absent"] = _decode.encode(v_consecutive_absent)
+        v_covers: Any = self.covers
+        if v_covers is not None or "covers" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["covers"] = _decode.encode(v_covers)
+        v_first_verified_at: Any = self.first_verified_at
+        if v_first_verified_at is not None or "first_verified_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["first_verified_at"] = _decode.encode(v_first_verified_at)
+        v_last_absent_at: Any = self.last_absent_at
+        if v_last_absent_at is not None or "last_absent_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_absent_at"] = _decode.encode(v_last_absent_at)
+        v_last_check_result: Any = self.last_check_result
+        if v_last_check_result is not None or "last_check_result" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_check_result"] = _decode.encode(v_last_check_result)
+        v_last_checked_at: Any = self.last_checked_at
+        if v_last_checked_at is not None or "last_checked_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_checked_at"] = _decode.encode(v_last_checked_at)
+        v_lost_at: Any = self.lost_at
+        if v_lost_at is not None or "lost_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["lost_at"] = _decode.encode(v_lost_at)
+        v_recheck_until: Any = self.recheck_until
+        if v_recheck_until is not None or "recheck_until" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["recheck_until"] = _decode.encode(v_recheck_until)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_terms_version: Any = self.terms_version
+        if v_terms_version is not None or "terms_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["terms_version"] = _decode.encode(v_terms_version)
+        v_txt_host: Any = self.txt_host
+        if v_txt_host is not None or "txt_host" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["txt_host"] = _decode.encode(v_txt_host)
+        v_txt_value: Any = self.txt_value
+        if v_txt_value is not None or "txt_value" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["txt_value"] = _decode.encode(v_txt_value)
+        v_verified_at: Any = self.verified_at
+        if v_verified_at is not None or "verified_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["verified_at"] = _decode.encode(v_verified_at)
         return out

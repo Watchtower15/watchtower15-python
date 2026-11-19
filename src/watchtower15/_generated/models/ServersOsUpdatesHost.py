@@ -49,10 +49,22 @@ class ServersOsUpdatesHost:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["packages_truncated"] = _decode.encode(self.packages_truncated)
-        out["security_by_level"] = _decode.encode(self.security_by_level)
-        out["security_pending_since"] = _decode.encode(self.security_pending_since)
-        out["security_published"] = _decode.encode(self.security_published)
-        out["updates_security"] = _decode.encode(self.updates_security)
-        out["updates_total"] = _decode.encode(self.updates_total)
+        v_packages_truncated: Any = self.packages_truncated
+        if v_packages_truncated is not None or "packages_truncated" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["packages_truncated"] = _decode.encode(v_packages_truncated)
+        v_security_by_level: Any = self.security_by_level
+        if v_security_by_level is not None or "security_by_level" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["security_by_level"] = _decode.encode(v_security_by_level)
+        v_security_pending_since: Any = self.security_pending_since
+        if v_security_pending_since is not None or "security_pending_since" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["security_pending_since"] = _decode.encode(v_security_pending_since)
+        v_security_published: Any = self.security_published
+        if v_security_published is not None or "security_published" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["security_published"] = _decode.encode(v_security_published)
+        v_updates_security: Any = self.updates_security
+        if v_updates_security is not None or "updates_security" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updates_security"] = _decode.encode(v_updates_security)
+        v_updates_total: Any = self.updates_total
+        if v_updates_total is not None or "updates_total" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updates_total"] = _decode.encode(v_updates_total)
         return out

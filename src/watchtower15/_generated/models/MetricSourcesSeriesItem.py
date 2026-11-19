@@ -46,9 +46,19 @@ class MetricSourcesSeriesItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["aggregation"] = _decode.encode(self.aggregation)
-        out["available"] = _decode.encode(self.available)
-        out["metric"] = _decode.encode(self.metric)
-        out["reason"] = _decode.encode(self.reason)
-        out["series"] = _decode.encode(self.series)
+        v_aggregation: Any = self.aggregation
+        if v_aggregation is not None or "aggregation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["aggregation"] = _decode.encode(v_aggregation)
+        v_available: Any = self.available
+        if v_available is not None or "available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["available"] = _decode.encode(v_available)
+        v_metric: Any = self.metric
+        if v_metric is not None or "metric" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["metric"] = _decode.encode(v_metric)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_series: Any = self.series
+        if v_series is not None or "series" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["series"] = _decode.encode(v_series)
         return out

@@ -42,8 +42,16 @@ class MetricSourcesIngest:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["accepted"] = _decode.encode(self.accepted)
-        out["batch_id"] = _decode.encode(self.batch_id)
-        out["points"] = _decode.encode(self.points)
-        out["rejected"] = _decode.encode(self.rejected)
+        v_accepted: Any = self.accepted
+        if v_accepted is not None or "accepted" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["accepted"] = _decode.encode(v_accepted)
+        v_batch_id: Any = self.batch_id
+        if v_batch_id is not None or "batch_id" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["batch_id"] = _decode.encode(v_batch_id)
+        v_points: Any = self.points
+        if v_points is not None or "points" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["points"] = _decode.encode(v_points)
+        v_rejected: Any = self.rejected
+        if v_rejected is not None or "rejected" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["rejected"] = _decode.encode(v_rejected)
         return out

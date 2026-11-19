@@ -40,6 +40,10 @@ class OrganisationViewLimits:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["api"] = _decode.encode(self.api)
-        out["resources"] = _decode.encode(self.resources)
+        v_api: Any = self.api
+        if v_api is not None or "api" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["api"] = _decode.encode(v_api)
+        v_resources: Any = self.resources
+        if v_resources is not None or "resources" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["resources"] = _decode.encode(v_resources)
         return out

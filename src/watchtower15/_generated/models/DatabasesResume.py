@@ -120,31 +120,85 @@ class DatabasesResume:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["auth_method"] = _decode.encode(self.auth_method)
-        out["ca_source"] = _decode.encode(self.ca_source)
-        out["collector_pool"] = _decode.encode(self.collector_pool)
-        out["connection_type"] = _decode.encode(self.connection_type)
-        out["console_url"] = _decode.encode(self.console_url)
-        out["credentials"] = _decode.encode(self.credentials)
-        out["description"] = _decode.encode(self.description)
-        out["engine"] = _decode.encode(self.engine)
-        out["engine_flavour"] = _decode.encode(self.engine_flavour)
-        out["engine_version"] = _decode.encode(self.engine_version)
-        out["health_status"] = _decode.encode(self.health_status)
-        out["last_received_at"] = _decode.encode(self.last_received_at)
-        out["layers_available"] = _decode.encode(self.layers_available)
-        out["name"] = _decode.encode(self.name)
-        out["over_privileged"] = _decode.encode(self.over_privileged)
-        out["privacy_mode"] = _decode.encode(self.privacy_mode)
-        out["provider"] = _decode.encode(self.provider)
-        out["provider_edition"] = _decode.encode(self.provider_edition)
-        out["reference_key_fingerprint"] = _decode.encode(self.reference_key_fingerprint)
-        out["reported_key_fingerprints"] = _decode.encode(self.reported_key_fingerprints)
-        out["schema"] = _decode.encode(self.schema)
-        out["status"] = _decode.encode(self.status)
-        out["status_reason"] = _decode.encode(self.status_reason)
-        out["storage"] = _decode.encode(self.storage)
-        out["tags"] = _decode.encode(self.tags)
-        out["tls_mode"] = _decode.encode(self.tls_mode)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_auth_method: Any = self.auth_method
+        if v_auth_method is not None or "auth_method" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["auth_method"] = _decode.encode(v_auth_method)
+        v_ca_source: Any = self.ca_source
+        if v_ca_source is not None or "ca_source" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ca_source"] = _decode.encode(v_ca_source)
+        v_collector_pool: Any = self.collector_pool
+        if v_collector_pool is not None or "collector_pool" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collector_pool"] = _decode.encode(v_collector_pool)
+        v_connection_type: Any = self.connection_type
+        if v_connection_type is not None or "connection_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["connection_type"] = _decode.encode(v_connection_type)
+        v_console_url: Any = self.console_url
+        if v_console_url is not None or "console_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["console_url"] = _decode.encode(v_console_url)
+        v_credentials: Any = self.credentials
+        if v_credentials is not None or "credentials" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["credentials"] = _decode.encode(v_credentials)
+        v_description: Any = self.description
+        if v_description is not None or "description" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["description"] = _decode.encode(v_description)
+        v_engine: Any = self.engine
+        if v_engine is not None or "engine" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["engine"] = _decode.encode(v_engine)
+        v_engine_flavour: Any = self.engine_flavour
+        if v_engine_flavour is not None or "engine_flavour" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["engine_flavour"] = _decode.encode(v_engine_flavour)
+        v_engine_version: Any = self.engine_version
+        if v_engine_version is not None or "engine_version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["engine_version"] = _decode.encode(v_engine_version)
+        v_health_status: Any = self.health_status
+        if v_health_status is not None or "health_status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["health_status"] = _decode.encode(v_health_status)
+        v_last_received_at: Any = self.last_received_at
+        if v_last_received_at is not None or "last_received_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_received_at"] = _decode.encode(v_last_received_at)
+        v_layers_available: Any = self.layers_available
+        if v_layers_available is not None or "layers_available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["layers_available"] = _decode.encode(v_layers_available)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_over_privileged: Any = self.over_privileged
+        if v_over_privileged is not None or "over_privileged" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["over_privileged"] = _decode.encode(v_over_privileged)
+        v_privacy_mode: Any = self.privacy_mode
+        if v_privacy_mode is not None or "privacy_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["privacy_mode"] = _decode.encode(v_privacy_mode)
+        v_provider: Any = self.provider
+        if v_provider is not None or "provider" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["provider"] = _decode.encode(v_provider)
+        v_provider_edition: Any = self.provider_edition
+        if v_provider_edition is not None or "provider_edition" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["provider_edition"] = _decode.encode(v_provider_edition)
+        v_reference_key_fingerprint: Any = self.reference_key_fingerprint
+        if v_reference_key_fingerprint is not None or "reference_key_fingerprint" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reference_key_fingerprint"] = _decode.encode(v_reference_key_fingerprint)
+        v_reported_key_fingerprints: Any = self.reported_key_fingerprints
+        if v_reported_key_fingerprints is not None or "reported_key_fingerprints" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reported_key_fingerprints"] = _decode.encode(v_reported_key_fingerprints)
+        v_schema: Any = self.schema
+        if v_schema is not None or "schema" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["schema"] = _decode.encode(v_schema)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_status_reason: Any = self.status_reason
+        if v_status_reason is not None or "status_reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status_reason"] = _decode.encode(v_status_reason)
+        v_storage: Any = self.storage
+        if v_storage is not None or "storage" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["storage"] = _decode.encode(v_storage)
+        v_tags: Any = self.tags
+        if v_tags is not None or "tags" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tags"] = _decode.encode(v_tags)
+        v_tls_mode: Any = self.tls_mode
+        if v_tls_mode is not None or "tls_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tls_mode"] = _decode.encode(v_tls_mode)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

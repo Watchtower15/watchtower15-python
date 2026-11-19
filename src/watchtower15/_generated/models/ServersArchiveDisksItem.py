@@ -51,12 +51,28 @@ class ServersArchiveDisksItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["device"] = _decode.encode(self.device)
-        out["filesystem_type"] = _decode.encode(self.filesystem_type)
-        out["free_gb"] = _decode.encode(self.free_gb)
-        out["inodes_used_percent"] = _decode.encode(self.inodes_used_percent)
-        out["mount_point"] = _decode.encode(self.mount_point)
-        out["total_gb"] = _decode.encode(self.total_gb)
-        out["used_gb"] = _decode.encode(self.used_gb)
-        out["used_percent"] = _decode.encode(self.used_percent)
+        v_device: Any = self.device
+        if v_device is not None or "device" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["device"] = _decode.encode(v_device)
+        v_filesystem_type: Any = self.filesystem_type
+        if v_filesystem_type is not None or "filesystem_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["filesystem_type"] = _decode.encode(v_filesystem_type)
+        v_free_gb: Any = self.free_gb
+        if v_free_gb is not None or "free_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["free_gb"] = _decode.encode(v_free_gb)
+        v_inodes_used_percent: Any = self.inodes_used_percent
+        if v_inodes_used_percent is not None or "inodes_used_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["inodes_used_percent"] = _decode.encode(v_inodes_used_percent)
+        v_mount_point: Any = self.mount_point
+        if v_mount_point is not None or "mount_point" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["mount_point"] = _decode.encode(v_mount_point)
+        v_total_gb: Any = self.total_gb
+        if v_total_gb is not None or "total_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["total_gb"] = _decode.encode(v_total_gb)
+        v_used_gb: Any = self.used_gb
+        if v_used_gb is not None or "used_gb" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used_gb"] = _decode.encode(v_used_gb)
+        v_used_percent: Any = self.used_percent
+        if v_used_percent is not None or "used_percent" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["used_percent"] = _decode.encode(v_used_percent)
         return out

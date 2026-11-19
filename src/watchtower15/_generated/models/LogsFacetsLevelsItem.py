@@ -33,6 +33,10 @@ class LogsFacetsLevelsItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["count"] = _decode.encode(self.count)
-        out["level"] = _decode.encode(self.level)
+        v_count: Any = self.count
+        if v_count is not None or "count" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["count"] = _decode.encode(v_count)
+        v_level: Any = self.level
+        if v_level is not None or "level" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["level"] = _decode.encode(v_level)
         return out

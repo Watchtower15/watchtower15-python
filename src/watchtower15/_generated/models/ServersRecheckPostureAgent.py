@@ -44,9 +44,19 @@ class ServersRecheckPostureAgent:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["capabilities"] = _decode.encode(self.capabilities)
-        out["connectivity_state"] = _decode.encode(self.connectivity_state)
-        out["last_seen_at"] = _decode.encode(self.last_seen_at)
-        out["status"] = _decode.encode(self.status)
-        out["version"] = _decode.encode(self.version)
+        v_capabilities: Any = self.capabilities
+        if v_capabilities is not None or "capabilities" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["capabilities"] = _decode.encode(v_capabilities)
+        v_connectivity_state: Any = self.connectivity_state
+        if v_connectivity_state is not None or "connectivity_state" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["connectivity_state"] = _decode.encode(v_connectivity_state)
+        v_last_seen_at: Any = self.last_seen_at
+        if v_last_seen_at is not None or "last_seen_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["last_seen_at"] = _decode.encode(v_last_seen_at)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_version: Any = self.version
+        if v_version is not None or "version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["version"] = _decode.encode(v_version)
         return out

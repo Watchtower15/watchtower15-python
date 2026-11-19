@@ -36,7 +36,13 @@ class AlarmChannelsUpdateBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["name"] = _decode.encode(self.name)
-        out["webhook_url"] = _decode.encode(self.webhook_url)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_webhook_url: Any = self.webhook_url
+        if v_webhook_url is not None or "webhook_url" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["webhook_url"] = _decode.encode(v_webhook_url)
         return out

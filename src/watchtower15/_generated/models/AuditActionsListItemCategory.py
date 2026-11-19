@@ -34,6 +34,10 @@ class AuditActionsListItemCategory:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["name"] = _decode.encode(self.name)
-        out["slug"] = _decode.encode(self.slug)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_slug: Any = self.slug
+        if v_slug is not None or "slug" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["slug"] = _decode.encode(v_slug)
         return out

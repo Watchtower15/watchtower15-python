@@ -44,9 +44,19 @@ class ServersOsUpdatesRecheckLast:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["completed_at"] = _decode.encode(self.completed_at)
-        out["expires_at"] = _decode.encode(self.expires_at)
-        out["issued_at"] = _decode.encode(self.issued_at)
-        out["status"] = _decode.encode(self.status)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_completed_at: Any = self.completed_at
+        if v_completed_at is not None or "completed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["completed_at"] = _decode.encode(v_completed_at)
+        v_expires_at: Any = self.expires_at
+        if v_expires_at is not None or "expires_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expires_at"] = _decode.encode(v_expires_at)
+        v_issued_at: Any = self.issued_at
+        if v_issued_at is not None or "issued_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issued_at"] = _decode.encode(v_issued_at)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

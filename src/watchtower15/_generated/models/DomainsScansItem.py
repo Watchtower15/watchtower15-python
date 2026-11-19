@@ -99,36 +99,76 @@ class DomainsScansItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["chain_valid"] = _decode.encode(self.chain_valid)
-        out["common_name"] = _decode.encode(self.common_name)
-        out["completed_at"] = _decode.encode(self.completed_at)
-        out["days_until_expiry"] = _decode.encode(self.days_until_expiry)
-        out["error_message"] = _decode.encode(self.error_message)
-        out["execution_time_ms"] = _decode.encode(self.execution_time_ms)
-        out["expiry_date"] = _decode.encode(self.expiry_date)
-        out["has_changes"] = _decode.encode(self.has_changes)
-        out["is_expired"] = _decode.encode(self.is_expired)
-        out["is_self_signed"] = _decode.encode(self.is_self_signed)
-        out["issuer_cn"] = _decode.encode(self.issuer_cn)
-        out["issuer_org"] = _decode.encode(self.issuer_org)
+        v_chain_valid: Any = self.chain_valid
+        if v_chain_valid is not None or "chain_valid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["chain_valid"] = _decode.encode(v_chain_valid)
+        v_common_name: Any = self.common_name
+        if v_common_name is not None or "common_name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["common_name"] = _decode.encode(v_common_name)
+        v_completed_at: Any = self.completed_at
+        if v_completed_at is not None or "completed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["completed_at"] = _decode.encode(v_completed_at)
+        v_days_until_expiry: Any = self.days_until_expiry
+        if v_days_until_expiry is not None or "days_until_expiry" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["days_until_expiry"] = _decode.encode(v_days_until_expiry)
+        v_error_message: Any = self.error_message
+        if v_error_message is not None or "error_message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error_message"] = _decode.encode(v_error_message)
+        v_execution_time_ms: Any = self.execution_time_ms
+        if v_execution_time_ms is not None or "execution_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["execution_time_ms"] = _decode.encode(v_execution_time_ms)
+        v_expiry_date: Any = self.expiry_date
+        if v_expiry_date is not None or "expiry_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["expiry_date"] = _decode.encode(v_expiry_date)
+        v_has_changes: Any = self.has_changes
+        if v_has_changes is not None or "has_changes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["has_changes"] = _decode.encode(v_has_changes)
+        v_is_expired: Any = self.is_expired
+        if v_is_expired is not None or "is_expired" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_expired"] = _decode.encode(v_is_expired)
+        v_is_self_signed: Any = self.is_self_signed
+        if v_is_self_signed is not None or "is_self_signed" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_self_signed"] = _decode.encode(v_is_self_signed)
+        v_issuer_cn: Any = self.issuer_cn
+        if v_issuer_cn is not None or "issuer_cn" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issuer_cn"] = _decode.encode(v_issuer_cn)
+        v_issuer_org: Any = self.issuer_org
+        if v_issuer_org is not None or "issuer_org" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["issuer_org"] = _decode.encode(v_issuer_org)
         if self.nameservers is None:
             out.pop("nameservers", None)
         else:
             out["nameservers"] = _decode.encode(self.nameservers)
-        out["outcome"] = _decode.encode(self.outcome)
+        v_outcome: Any = self.outcome
+        if v_outcome is not None or "outcome" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["outcome"] = _decode.encode(v_outcome)
         if self.records is None:
             out.pop("records", None)
         else:
             out["records"] = _decode.encode(self.records)
-        out["registrar"] = _decode.encode(self.registrar)
-        out["registration_date"] = _decode.encode(self.registration_date)
-        out["status"] = _decode.encode(self.status)
+        v_registrar: Any = self.registrar
+        if v_registrar is not None or "registrar" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registrar"] = _decode.encode(v_registrar)
+        v_registration_date: Any = self.registration_date
+        if v_registration_date is not None or "registration_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["registration_date"] = _decode.encode(v_registration_date)
+        v_status: Any = self.status
+        if v_status is not None or "status" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status"] = _decode.encode(v_status)
         if self.status_codes is None:
             out.pop("status_codes", None)
         else:
             out["status_codes"] = _decode.encode(self.status_codes)
-        out["updated_date"] = _decode.encode(self.updated_date)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["valid_from"] = _decode.encode(self.valid_from)
-        out["valid_until"] = _decode.encode(self.valid_until)
+        v_updated_date: Any = self.updated_date
+        if v_updated_date is not None or "updated_date" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["updated_date"] = _decode.encode(v_updated_date)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_valid_from: Any = self.valid_from
+        if v_valid_from is not None or "valid_from" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["valid_from"] = _decode.encode(v_valid_from)
+        v_valid_until: Any = self.valid_until
+        if v_valid_until is not None or "valid_until" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["valid_until"] = _decode.encode(v_valid_until)
         return out

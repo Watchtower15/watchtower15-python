@@ -56,12 +56,28 @@ class ServicesVersionsView:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["created_at"] = _decode.encode(self.created_at)
-        out["created_by"] = _decode.encode(self.created_by)
-        out["name"] = _decode.encode(self.name)
-        out["run"] = _decode.encode(self.run)
-        out["steps"] = _decode.encode(self.steps)
-        out["uuid"] = _decode.encode(self.uuid)
-        out["variables"] = _decode.encode(self.variables)
-        out["version"] = _decode.encode(self.version)
+        v_created_at: Any = self.created_at
+        if v_created_at is not None or "created_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_at"] = _decode.encode(v_created_at)
+        v_created_by: Any = self.created_by
+        if v_created_by is not None or "created_by" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["created_by"] = _decode.encode(v_created_by)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_run: Any = self.run
+        if v_run is not None or "run" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["run"] = _decode.encode(v_run)
+        v_steps: Any = self.steps
+        if v_steps is not None or "steps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["steps"] = _decode.encode(v_steps)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
+        v_variables: Any = self.variables
+        if v_variables is not None or "variables" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["variables"] = _decode.encode(v_variables)
+        v_version: Any = self.version
+        if v_version is not None or "version" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["version"] = _decode.encode(v_version)
         return out

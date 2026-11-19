@@ -76,20 +76,52 @@ class ServicesScansItem:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["body_match"] = _decode.encode(self.body_match)
-        out["completed_at"] = _decode.encode(self.completed_at)
-        out["confirmation"] = _decode.encode(self.confirmation)
-        out["content_type"] = _decode.encode(self.content_type)
-        out["error_message"] = _decode.encode(self.error_message)
-        out["execution_time_ms"] = _decode.encode(self.execution_time_ms)
-        out["http_status_code"] = _decode.encode(self.http_status_code)
-        out["ip_resolved"] = _decode.encode(self.ip_resolved)
-        out["is_reachable"] = _decode.encode(self.is_reachable)
-        out["is_up"] = _decode.encode(self.is_up)
-        out["outcome"] = _decode.encode(self.outcome)
-        out["reason"] = _decode.encode(self.reason)
-        out["response_size_bytes"] = _decode.encode(self.response_size_bytes)
-        out["response_time_ms"] = _decode.encode(self.response_time_ms)
-        out["status_match"] = _decode.encode(self.status_match)
-        out["uuid"] = _decode.encode(self.uuid)
+        v_body_match: Any = self.body_match
+        if v_body_match is not None or "body_match" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["body_match"] = _decode.encode(v_body_match)
+        v_completed_at: Any = self.completed_at
+        if v_completed_at is not None or "completed_at" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["completed_at"] = _decode.encode(v_completed_at)
+        v_confirmation: Any = self.confirmation
+        if v_confirmation is not None or "confirmation" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["confirmation"] = _decode.encode(v_confirmation)
+        v_content_type: Any = self.content_type
+        if v_content_type is not None or "content_type" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["content_type"] = _decode.encode(v_content_type)
+        v_error_message: Any = self.error_message
+        if v_error_message is not None or "error_message" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["error_message"] = _decode.encode(v_error_message)
+        v_execution_time_ms: Any = self.execution_time_ms
+        if v_execution_time_ms is not None or "execution_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["execution_time_ms"] = _decode.encode(v_execution_time_ms)
+        v_http_status_code: Any = self.http_status_code
+        if v_http_status_code is not None or "http_status_code" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["http_status_code"] = _decode.encode(v_http_status_code)
+        v_ip_resolved: Any = self.ip_resolved
+        if v_ip_resolved is not None or "ip_resolved" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["ip_resolved"] = _decode.encode(v_ip_resolved)
+        v_is_reachable: Any = self.is_reachable
+        if v_is_reachable is not None or "is_reachable" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_reachable"] = _decode.encode(v_is_reachable)
+        v_is_up: Any = self.is_up
+        if v_is_up is not None or "is_up" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["is_up"] = _decode.encode(v_is_up)
+        v_outcome: Any = self.outcome
+        if v_outcome is not None or "outcome" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["outcome"] = _decode.encode(v_outcome)
+        v_reason: Any = self.reason
+        if v_reason is not None or "reason" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["reason"] = _decode.encode(v_reason)
+        v_response_size_bytes: Any = self.response_size_bytes
+        if v_response_size_bytes is not None or "response_size_bytes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response_size_bytes"] = _decode.encode(v_response_size_bytes)
+        v_response_time_ms: Any = self.response_time_ms
+        if v_response_time_ms is not None or "response_time_ms" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["response_time_ms"] = _decode.encode(v_response_time_ms)
+        v_status_match: Any = self.status_match
+        if v_status_match is not None or "status_match" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["status_match"] = _decode.encode(v_status_match)
+        v_uuid: Any = self.uuid
+        if v_uuid is not None or "uuid" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["uuid"] = _decode.encode(v_uuid)
         return out

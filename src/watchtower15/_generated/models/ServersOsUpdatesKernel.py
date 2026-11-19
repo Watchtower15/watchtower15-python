@@ -37,7 +37,13 @@ class ServersOsUpdatesKernel:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["newest_present"] = _decode.encode(self.newest_present)
-        out["running"] = _decode.encode(self.running)
-        out["update_available"] = _decode.encode(self.update_available)
+        v_newest_present: Any = self.newest_present
+        if v_newest_present is not None or "newest_present" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["newest_present"] = _decode.encode(v_newest_present)
+        v_running: Any = self.running
+        if v_running is not None or "running" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["running"] = _decode.encode(v_running)
+        v_update_available: Any = self.update_available
+        if v_update_available is not None or "update_available" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["update_available"] = _decode.encode(v_update_available)
         return out

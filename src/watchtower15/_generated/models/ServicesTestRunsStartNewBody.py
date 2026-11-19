@@ -69,17 +69,43 @@ class ServicesTestRunsStartNewBody:
     def to_dict(self) -> dict[str, Any]:
         """The mapping the server sent with each known field's current value written over it."""
         out = dict(self._raw)
-        out["active"] = _decode.encode(self.active)
-        out["check_interval_seconds"] = _decode.encode(self.check_interval_seconds)
-        out["collectors"] = _decode.encode(self.collectors)
-        out["member_limit"] = _decode.encode(self.member_limit)
-        out["name"] = _decode.encode(self.name)
-        out["notes"] = _decode.encode(self.notes)
-        out["parameters"] = _decode.encode(self.parameters)
-        out["pool_mode"] = _decode.encode(self.pool_mode)
-        out["quorum_n"] = _decode.encode(self.quorum_n)
-        out["run"] = _decode.encode(self.run)
-        out["steps"] = _decode.encode(self.steps)
-        out["tag_uuids"] = _decode.encode(self.tag_uuids)
-        out["variables"] = _decode.encode(self.variables)
+        v_active: Any = self.active
+        if v_active is not None or "active" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["active"] = _decode.encode(v_active)
+        v_check_interval_seconds: Any = self.check_interval_seconds
+        if v_check_interval_seconds is not None or "check_interval_seconds" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["check_interval_seconds"] = _decode.encode(v_check_interval_seconds)
+        v_collectors: Any = self.collectors
+        if v_collectors is not None or "collectors" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["collectors"] = _decode.encode(v_collectors)
+        v_member_limit: Any = self.member_limit
+        if v_member_limit is not None or "member_limit" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["member_limit"] = _decode.encode(v_member_limit)
+        v_name: Any = self.name
+        if v_name is not None or "name" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["name"] = _decode.encode(v_name)
+        v_notes: Any = self.notes
+        if v_notes is not None or "notes" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["notes"] = _decode.encode(v_notes)
+        v_parameters: Any = self.parameters
+        if v_parameters is not None or "parameters" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["parameters"] = _decode.encode(v_parameters)
+        v_pool_mode: Any = self.pool_mode
+        if v_pool_mode is not None or "pool_mode" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["pool_mode"] = _decode.encode(v_pool_mode)
+        v_quorum_n: Any = self.quorum_n
+        if v_quorum_n is not None or "quorum_n" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["quorum_n"] = _decode.encode(v_quorum_n)
+        v_run: Any = self.run
+        if v_run is not None or "run" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["run"] = _decode.encode(v_run)
+        v_steps: Any = self.steps
+        if v_steps is not None or "steps" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["steps"] = _decode.encode(v_steps)
+        v_tag_uuids: Any = self.tag_uuids
+        if v_tag_uuids is not None or "tag_uuids" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["tag_uuids"] = _decode.encode(v_tag_uuids)
+        v_variables: Any = self.variables
+        if v_variables is not None or "variables" in out or not self._raw:  # a decoded model never invents a key the server left out
+            out["variables"] = _decode.encode(v_variables)
         return out
