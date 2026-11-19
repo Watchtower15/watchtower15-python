@@ -94,6 +94,11 @@ def client() -> Client:
     with _lock:
         if _client is None:
             cfg = config()
+            if cfg.fake:
+                from watchtower15.testing import FakeClient
+
+                _client = FakeClient()
+                return _client
             _client = Client(api_key=cfg.api_key, metrics_token=cfg.metrics_token, logs_token=cfg.logs_token, **_options(cfg))
         return _client
 
@@ -104,6 +109,11 @@ def async_client() -> AsyncClient:
     with _lock:
         if _async_client is None:
             cfg = config()
+            if cfg.fake:
+                from watchtower15.testing import AsyncFakeClient
+
+                _async_client = AsyncFakeClient()
+                return _async_client
             _async_client = AsyncClient(api_key=cfg.api_key, metrics_token=cfg.metrics_token, logs_token=cfg.logs_token, **_options(cfg))
         return _async_client
 
@@ -114,6 +124,11 @@ def aggregator() -> Aggregator:
     with _lock:
         if _aggregator is None:
             cfg = config()
+            if cfg.fake:
+                from watchtower15.testing import FakeAggregator
+
+                _aggregator = FakeAggregator(allow_list=cfg.allow_list, heartbeat=cfg.heartbeat, enabled=cfg.enabled, flush_interval=None)
+                return _aggregator
             own = Client(metrics_token=cfg.metrics_token, **_options(cfg))
             _aggregator = Aggregator(own, allow_list=cfg.allow_list, heartbeat=cfg.heartbeat, enabled=cfg.enabled, flush_interval=None if cfg.flush == "per_request" else 10.0)
         return _aggregator

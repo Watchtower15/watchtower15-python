@@ -156,3 +156,24 @@ def test_f5_a_bad_api_key_does_not_stop_counting_and_flushing(wire: Wire) -> Non
         assert DjangoClient().get("/sync/").status_code == 200
         assert any("metric" in r["path"] for r in wire.requests)
         assert wt15.aggregator()._client._secrets.has("api_key") is False and wt15.aggregator()._client._secrets.has("metrics_token")
+
+
+def test_fake_true_binds_the_fakes(wire: Wire) -> None:
+    from watchtower15.testing import AsyncFakeClient, FakeAggregator, FakeClient
+
+    with override_settings(WATCHTOWER15={"fake": True, "flush": "per_request", "metrics": {"allow_list": {"orders.count": "count"}}}):
+        logging.config.dictConfig(
+            {
+                "version": 1,
+                "disable_existing_loggers": False,
+                "handlers": {"wt15": {"class": "watchtower15.integrations.django.LogHandler", "flush_interval": None}},
+                "root": {"handlers": ["wt15"], "level": "WARNING"},
+            }
+        )
+        fake_client, fake_aggregator = wt15.client(), wt15.aggregator()
+        assert isinstance(fake_client, FakeClient) and isinstance(wt15.async_client(), AsyncFakeClient) and isinstance(fake_aggregator, FakeAggregator)
+        assert DjangoClient().get("/sync/").status_code == 200
+        fake_aggregator.assert_incremented("orders.count")
+        assert fake_aggregator.client.pushed_points()[0]["metric"] == "orders.count"  # the middleware's final flush reached the fake
+        assert [x["message"] for x in fake_client.pushed_lines()] == ["sync view"]
+        assert wire.requests == []  # nothing left the process

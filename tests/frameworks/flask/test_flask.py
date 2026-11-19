@@ -94,3 +94,14 @@ def test_f5_a_bad_api_key_does_not_stop_counting_and_flushing(wire: Wire) -> Non
         _ = extension.client
     assert app.test_client().get("/ping").data == b"pong"
     assert wire.requests and not extension.aggregator._client._secrets.has("api_key")  # type: ignore[attr-defined]
+
+
+def test_fake_true_binds_the_fakes(wire: Wire) -> None:
+    from watchtower15.testing import FakeAggregator, FakeClient
+
+    app = make(WATCHTOWER15_FAKE=True, WATCHTOWER15_FLUSH="per_request")
+    extension = WatchTower15(app).extension
+    assert extension is not None and isinstance(extension.client, FakeClient) and isinstance(extension.aggregator, FakeAggregator)
+    assert app.test_client().get("/ping").data == b"pong"
+    extension.aggregator.assert_incremented("orders.count")  # type: ignore[attr-defined]
+    assert extension.aggregator.client.pushed_points()[0]["metric"] == "orders.count" and wire.requests == []  # type: ignore[attr-defined]

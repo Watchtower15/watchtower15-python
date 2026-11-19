@@ -131,3 +131,17 @@ async def test_f5_a_bad_api_key_does_not_stop_counting_and_flushing(wire: Wire) 
 def test_a_bad_flush_value_is_refused() -> None:
     with pytest.raises(ConfigurationError, match="background"):
         WatchTower15(flush="sometimes")
+
+
+@pytest.mark.asyncio
+async def test_fake_true_binds_the_fakes(wire: Wire) -> None:
+    from watchtower15.testing import AsyncFakeClient, FakeAggregator
+
+    wt15 = WatchTower15(fake=True, allow_list={"orders.count": "count"}, flush="per_request")
+    app = make(wt15, lifespan=wt15.lifespan)
+    app.add_middleware(WatchTower15Middleware, wt15=wt15)
+    async with app.router.lifespan_context(app), transport(app) as http:
+        await http.get("/ping")
+    assert isinstance(wt15.client(), AsyncFakeClient) and isinstance(wt15.aggregator, FakeAggregator)
+    wt15.aggregator.assert_incremented("orders.count")
+    assert wt15.aggregator.client.pushed_points()[0]["metric"] == "orders.count" and wire.requests == []

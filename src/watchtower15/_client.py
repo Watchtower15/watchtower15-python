@@ -19,7 +19,7 @@ from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
 from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
 from watchtower15._http._response import APIResponse
 from watchtower15._http._sender import AsyncSender, Sender, SenderCore, require_credential
-from watchtower15._http._transport import TransportOptions, TransportRequest, TransportResponse
+from watchtower15._http._transport import AsyncTransport, Transport, TransportOptions, TransportRequest, TransportResponse
 from watchtower15._types import RequestOptions
 from watchtower15.errors import ConfigurationError
 from watchtower15.ingest._publishers import AsyncIngestServices, IngestServices
@@ -114,12 +114,13 @@ class Client(Resources):
         http_client: httpx2.Client | None = None,
         app_info: str | None = None,
         _clock: Clock | None = None,
+        _transport: Transport | None = None,
     ) -> None:
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
         self._user_agent = UserAgent(self._options.app_info)
-        self._sender = Sender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), HttpxTransport(http_client))
+        self._sender = Sender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), _transport if _transport is not None else HttpxTransport(http_client))
         self._runner = SyncOperationsRunner(self._sender, self._options.api_url)
         self.ingest = IngestServices(self._sender, self._options.ingest_url)
         super().__init__(self._runner)
@@ -197,12 +198,13 @@ class AsyncClient(AsyncResources):
         async_http_client: httpx2.AsyncClient | None = None,
         app_info: str | None = None,
         _clock: Clock | None = None,
+        _transport: AsyncTransport | None = None,
     ) -> None:
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
         self._user_agent = UserAgent(self._options.app_info)
-        self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), AsyncHttpxTransport(async_http_client))
+        self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, self._user_agent.build), _transport if _transport is not None else AsyncHttpxTransport(async_http_client))
         self._runner = AsyncOperationsRunner(self._sender, self._options.api_url)
         self.ingest = AsyncIngestServices(self._sender, self._options.ingest_url)
         super().__init__(self._runner)

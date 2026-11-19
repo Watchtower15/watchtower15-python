@@ -80,14 +80,26 @@ def resolve(
 
 
 def build_client(settings: Settings) -> Client:
+    if settings.fake:
+        from watchtower15.testing import FakeClient
+
+        return FakeClient()
     return Client(api_key=settings.api_key, metrics_token=settings.metrics_token, logs_token=settings.logs_token, **settings.options())
 
 
 def build_async_client(settings: Settings) -> AsyncClient:
+    if settings.fake:
+        from watchtower15.testing import AsyncFakeClient
+
+        return AsyncFakeClient()
     return AsyncClient(api_key=settings.api_key, metrics_token=settings.metrics_token, logs_token=settings.logs_token, **settings.options())
 
 
 def build_aggregator(settings: Settings) -> Aggregator:
     """On its own `Client` with the metrics token alone; with `flush="per_request"` it starts no thread."""
+    if settings.fake:
+        from watchtower15.testing import FakeAggregator
+
+        return FakeAggregator(allow_list=settings.allow_list, heartbeat=settings.heartbeat, enabled=settings.enabled, flush_interval=None)
     own = Client(metrics_token=settings.metrics_token, **settings.options())
     return Aggregator(own, allow_list=settings.allow_list, heartbeat=settings.heartbeat, enabled=settings.enabled, flush_interval=None if settings.flush == "per_request" else 10.0)
