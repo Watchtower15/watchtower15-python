@@ -8,18 +8,19 @@ from typing import TYPE_CHECKING, NoReturn, Self
 
 from watchtower15._api._runner import AsyncOperationsRunner, SyncOperationsRunner
 from watchtower15._clock import Clock, SystemClock
-from watchtower15._core import environment
+from watchtower15._core import environment, user_agent
 from watchtower15._core.options import ClientOptions, check_app_info, check_connect_timeout, check_max_retries, check_timeout
 from watchtower15._core.secrets import API, LOGS, METRICS, Secrets, clean
 from watchtower15._core.urls import base_url
 from watchtower15._generated._resources import AsyncResources, Resources
+from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
+from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
+from watchtower15._http._sender import AsyncSender, Sender, SenderCore
 from watchtower15.errors import ConfigurationError
 
 if TYPE_CHECKING:
     import httpx2
 
-DEFAULT_API_URL = "https://rest.watchtower15.com/v1"
-DEFAULT_INGEST_URL = "https://api.watchtower15.com"
 _OVERRIDES = ("api_key", "metrics_token", "logs_token", "api_url", "ingest_url", "timeout", "connect_timeout", "max_retries", "app_info")
 
 
@@ -75,9 +76,9 @@ class Client(Resources):
         logs_token: str | None = None,
         api_url: str = DEFAULT_API_URL,
         ingest_url: str = DEFAULT_INGEST_URL,
-        timeout: float = 15.0,
-        connect_timeout: float = 2.0,
-        max_retries: int = 2,
+        timeout: float = DEFAULT_TIMEOUT_S,
+        connect_timeout: float = DEFAULT_CONNECT_TIMEOUT_S,
+        max_retries: int = DEFAULT_MAX_RETRIES,
         http_client: httpx2.Client | None = None,
         app_info: str | None = None,
         _clock: Clock | None = None,
@@ -85,7 +86,8 @@ class Client(Resources):
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
-        self._runner = SyncOperationsRunner(self._options, self._secrets, clock, http_client)
+        self._sender = Sender(SenderCore(self._options, self._secrets, clock, user_agent.build), HttpxTransport(http_client))
+        self._runner = SyncOperationsRunner(self._sender)
         super().__init__(self._runner)
 
     @classmethod
@@ -122,9 +124,9 @@ class AsyncClient(AsyncResources):
         logs_token: str | None = None,
         api_url: str = DEFAULT_API_URL,
         ingest_url: str = DEFAULT_INGEST_URL,
-        timeout: float = 15.0,
-        connect_timeout: float = 2.0,
-        max_retries: int = 2,
+        timeout: float = DEFAULT_TIMEOUT_S,
+        connect_timeout: float = DEFAULT_CONNECT_TIMEOUT_S,
+        max_retries: int = DEFAULT_MAX_RETRIES,
         async_http_client: httpx2.AsyncClient | None = None,
         app_info: str | None = None,
         _clock: Clock | None = None,
@@ -132,7 +134,8 @@ class AsyncClient(AsyncResources):
         clock = _clock if _clock is not None else SystemClock()
         self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
         self._clock = clock
-        self._runner = AsyncOperationsRunner(self._options, self._secrets, clock, async_http_client)
+        self._sender = AsyncSender(SenderCore(self._options, self._secrets, clock, user_agent.build), AsyncHttpxTransport(async_http_client))
+        self._runner = AsyncOperationsRunner(self._sender)
         super().__init__(self._runner)
 
     @classmethod

@@ -6,10 +6,8 @@ from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any, TypeVar
 
 from watchtower15._api._page import AsyncPage, SyncPage
-from watchtower15._clock import Clock
-from watchtower15._core.options import ClientOptions
-from watchtower15._core.secrets import Secrets
 from watchtower15._http._response import APIResponse
+from watchtower15._http._sender import AsyncSender, Sender
 from watchtower15._types import RequestOptions
 
 T = TypeVar("T")
@@ -18,11 +16,8 @@ T = TypeVar("T")
 class SyncOperationsRunner:
     """Runs an operation for `Client`: the path and query, the body, the key, the policy, the decode."""
 
-    def __init__(self, options: ClientOptions, secrets: Secrets, clock: Clock, http_client: object | None) -> None:
-        self._options = options
-        self._secrets = secrets
-        self._clock = clock
-        self._http_client = http_client
+    def __init__(self, sender: Sender) -> None:
+        self._sender = sender
 
     def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> APIResponse[T]:
         raise NotImplementedError
@@ -34,16 +29,14 @@ class SyncOperationsRunner:
 
     def close(self) -> None:
         """Release the connections."""
+        self._sender.close()
 
 
 class AsyncOperationsRunner:
     """Runs an operation for `AsyncClient`."""
 
-    def __init__(self, options: ClientOptions, secrets: Secrets, clock: Clock, http_client: object | None) -> None:
-        self._options = options
-        self._secrets = secrets
-        self._clock = clock
-        self._http_client = http_client
+    def __init__(self, sender: AsyncSender) -> None:
+        self._sender = sender
 
     def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> Awaitable[APIResponse[T]]:
         raise NotImplementedError
@@ -55,3 +48,4 @@ class AsyncOperationsRunner:
 
     async def aclose(self) -> None:
         """Release the connections."""
+        await self._sender.aclose()
