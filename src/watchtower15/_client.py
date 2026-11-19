@@ -1,0 +1,158 @@
+"""`Client` and `AsyncClient` (Plan WT15-SDK-00014 D6): the configuration, the credentials and the areas of the generated `Resources`."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from types import TracebackType
+from typing import TYPE_CHECKING, NoReturn, Self
+
+from watchtower15._api._runner import AsyncOperationsRunner, SyncOperationsRunner
+from watchtower15._clock import Clock, SystemClock
+from watchtower15._core import environment
+from watchtower15._core.options import ClientOptions, check_app_info, check_connect_timeout, check_max_retries, check_timeout
+from watchtower15._core.secrets import API, LOGS, METRICS, Secrets, clean
+from watchtower15._core.urls import base_url
+from watchtower15._generated._resources import AsyncResources, Resources
+from watchtower15.errors import ConfigurationError
+
+if TYPE_CHECKING:
+    import httpx2
+
+DEFAULT_API_URL = "https://rest.watchtower15.com/v1"
+DEFAULT_INGEST_URL = "https://api.watchtower15.com"
+_OVERRIDES = ("api_key", "metrics_token", "logs_token", "api_url", "ingest_url", "timeout", "connect_timeout", "max_retries", "app_info")
+
+
+def _build(
+    api_key: str | None,
+    metrics_token: str | Callable[[], str] | None,
+    logs_token: str | None,
+    api_url: str,
+    ingest_url: str,
+    timeout: float,
+    connect_timeout: float,
+    max_retries: int,
+    app_info: str | None,
+    clock: Clock,
+) -> tuple[ClientOptions, Secrets]:
+    """Check every argument in the order the PHP SDK does and make the options and the credentials."""
+    timeout = check_timeout(timeout)
+    connect_timeout = check_connect_timeout(connect_timeout, timeout)
+    max_retries = check_max_retries(max_retries)
+    app_info = check_app_info(app_info)
+    key = clean(api_key, "api_key", API)
+    metrics = clean(metrics_token, "metrics_token", METRICS) if isinstance(metrics_token, str) else metrics_token
+    logs = clean(logs_token, "logs_token", LOGS)
+    options = ClientOptions(base_url(api_url, "api_url"), base_url(ingest_url, "ingest_url"), timeout, connect_timeout, max_retries, app_info)
+    return options, Secrets(key, metrics, logs, clock)
+
+
+def _overrides(environ: dict[str, str] | None, overrides: dict[str, object], names: tuple[str, ...]) -> dict[str, object]:
+    unknown = [name for name in overrides if name not in names]
+    if unknown:
+        raise ConfigurationError(f"`from_environment()` has no argument `{unknown[0]}`; the names are {', '.join(names)}.")
+    values: dict[str, object] = dict(environment.read(environ))
+    values.update({name: value for name, value in overrides.items() if value is not None})
+    return values
+
+
+def _repr(kind: str, secrets: Secrets, options: ClientOptions) -> str:
+    return f"{kind}(api_key={secrets.masked(API)!r}, metrics_token={secrets.masked(METRICS)!r}, logs_token={secrets.masked(LOGS)!r}, api_url={options.api_url!r}, ingest_url={options.ingest_url!r})"
+
+
+def _not_picklable() -> NoReturn:
+    raise TypeError("a Client holds credentials and is not picklable")
+
+
+class Client(Resources):
+    """The synchronous client. Every credential is optional at construction; an operation that needs one refuses, naming the argument and the variable, when it is used."""
+
+    def __init__(
+        self,
+        *,
+        api_key: str | None = None,
+        metrics_token: str | Callable[[], str] | None = None,
+        logs_token: str | None = None,
+        api_url: str = DEFAULT_API_URL,
+        ingest_url: str = DEFAULT_INGEST_URL,
+        timeout: float = 15.0,
+        connect_timeout: float = 2.0,
+        max_retries: int = 2,
+        http_client: httpx2.Client | None = None,
+        app_info: str | None = None,
+        _clock: Clock | None = None,
+    ) -> None:
+        clock = _clock if _clock is not None else SystemClock()
+        self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
+        self._clock = clock
+        self._runner = SyncOperationsRunner(self._options, self._secrets, clock, http_client)
+        super().__init__(self._runner)
+
+    @classmethod
+    def from_environment(cls, **overrides: object) -> Self:
+        """A client from `WT15_API_KEY`, `WT15_METRICS_TOKEN`, `WT15_LOGS_TOKEN`, `WT15_API_URL` and `WT15_INGEST_URL`; a named override wins, an unknown one is refused."""
+        values = _overrides(None, overrides, (*_OVERRIDES, "http_client"))
+        return cls(**values)  # pyright: ignore[reportArgumentType] -- the names are checked above; each value is checked by __init__
+
+    def close(self) -> None:
+        """Release the connections."""
+        self._runner.close()
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+        self.close()
+
+    def __repr__(self) -> str:
+        return _repr("Client", self._secrets, self._options)
+
+    def __reduce_ex__(self, protocol: object) -> NoReturn:
+        _not_picklable()
+
+
+class AsyncClient(AsyncResources):
+    """The asynchronous client: the same arguments, every call a coroutine."""
+
+    def __init__(
+        self,
+        *,
+        api_key: str | None = None,
+        metrics_token: str | Callable[[], str] | None = None,
+        logs_token: str | None = None,
+        api_url: str = DEFAULT_API_URL,
+        ingest_url: str = DEFAULT_INGEST_URL,
+        timeout: float = 15.0,
+        connect_timeout: float = 2.0,
+        max_retries: int = 2,
+        async_http_client: httpx2.AsyncClient | None = None,
+        app_info: str | None = None,
+        _clock: Clock | None = None,
+    ) -> None:
+        clock = _clock if _clock is not None else SystemClock()
+        self._options, self._secrets = _build(api_key, metrics_token, logs_token, api_url, ingest_url, timeout, connect_timeout, max_retries, app_info, clock)
+        self._clock = clock
+        self._runner = AsyncOperationsRunner(self._options, self._secrets, clock, async_http_client)
+        super().__init__(self._runner)
+
+    @classmethod
+    def from_environment(cls, **overrides: object) -> Self:
+        """`Client.from_environment()` for the asynchronous client."""
+        values = _overrides(None, overrides, (*_OVERRIDES, "async_http_client"))
+        return cls(**values)  # pyright: ignore[reportArgumentType] -- the names are checked above; each value is checked by __init__
+
+    async def aclose(self) -> None:
+        """Release the connections."""
+        await self._runner.aclose()
+
+    async def __aenter__(self) -> Self:
+        return self
+
+    async def __aexit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+        await self.aclose()
+
+    def __repr__(self) -> str:
+        return _repr("AsyncClient", self._secrets, self._options)
+
+    def __reduce_ex__(self, protocol: object) -> NoReturn:
+        _not_picklable()

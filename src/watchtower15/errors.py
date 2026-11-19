@@ -9,3 +9,7 @@ class WatchTower15Error(Exception):
 
 class UnexpectedResponseError(WatchTower15Error):
     """An answer the SDK could not read as the operation's documented shape."""
+
+
+class ConfigurationError(WatchTower15Error, ValueError):
+    """A client, option or credential that is not usable: nothing was sent."""
