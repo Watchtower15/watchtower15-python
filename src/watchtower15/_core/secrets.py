@@ -8,6 +8,7 @@ import threading
 from collections.abc import Callable
 
 from watchtower15._clock import Clock
+from watchtower15._core import _fork
 from watchtower15._core.credentials import CredentialFormat
 from watchtower15.errors import ConfigurationError
 
@@ -43,7 +44,7 @@ def clean(value: str | None, argument: str, kind: str) -> str | None:
 class Secrets:
     """The credentials and the metrics-token callable with its memo."""
 
-    __slots__ = ("_api_key", "_clock", "_logs_token", "_memo", "_memo_at", "_metrics", "_provider", "_provider_lock")
+    __slots__ = ("__weakref__", "_api_key", "_clock", "_logs_token", "_memo", "_memo_at", "_metrics", "_provider", "_provider_lock")
 
     def __init__(self, api_key: str | None, metrics_token: str | Callable[[], str] | None, logs_token: str | None, clock: Clock) -> None:
         self._api_key = api_key
@@ -54,6 +55,7 @@ class Secrets:
         self._memo_at = 0.0
         self._clock = clock
         self._provider_lock = threading.Lock()
+        _fork.register(self)
 
     def has(self, kind: str) -> bool:
         """Whether a credential of the kind is held (a callable counts for the metrics token)."""

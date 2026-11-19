@@ -6,6 +6,7 @@ import logging
 from importlib.metadata import PackageNotFoundError, version
 
 from watchtower15._client import AsyncClient, Client
+from watchtower15._core._fork import reinit_all as reinit_after_fork
 from watchtower15._core.credentials import CredentialFormat
 from watchtower15._http._response import APIResponse, RateLimit, ResponseInfo
 from watchtower15._types import NOT_GIVEN, NotGiven, RequestOptions
@@ -72,6 +73,7 @@ __all__ = [
     "ServerError",
     "ServiceUnavailableError",
     "UnexpectedResponseError",
+    "reinit_after_fork",
     "WaiterTimeoutError",
     "WatchTower15Error",
     "__version__",

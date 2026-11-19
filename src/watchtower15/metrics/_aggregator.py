@@ -5,12 +5,17 @@ Buckets of 60 s, closed 5 s after their end; one push per closed bucket, oldest 
 
 from __future__ import annotations
 
+import atexit
 import math
 import re
+import threading
+import time
+import weakref
 from collections.abc import Mapping
 from typing import Any, cast
 
 from watchtower15._clock import Clock
+from watchtower15._core import _fork
 from watchtower15._generated._house import HOUSE
 from watchtower15.errors import ConfigurationError
 from watchtower15.metrics._flusher import Flusher
@@ -31,6 +36,13 @@ CLAIM_S = 120.0
 
 def _valid_key(key: object) -> bool:
     return isinstance(key, str) and len(key) <= 100 and _KEY.fullmatch(key) is not None
+
+
+def _at_exit(reference: weakref.ReferenceType[Aggregator]) -> None:
+    """The `atexit` hook: one final flush within `close()`'s timeout, if the aggregator still lives."""
+    aggregator = reference()
+    if aggregator is not None:
+        aggregator.close()
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -83,6 +95,38 @@ class Aggregator:
         self._config_problems = problems
         self._store = Store()
         self._flusher = Flusher(client, self._store, self._clock, clean, heartbeat, problems, self._enabled, max_buckets, max_requests, timeout, connect_timeout, DEADLINE_S, CLOSE_GRACE_S)
+        self._thread: threading.Thread | None = None
+        self._thread_lock = threading.Lock()
+        self._stop = threading.Event()
+        self._exit_registered = False
+        _fork.register(self)
+
+    def reinit_after_fork(self) -> None:
+        """In a forked child: a new lock, empty buckets, a new instance id and no thread (it starts again at the first increment); the parent's counts stay the parent's to send."""
+        self._store.reinit_after_fork()
+        self._flusher.reinit_after_fork()
+        self._thread_lock = threading.Lock()
+        self._stop = threading.Event()
+        self._thread = None
+
+    def _ensure_started(self) -> None:
+        """At the first `increment()` or `gauge()` (never at import or construction): register the `atexit` hook once and start the flusher thread unless `flush_interval` is `None`."""
+        if self._thread is not None and self._thread.is_alive():
+            return
+        with self._thread_lock:
+            if not self._exit_registered:
+                atexit.register(_at_exit, weakref.ref(self))
+                self._exit_registered = True
+            if self._flush_interval is None or (self._thread is not None and self._thread.is_alive()):
+                return
+            self._stop.clear()
+            self._thread = threading.Thread(target=self._loop, name="watchtower15-metrics", daemon=True)
+            self._thread.start()
+
+    def _loop(self) -> None:
+        interval = float(self._flush_interval or 0)
+        while not self._stop.wait(interval):
+            self.flush_if_due()
 
     @property
     def enabled(self) -> bool:
@@ -135,6 +179,7 @@ class Aggregator:
             bucket = self._bucket()
             self._store.increment(bucket, key, by)
             self._late(bucket)
+            self._ensure_started()
         except Exception:  # noqa: BLE001 -- nothing reaches the application
             self._store.add_error("store")
 
@@ -155,6 +200,7 @@ class Aggregator:
             bucket = self._bucket()
             self._store.set_level(bucket, key, value)
             self._late(bucket)
+            self._ensure_started()
         except Exception:  # noqa: BLE001 -- nothing reaches the application
             self._store.add_error("store")
 
@@ -176,5 +222,22 @@ class Aggregator:
             return FlushReport("flushed", stop_reason="internal")
 
     def close(self, timeout: float = 10.0) -> FlushReport:
-        """Flush once more, the open bucket included, and report. The report of what that flush had sent when `timeout` passed first is row 6.2's."""
-        return self.flush(final=True)
+        """Stop the flusher thread and flush once more, the open bucket included; returns the report of that flush.
+
+        When `timeout` passes first (a hung transport), it returns at the timeout with the report of what that flush had sent by then, its stop reason `max_requests`, the buckets
+        not yet sent kept."""
+        deadline = time.monotonic() + timeout
+        self._stop.set()
+        thread = self._thread
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(max(0.0, deadline - time.monotonic()))
+        if not self._enabled:
+            return self.flush(final=True)
+        result: list[FlushReport] = []
+        worker = threading.Thread(target=lambda: result.append(self.flush(final=True)), name="watchtower15-metrics-close", daemon=True)
+        worker.start()
+        worker.join(max(0.0, deadline - time.monotonic()))
+        if worker.is_alive():
+            self._flusher.abort.set()
+            return self._flusher.snapshot("max_requests")
+        return result[0]

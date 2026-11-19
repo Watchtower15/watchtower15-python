@@ -11,6 +11,7 @@ from typing import NoReturn
 
 import httpx2
 
+from watchtower15._core import _fork
 from watchtower15._http._transport import TransportOptions, TransportRequest, TransportResponse
 from watchtower15.errors import APIConnectionError, APITimeoutError
 
@@ -56,6 +57,12 @@ class HttpxTransport:
     def __init__(self, client: httpx2.Client | None = None) -> None:
         self._owns = client is None
         self._client = client if client is not None else httpx2.Client(follow_redirects=False)
+        _fork.register(self)
+
+    def reinit_after_fork(self) -> None:
+        """In a forked child: a new httpx2 client, the inherited one dropped without being closed (closing would shut sockets the parent still uses). An injected client stays the caller's."""
+        if self._owns:
+            self._client = httpx2.Client(follow_redirects=False)
 
     def _attempt(self, request: TransportRequest, options: TransportOptions) -> TransportResponse | _Failure:
         headers = request.all_headers()
@@ -90,6 +97,12 @@ class AsyncHttpxTransport:
     def __init__(self, client: httpx2.AsyncClient | None = None) -> None:
         self._owns = client is None
         self._client = client if client is not None else httpx2.AsyncClient(follow_redirects=False)
+        _fork.register(self)
+
+    def reinit_after_fork(self) -> None:
+        """In a forked child: a new httpx2 client, the inherited one dropped without being closed. An injected client stays the caller's."""
+        if self._owns:
+            self._client = httpx2.AsyncClient(follow_redirects=False)
 
     async def _attempt(self, request: TransportRequest, options: TransportOptions) -> TransportResponse | _Failure:
         headers = request.all_headers()

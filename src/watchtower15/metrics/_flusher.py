@@ -7,7 +7,6 @@ import hashlib
 import json
 import logging
 import threading
-from collections.abc import Callable
 from typing import Any
 
 from watchtower15._clock import Clock
@@ -78,21 +77,27 @@ class Flusher:
         self._deadline = deadline
         self._grace = grace
         self._run_lock = threading.Lock()
+        self.abort = threading.Event()
+        self.live: Run | None = None
 
     def reinit_after_fork(self) -> None:
         """The run lock of a forked child is new: the parent's may be held by a thread that does not exist here."""
         self._run_lock = threading.Lock()
+        self.abort = threading.Event()
+        self.live = None
 
-    def flush(self, final: bool = False, stop_at: Callable[[], bool] | None = None) -> FlushReport:
-        """One run. `final` also sends the open bucket (a process about to end); `stop_at` ends the run early, as a `close()` timeout does."""
+    def flush(self, final: bool = False) -> FlushReport:
+        """One run. `final` also sends the open bucket (a process about to end); `abort` ends the run early, as a `close()` timeout does."""
         if not self._enabled:
             return FlushReport("disabled", config_problems=list(self._problems))
         if not self._run_lock.acquire(blocking=False):
             return FlushReport("locked", errors=self._store.take_errors(), config_problems=list(self._problems))
+        self.abort.clear()
         run = Run()
+        self.live = run
         try:
             try:
-                self._work(run, final, stop_at)
+                self._work(run, final)
             except Exception:  # noqa: BLE001 -- a flush never raises
                 run.stop = "internal"
                 self._store.add_error("internal")
@@ -102,7 +107,7 @@ class Flusher:
         self._warn(report)
         return report
 
-    def _work(self, run: Run, final: bool, stop_at: Callable[[], bool] | None) -> None:
+    def _work(self, run: Run, final: bool) -> None:
         started = int(self._clock.now())
         current = started // 60
         if self._heartbeat is not None:
@@ -131,12 +136,12 @@ class Flusher:
                     self._store.mark_flushed(bucket)
                 run.buckets_empty += 1
                 continue
-            if run.requests >= self._max_requests or self._elapsed(started) >= self._deadline or (stop_at is not None and stop_at()):
+            if run.requests >= self._max_requests or self._elapsed(started) >= self._deadline or self.abort.is_set():
                 run.stop = "max_requests"
                 return
             sent = False
             for index in range(0, len(points), CHUNK_POINTS):
-                if self._elapsed(started) >= self._deadline or (stop_at is not None and stop_at()):
+                if self._elapsed(started) >= self._deadline or self.abort.is_set():
                     run.stop = "max_requests"
                     return
                 outcome = self._send(run, bucket, index // CHUNK_POINTS, points[index : index + CHUNK_POINTS], open_bucket)
@@ -221,9 +226,20 @@ class Flusher:
             points[key] = {"metric": key, "value": value, "recorded_at": at, "metric_type": (self._allow_list or {}).get(key, "level")}
         return [points[key] for key in sorted(points)]
 
-    def _report(self, run: Run, errors: dict[str, int]) -> FlushReport:
+    def _report(self, run: Run, errors: dict[str, int], stop: str | None = None) -> FlushReport:
         return FlushReport(
-            "flushed", run.buckets_sent, run.buckets_empty, run.buckets_dropped, run.chunks_dropped, run.requests, run.points, run.rejected, run.stop, errors, list(self._problems), run.heartbeat_added
+            "flushed",
+            run.buckets_sent,
+            run.buckets_empty,
+            run.buckets_dropped,
+            run.chunks_dropped,
+            run.requests,
+            run.points,
+            run.rejected,
+            stop or run.stop,
+            errors,
+            list(self._problems),
+            run.heartbeat_added,
         )
 
     def _warn(self, report: FlushReport) -> None:
@@ -240,6 +256,11 @@ class Flusher:
                 "points": report.points,
             },
         )
+
+    def snapshot(self, stop: str) -> FlushReport:
+        """What the run in flight has done so far, as a report that stopped for `stop` (a `close()` whose timeout passed first)."""
+        run = self.live or Run()
+        return self._report(run, self._store.take_errors(), stop)
 
     def store_failure_report(self) -> FlushReport:
         """The report of a store that cannot be read (an in-memory store never fails: kept for the shape of the PHP SDK's)."""
