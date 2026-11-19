@@ -152,6 +152,10 @@ class Client(Resources):
         require_credential(self._secrets, METRICS, "metrics token hash")
         return self._secrets.token_hash(METRICS) or ""
 
+    def _logs_token_hash(self) -> str | None:
+        """Internal: `sha256` of the logs token, or `None` when none is configured (it never raises for a missing credential)."""
+        return self._secrets.token_hash(LOGS) if self._secrets.has(LOGS) else None
+
     def close(self) -> None:
         """Release the connections."""
         self._runner.close()
