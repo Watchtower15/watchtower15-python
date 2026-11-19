@@ -39,4 +39,4 @@ def test_a_structlog_line_reaches_the_shipper_once_and_formatted(client: Client,
     assert report.lines_sent == 2
     lines = shipped.lines()
     assert [line["message"] for line in lines] == ["event='order placed' order_id=42 level='info'", "event='order failed' order_id=43 level='error'"]
-    assert [line["level"] for line in lines] == ["info", "error"] and {line["stream_name"] for line in lines} == {"orders"}
+    assert [line["log_level"] for line in lines] == ["info", "error"] and {line["stream_name"] for line in lines} == {"orders"}

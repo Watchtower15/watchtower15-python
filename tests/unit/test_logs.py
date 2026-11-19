@@ -8,7 +8,6 @@ import logging
 import threading
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
 from typing import Any
 
 import httpx2
@@ -47,7 +46,7 @@ def make_client(clock: FakeClock, *answers: Any, token: str | None = LOGS_TOKEN)
 
 
 def line(text: str = "hello", **extra: Any) -> dict[str, Any]:
-    return {"message": text, "level": "info", "logged_at": datetime.fromtimestamp(T0, UTC), **extra}
+    return {"message": text, "log_level": "info", "logged_at": int(T0 * 1000), **extra}
 
 
 def shipper(clock: FakeClock, *answers: Any, token: str | None = LOGS_TOKEN) -> tuple[LogShipper, list[httpx2.Request], list[logging.LogRecord]]:
@@ -279,9 +278,11 @@ def test_l4_exc_info_extras_and_stream_names(clock: FakeClock) -> None:
     finally:
         logger.removeHandler(handler)
     first, low, mid = list(handler._queue)
-    assert first["level"] == "error" and first["message"].startswith("ERROR failed now\nTraceback") and "ValueError: boom" in first["message"] and first["message"].endswith('{"user": "u-1", "n": 3}')
-    assert first["stream_name"] == "web/app" and first["logged_at"].tzinfo is not None
-    assert (low["level"], mid["level"]) == ("debug", "info")
+    assert (
+        first["log_level"] == "error" and first["message"].startswith("ERROR failed now\nTraceback") and "ValueError: boom" in first["message"] and first["message"].endswith('{"user": "u-1", "n": 3}')
+    )
+    assert first["stream_name"] == "web/app" and isinstance(first["logged_at"], int) and first["logged_at"] > 1_000_000_000_000
+    assert (low["log_level"], mid["log_level"]) == ("debug", "info")
     bare = WatchTower15Handler(make_client(clock)[0], flush_interval=None, _clock=clock)
     other = logging.getLogger("l4.named")
     other.propagate = False

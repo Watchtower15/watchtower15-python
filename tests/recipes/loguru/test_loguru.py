@@ -24,4 +24,4 @@ def test_a_loguru_line_reaches_the_shipper_once_and_formatted(client: Client, sh
     assert report.lines_sent == 3
     lines = shipped.lines()
     assert [line["message"] for line in lines] == ["INFO order placed 42", "WARNING order slow", "ERROR order failed"]
-    assert [line["level"] for line in lines] == ["info", "warning", "error"] and {line["stream_name"] for line in lines} == {"orders"}
+    assert [line["log_level"] for line in lines] == ["info", "warning", "error"] and {line["stream_name"] for line in lines} == {"orders"}

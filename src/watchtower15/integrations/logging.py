@@ -14,7 +14,6 @@ import time
 import weakref
 from collections import deque
 from collections.abc import Callable
-from datetime import UTC, datetime
 from typing import Any
 
 from watchtower15._core import _fork
@@ -77,6 +76,7 @@ class WatchTower15Handler(logging.Handler):
         self._flush_interval = flush_interval
         self._max_queue = max(1, int(max_queue))
         self._include_extra = include_extra
+        self._clock = _clock
         self._shipper = LogShipper(client, clock=_clock)
         self._queue: deque[dict[str, Any]] = deque()
         self._queue_lock = threading.Lock()
@@ -105,7 +105,8 @@ class WatchTower15Handler(logging.Handler):
             extras = {k: v for k, v in record.__dict__.items() if k not in _STANDARD}
             if extras:
                 message += " " + json.dumps(extras, default=str, ensure_ascii=False)
-        line: dict[str, Any] = {"message": message, "level": level_name(record.levelno), "logged_at": datetime.fromtimestamp(record.created, UTC)}
+        created = self._clock.now() if self._clock is not None else record.created  # the injected clock when given: the conformance runner and the fakes move it
+        line: dict[str, Any] = {"message": message, "log_level": level_name(record.levelno), "logged_at": int(created * 1000)}
         line["stream_name"] = self._stream if self._stream is not None else record.name
         return line
 

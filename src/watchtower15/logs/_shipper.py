@@ -71,7 +71,7 @@ class LogShipper:
         return self._built
 
     def ship(self, lines: Sequence[Mapping[str, Any]]) -> LogFlushReport:
-        """Ship one batch of lines (`message`, `level`, `logged_at`, `stream_name`); returns what happened and never raises."""
+        """Ship one batch of lines (`message`, `log_level`, `logged_at`, `stream_name`); returns what happened and never raises."""
         if not lines:
             return LogFlushReport()
         counts: dict[str, int] = {}
