@@ -152,6 +152,11 @@ class Sender:
         self.core = core
         self._transport = transport
 
+    @property
+    def transport(self) -> Transport:
+        """The transport (the CLI's reachability probe sends through it)."""
+        return self._transport
+
     def close(self) -> None:
         """Release the transport's connections."""
         self._transport.close()

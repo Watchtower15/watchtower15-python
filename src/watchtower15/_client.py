@@ -19,6 +19,7 @@ from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
 from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
 from watchtower15._http._response import APIResponse
 from watchtower15._http._sender import AsyncSender, Sender, SenderCore, require_credential
+from watchtower15._http._transport import TransportOptions, TransportRequest, TransportResponse
 from watchtower15._types import RequestOptions
 from watchtower15.errors import ConfigurationError
 from watchtower15.ingest._publishers import AsyncIngestServices, IngestServices
@@ -146,6 +147,12 @@ class Client(Resources):
     def with_raw_response(self) -> ClientWithRawResponse:
         """`me()` and `request()` answering an `APIResponse` that also holds the status, headers and rate limit."""
         return ClientWithRawResponse(self._runner)
+
+    def _probe(self, url: str) -> TransportResponse:
+        """Internal: one unauthenticated `GET`, never retried and never mapped (the CLI's reachability check); raises `APIConnectionError` when nothing answered."""
+        options = self._options
+        request = TransportRequest("GET", url, {"User-Agent": self._user_agent.build(), "Accept": "application/json"})
+        return self._sender.transport.send(request, TransportOptions(options.timeout, options.connect_timeout))
 
     def _metrics_token_hash(self) -> str:
         """Internal: `sha256` of the metrics token (a callable is called now), for a key the aggregator derives; refuses when none is configured."""
