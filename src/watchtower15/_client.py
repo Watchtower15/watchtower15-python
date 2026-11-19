@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from types import TracebackType
-from typing import TYPE_CHECKING, NoReturn, Self
+from typing import TYPE_CHECKING, Any, NoReturn, Self
 
 from watchtower15._api._runner import AsyncOperationsRunner, SyncOperationsRunner
 from watchtower15._clock import Clock, SystemClock
@@ -14,9 +14,12 @@ from watchtower15._core.secrets import API, LOGS, METRICS, Secrets, clean
 from watchtower15._core.urls import base_url
 from watchtower15._core.user_agent import UserAgent
 from watchtower15._generated._resources import AsyncResources, Resources
+from watchtower15._generated.models.MeView import MeView
 from watchtower15._http._httpx import AsyncHttpxTransport, HttpxTransport
 from watchtower15._http._policy import DEFAULT_API_URL, DEFAULT_CONNECT_TIMEOUT_S, DEFAULT_INGEST_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_S
+from watchtower15._http._response import APIResponse
 from watchtower15._http._sender import AsyncSender, Sender, SenderCore
+from watchtower15._types import RequestOptions
 from watchtower15.errors import ConfigurationError
 
 if TYPE_CHECKING:
@@ -66,6 +69,32 @@ def _not_picklable() -> NoReturn:
     raise TypeError("a Client holds credentials and is not picklable")
 
 
+class ClientWithRawResponse:
+    """`Client.me()` and `Client.request()` answering an `APIResponse` (D14)."""
+
+    def __init__(self, runner: SyncOperationsRunner) -> None:
+        self._runner = runner
+
+    def me(self, *, request_options: RequestOptions | None = None) -> APIResponse[MeView]:
+        return self._runner.call("public.me.view", (), {}, request_options, MeView.from_dict)
+
+    def request(self, method: str, path: str, *, params: Mapping[str, object] | None = None, request_options: RequestOptions | None = None) -> APIResponse[dict[str, Any]]:
+        return self._runner.request(method, path, params, request_options)
+
+
+class AsyncClientWithRawResponse:
+    """`AsyncClient.me()` and `AsyncClient.request()` answering an `APIResponse`."""
+
+    def __init__(self, runner: AsyncOperationsRunner) -> None:
+        self._runner = runner
+
+    async def me(self, *, request_options: RequestOptions | None = None) -> APIResponse[MeView]:
+        return await self._runner.call("public.me.view", (), {}, request_options, MeView.from_dict)
+
+    async def request(self, method: str, path: str, *, params: Mapping[str, object] | None = None, request_options: RequestOptions | None = None) -> APIResponse[dict[str, Any]]:
+        return await self._runner.request(method, path, params, request_options)
+
+
 class Client(Resources):
     """The synchronous client. Every credential is optional at construction; an operation that needs one refuses, naming the argument and the variable, when it is used."""
 
@@ -101,6 +130,20 @@ class Client(Resources):
     def _use_framework(self, name: str, framework_version: str) -> None:
         """Internal: an integration names its framework once; the first stays."""
         self._user_agent.use_framework(name, framework_version)
+
+    def me(self, *, request_options: RequestOptions | None = None) -> MeView:
+        """The key's identity and organisation (`public.me.view`)."""
+        return self._runner.call("public.me.view", (), {}, request_options, MeView.from_dict).parse()
+
+    def request(self, method: str, path: str, *, params: Mapping[str, object] | None = None, request_options: RequestOptions | None = None) -> dict[str, Any]:
+        """Call an operation newer than the installed SDK: `path` is relative to `/v1`, each `{name}` is filled from `params`, the rest of a GET's or a DELETE's `params` go in the query and of
+        any other method's in the JSON body. A POST, a PUT and a DELETE are keyed and retried; a PATCH is neither. Returns the decoded envelope (`{"data": None}` for a 204)."""
+        return self._runner.request(method, path, params, request_options).parse()
+
+    @property
+    def with_raw_response(self) -> ClientWithRawResponse:
+        """`me()` and `request()` answering an `APIResponse` that also holds the status, headers and rate limit."""
+        return ClientWithRawResponse(self._runner)
 
     def close(self) -> None:
         """Release the connections."""
@@ -154,6 +197,19 @@ class AsyncClient(AsyncResources):
     def _use_framework(self, name: str, framework_version: str) -> None:
         """Internal: an integration names its framework once; the first stays."""
         self._user_agent.use_framework(name, framework_version)
+
+    async def me(self, *, request_options: RequestOptions | None = None) -> MeView:
+        """The key's identity and organisation (`public.me.view`)."""
+        return (await self._runner.call("public.me.view", (), {}, request_options, MeView.from_dict)).parse()
+
+    async def request(self, method: str, path: str, *, params: Mapping[str, object] | None = None, request_options: RequestOptions | None = None) -> dict[str, Any]:
+        """`Client.request()` for the asynchronous client."""
+        return (await self._runner.request(method, path, params, request_options)).parse()
+
+    @property
+    def with_raw_response(self) -> AsyncClientWithRawResponse:
+        """`me()` and `request()` answering an `APIResponse`."""
+        return AsyncClientWithRawResponse(self._runner)
 
     async def aclose(self) -> None:
         """Release the connections."""

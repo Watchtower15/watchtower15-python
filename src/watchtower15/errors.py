@@ -155,9 +155,17 @@ class ServerError(APIStatusError):
     """500 and any other 5xx."""
 
 
-class WaiterTimeoutError(WatchTower15Error):
-    """`scans.wait_until_finished()` ran out of time; `scan` is the last answer."""
+class WaiterTimeoutError(APIError):
+    """`scans.wait_until_finished()` ran out of time: `scan` is the last answer, and the last answer's status, request id and headers ride on the error."""
 
-    def __init__(self, message: str, *, scan: Any | None = None) -> None:
-        super().__init__(message)
+    def __init__(self, message: str, *, scan: Any | None = None, response: ResponseInfo | None = None) -> None:
+        super().__init__(
+            message,
+            status=response.status_code if response is not None else None,
+            code="waiter_timeout",
+            request_id=response.request_id if response is not None else None,
+            headers=response.headers if response is not None else None,
+            operation="public.scans.view",
+            response=response,
+        )
         self.scan = scan

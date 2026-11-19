@@ -13,6 +13,7 @@ from urllib.parse import quote
 
 from watchtower15._api import _decode, _query
 from watchtower15._api._page import AsyncPage, SyncPage
+from watchtower15._clock import Clock
 from watchtower15._generated._operations import OPERATIONS
 from watchtower15._http import _mapper
 from watchtower15._http._policy import MAX_RETRY_WAIT_S, RetryPolicy
@@ -86,6 +87,49 @@ def prepare(api_url: str, operation: str, path_ids: Sequence[str], params: Mappi
     return Prepared(operation, row["method"], url, policy, body, headers, resolved, row["status"] == 204 and row["shape"] == "empty", row["shape"])
 
 
+_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
+_PLACEHOLDER = re.compile(r"\{([^{}]+)\}")
+
+
+def _refuse_path(path: str) -> None:
+    lowered = path.lower()
+    if not path.startswith("/") or "://" in path or ".." in path or "?" in path or "#" in path or "%2e" in lowered or "%2f" in lowered or any(ord(c) < 32 or ord(c) == 127 for c in path):
+        raise ConfigurationError(f"The path `{path!r}` must start with `/`, be relative to /v1 and hold no `://`, `..`, `?`, `#`, `%2e`, `%2f` or control character.")
+
+
+def prepare_request(api_url: str, method: str, path: str, params: Mapping[str, object] | None, options: RequestOptions | None) -> Prepared:
+    """`request()` (D15): the path relative to /v1 with each `{name}` filled from `params`, the rest of a GET's or a DELETE's `params` in the query and of any other method's in the JSON body.
+    Its keys and policies are set by its method, as it has no operation row: GET under Read; POST, PUT and DELETE keyed under IdempotentWrite; PATCH unkeyed under ConnectOnly."""
+    verb = method.upper()
+    if verb not in _METHODS:
+        raise ConfigurationError(f"`request()` takes one of {', '.join(_METHODS)}, not `{method}`.")
+    _refuse_path(path)
+    remaining = {k: v for k, v in (params or {}).items() if not isinstance(v, NotGiven)}
+    for name in _PLACEHOLDER.findall(path):
+        value = remaining.pop(name, None)
+        if isinstance(value, bool) or not isinstance(value, (str, int)) or value == "":
+            raise ConfigurationError(f"The placeholder `{{{name}}}` of the path needs a value in `params`: a non-empty string or an integer.")
+        path = path.replace("{" + name + "}", quote(str(value), safe=""))
+    write = verb != "GET"
+    keyed = verb in ("POST", "PUT", "DELETE")
+    given: Mapping[str, Any] = options if options is not None else {}
+    if "idempotency_key" in given and not keyed:
+        raise ConfigurationError(f"`idempotency_key` is for a POST, a PUT or a DELETE; `request()` sends no key with a {verb}.")
+    resolved = check_options(options, write=keyed, operation=f"{verb} {path}")
+    headers: dict[str, str] = {}
+    if keyed:
+        headers["Idempotency-Key"] = resolved.get("idempotency_key") or str(uuid.uuid4())
+    body: bytes | None = None
+    query = ""
+    if verb in ("GET", "DELETE"):
+        query = _query.build(remaining)
+    elif remaining:
+        body = json.dumps(_decode.encode(remaining), separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    policy: RetryPolicy = "read" if not write else ("idempotent_write" if keyed else "connect_only")
+    return Prepared(f"{verb} {path}", verb, api_url + path + ("?" + query if query else ""), policy, body, headers, resolved, True, "request")
+
+
 def _response(answer: Answer, parse: Callable[[], T]) -> APIResponse[T]:
     info = answer.info
     return APIResponse(info.status_code, info.headers, info.request_id, info.operation, info.replayed, info.rate_limit, parse)
@@ -154,6 +198,16 @@ class SyncOperationsRunner:
         self._sender = sender
         self._api_url = api_url
 
+    @property
+    def clock(self) -> Clock:
+        """The client's clock: every wait and every time the SDK reads."""
+        return self._sender.core.clock
+
+    def request(self, method: str, path: str, params: Mapping[str, object] | None, options: RequestOptions | None) -> APIResponse[dict[str, Any]]:
+        """`client.request()`: the decoded envelope of an operation newer than the installed SDK."""
+        answer = self._execute(prepare_request(self._api_url, method, path, params, options))
+        return _response(answer, lambda: answer.data)
+
     def _execute(self, prepared: Prepared) -> Answer:
         return self._sender.execute(
             _mapper.V1, "api_key", prepared.operation, prepared.method, prepared.url, prepared.policy, prepared.body, prepared.headers, prepared.options, prepared.no_content_is_success
@@ -192,6 +246,16 @@ class AsyncOperationsRunner:
     def __init__(self, sender: AsyncSender, api_url: str) -> None:
         self._sender = sender
         self._api_url = api_url
+
+    @property
+    def clock(self) -> Clock:
+        """The client's clock: every wait and every time the SDK reads."""
+        return self._sender.core.clock
+
+    async def request(self, method: str, path: str, params: Mapping[str, object] | None, options: RequestOptions | None) -> APIResponse[dict[str, Any]]:
+        """`client.request()` for `AsyncClient`."""
+        answer = await self._execute(prepare_request(self._api_url, method, path, params, options))
+        return _response(answer, lambda: answer.data)
 
     async def _execute(self, prepared: Prepared) -> Answer:
         return await self._sender.execute(

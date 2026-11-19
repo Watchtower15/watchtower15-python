@@ -6,6 +6,7 @@ from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any, Protocol, TypeVar, overload
 
 from watchtower15._api._page import AsyncPage, AsyncPaginator, SyncPage
+from watchtower15._clock import Clock
 from watchtower15._http._response import APIResponse
 from watchtower15._types import RequestOptions
 
@@ -14,6 +15,9 @@ T = TypeVar("T")
 
 class OperationRunner(Protocol):
     """What the sync areas call (implemented by `_api/_runner.py`, never by the client's class)."""
+
+    @property
+    def clock(self) -> Clock: ...
 
     def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> APIResponse[T]: ...
 
@@ -30,6 +34,9 @@ class OperationRunner(Protocol):
 
 class AsyncOperationRunner(Protocol):
     """What the async areas call."""
+
+    @property
+    def clock(self) -> Clock: ...
 
     def call(self, operation: str, path_ids: Sequence[str], params: Mapping[str, object], options: RequestOptions | None, decoder: Callable[[Any], T] | None) -> Awaitable[APIResponse[T]]: ...
 
