@@ -88,7 +88,7 @@ def test_v2_every_get_operation_answers_what_the_server_sent(client: Client, ir:
             if value == "":
                 value, zero = ZERO, True
             ids.append(value)
-        params: dict[str, Any] = {"limit": 1} if op["paged"] else {}
+        params: dict[str, Any] = {"limit": 1} if op["paged"] and any(q["name"] == "limit" for q in op["query_params"]) else {}
         for q in (x for x in op["query_params"] if x.get("required")):
             if q["name"] == "entity_type":
                 params["entity_type"] = "server"
@@ -96,6 +96,10 @@ def test_v2_every_get_operation_answers_what_the_server_sent(client: Client, ir:
                 server = first_uuid(client, "servers")
                 params["entity_uuid"] = server or ZERO
                 zero = zero or server == ""
+            elif op["id"] == "public.logs.context" and q["name"] in ("uuid", "at"):
+                # a log entry's neighbours: no entry is known here, so the zero uuid is asked and the answer is the 422 of a missing one
+                params[q["name"]] = ZERO if q["name"] == "uuid" else "2026-01-01T00:00:00Z"
+                zero = True
             else:
                 value = (enums.get(q["type"].get("enum", "")) or [None])[0] if q["type"]["kind"] == "enum" else None
                 assert value is not None, f"{op['id']}: the required parameter {q['name']} has no rule"
@@ -107,7 +111,7 @@ def test_v2_every_get_operation_answers_what_the_server_sent(client: Client, ir:
             method = getattr(getattr(client, area), action)
             call = lambda: method(*ids, **params)  # noqa: E731, B023
         if zero:
-            with pytest.raises(NotFoundError):
+            with pytest.raises(InvalidRequestError if op["id"] == "public.logs.context" else NotFoundError):  # a missing log line is the API's 422 on `uuid`
                 call()
         else:
             decoded = call()
