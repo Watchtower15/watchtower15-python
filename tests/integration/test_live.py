@@ -15,6 +15,9 @@ from watchtower15 import AsyncClient, Client, ConfigurationError, InvalidRequest
 from watchtower15.integrations.logging import WatchTower15Handler
 from watchtower15.metrics import Aggregator
 
+# the two operations that read one log line: no line is known here, so the zero uuid is asked and the answer is the API's 422 of a missing one
+LOG_LINE_OPS = ("public.logs.context", "public.logs.view")
+
 FIRST: dict[str, str] = {}
 
 
@@ -96,7 +99,7 @@ def test_v2_every_get_operation_answers_what_the_server_sent(client: Client, ir:
                 server = first_uuid(client, "servers")
                 params["entity_uuid"] = server or ZERO
                 zero = zero or server == ""
-            elif op["id"] == "public.logs.context" and q["name"] in ("uuid", "at"):
+            elif op["id"] in LOG_LINE_OPS and q["name"] in ("uuid", "at"):
                 # a log entry's neighbours: no entry is known here, so the zero uuid is asked and the answer is the 422 of a missing one
                 params[q["name"]] = ZERO if q["name"] == "uuid" else "2026-01-01T00:00:00Z"
                 zero = True
@@ -111,18 +114,20 @@ def test_v2_every_get_operation_answers_what_the_server_sent(client: Client, ir:
             method = getattr(getattr(client, area), action)
             call = lambda: method(*ids, **params)  # noqa: E731, B023
         if zero:
-            with pytest.raises(InvalidRequestError if op["id"] == "public.logs.context" else NotFoundError):  # a missing log line is the API's 422 on `uuid`
+            with pytest.raises(InvalidRequestError if op["id"] in LOG_LINE_OPS else NotFoundError):  # a missing log line is the API's 422 on `uuid`
                 call()
         else:
-            decoded = call()
             path = op["path"]
             for p, v in zip(op["path_params"], ids, strict=True):
                 path = path.replace("{" + p["name"] + "}", quote(v, safe=""))
+            before = client.request("GET", path, params=params)
+            decoded = call()
             envelope = client.request("GET", path, params=params)
             rows = decoded.data if hasattr(decoded, "has_next_page") else decoded
             as_data: Any = [r.to_dict() for r in rows] if isinstance(rows, list) else (rows.to_dict() if hasattr(rows, "to_dict") else rows)
             again = client.request("GET", path, params=params)
-            if strip_window(envelope["data"]) == strip_window(again["data"]):
+            # a live count (log groups) moves while the stack ingests: compare only an answer that stood still across the decoded call
+            if strip_window(before["data"]) == strip_window(envelope["data"]) == strip_window(again["data"]):
                 assert strip_window(as_data) == strip_window(envelope["data"]), f"{op['id']} {first_difference(strip_window(as_data), strip_window(envelope['data']))}"
             else:  # the server's own answer moves between two calls (a count of minutes since, a relative window): only its structure can be held
                 assert shape(strip_window(as_data)) == shape(strip_window(envelope["data"])), f"{op['id']} (a time-varying answer) {first_difference(shape(as_data), shape(envelope['data']))}"
