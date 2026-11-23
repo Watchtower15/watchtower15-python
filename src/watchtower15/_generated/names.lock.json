@@ -91,7 +91,10 @@
     "TelemetryOptions": "cpu,disk,disk_io,load,memory,network,processes,swap,systemd",
     "TlsMode": "none,skip_verify,verify_ca,verify_identity",
     "Type": "dns,expiry,ssl",
-    "Types": "custom_metrics,databases,domains,log_sources,servers,services"
+    "Types": "custom_metrics,databases,domains,log_sources,servers,services",
+    "UserAiClientsListSort": "client_name,created_at,last_used_at",
+    "UserAiClientsListStatus": "active,expired,revoked",
+    "UserApiKeysListSort": "created_at,expires_at,last_used_at,name"
   },
   "models": {
     "AlarmChannelsCreate": "#/components/schemas/AlarmChannelsCreateResource",
@@ -842,7 +845,9 @@
     "TagsUpdateBody": "inline",
     "TagsUpdateGroup": "#/components/schemas/TagsUpdateResource/properties/group",
     "TagsView": "#/components/schemas/TagsViewResource",
-    "TagsViewGroup": "#/components/schemas/TagsViewResource/properties/group"
+    "TagsViewGroup": "#/components/schemas/TagsViewResource/properties/group",
+    "UserAiClientsListItem": "inline",
+    "UserApiKeysListItem": "inline"
   },
   "resources": {
     "AlarmChannels": "alarm_channels",
@@ -866,6 +871,8 @@
     "Servers": "servers",
     "Services": "services",
     "TagGroups": "tag_groups",
-    "Tags": "tags"
+    "Tags": "tags",
+    "UserAiClients": "user_ai_clients",
+    "UserApiKeys": "user_api_keys"
   }
 }
