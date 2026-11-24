@@ -479,6 +479,7 @@
     "MeViewKey": "#/components/schemas/MeViewResource/properties/key",
     "MeViewOrganisation": "#/components/schemas/MeViewResource/properties/organisation",
     "MeViewUser": "#/components/schemas/MeViewResource/properties/user",
+    "MeViewUserRolesItem": "#/components/schemas/MeViewResource/properties/user/properties/roles/items",
     "MetricPoint": "#/components/schemas/MetricPoint",
     "MetricPointsEnvelope": "#/components/schemas/MetricPointsEnvelope",
     "MetricSourcesCreate": "#/components/schemas/MetricSourcesCreateResource",
