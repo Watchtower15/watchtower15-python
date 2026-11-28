@@ -155,7 +155,7 @@ def _decode_data(prepared: Prepared, answer: Answer, decoder: Callable[[Any], T]
         raise _unreadable(prepared.operation, answer.info) from None
 
 
-def _page_parts(prepared: Prepared, answer: Answer, item: Callable[[Any], T], meta: Callable[[Any], Any] | None) -> tuple[list[T], str | None, int | None, Any]:
+def _page_parts(prepared: Prepared, answer: Answer, item: Callable[[Any], T], meta: Callable[[Any], Any] | None) -> tuple[list[T], str | None, int | None, int | None, int | None, int | None, Any]:
     body = answer.data
     try:
         items = _decode.list_of(item)(body["data"])
@@ -163,9 +163,27 @@ def _page_parts(prepared: Prepared, answer: Answer, item: Callable[[Any], T], me
         decoded_meta = meta(raw_meta) if meta is not None and raw_meta is not None else raw_meta
     except (KeyError, TypeError, ValueError, AttributeError):
         raise _unreadable(prepared.operation, answer.info) from None
+    # Plan WT15-API-00031 D8: a page list answers `current_page`, `per_page`, `last_page` (the next page is asked for by `page`); a time list answers `next_cursor`
+    # (sent back as `cursor`). Whichever the answer carries is followed.
     cursor = body.get("next_cursor")
-    total = body.get("total")
-    return items, cursor if isinstance(cursor, str) else None, total if isinstance(total, int) and not isinstance(total, bool) else None, decoded_meta
+    return (
+        items,
+        cursor if isinstance(cursor, str) and cursor != "" else None,
+        _integer(body.get("current_page")),
+        _integer(body.get("per_page")),
+        _integer(body.get("last_page")),
+        _integer(body.get("total")),
+        decoded_meta,
+    )
+
+
+def _integer(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _next_params(following: str | int) -> dict[str, object]:
+    """The parameter that asks for the next page: `page` (a number) on a page list, `cursor` (a string) on a time list."""
+    return {"page": following} if isinstance(following, int) else {"cursor": following}
 
 
 def _pacing_wait(info: ResponseInfo, options: RequestOptions, now: float, operation: str) -> float:
@@ -223,17 +241,17 @@ class SyncOperationsRunner:
     ) -> APIResponse[SyncPage[T]]:
         prepared = prepare(self._api_url, operation, path_ids, params, options)
         answer = self._execute(prepared)
-        items, cursor, total, decoded_meta = _page_parts(prepared, answer, item, meta)
+        items, cursor, current_page, per_page, last_page, total, decoded_meta = _page_parts(prepared, answer, item, meta)
 
-        def fetch(next_cursor: str) -> APIResponse[SyncPage[T]]:
-            return self.page(operation, path_ids, {**params, "cursor": next_cursor}, options, item, meta)
+        def fetch(following: str | int) -> APIResponse[SyncPage[T]]:
+            return self.page(operation, path_ids, {**params, **_next_params(following)}, options, item, meta)
 
         def pace(info: ResponseInfo) -> None:
             wait = _pacing_wait(info, prepared.options, self._sender.core.clock.now(), operation)
             if wait > 0:
                 self._sender.core.clock.sleep(wait)
 
-        return _response(answer, lambda: SyncPage(items, cursor, total, decoded_meta, answer.info, fetch, pace))
+        return _response(answer, lambda: SyncPage(items, cursor, current_page, per_page, last_page, total, decoded_meta, answer.info, fetch, pace))
 
     def close(self) -> None:
         """Release the connections."""
@@ -272,17 +290,17 @@ class AsyncOperationsRunner:
     ) -> APIResponse[AsyncPage[T]]:
         prepared = prepare(self._api_url, operation, path_ids, params, options)
         answer = await self._execute(prepared)
-        items, cursor, total, decoded_meta = _page_parts(prepared, answer, item, meta)
+        items, cursor, current_page, per_page, last_page, total, decoded_meta = _page_parts(prepared, answer, item, meta)
 
-        def fetch(next_cursor: str) -> Awaitable[APIResponse[AsyncPage[T]]]:
-            return self.page(operation, path_ids, {**params, "cursor": next_cursor}, options, item, meta)
+        def fetch(following: str | int) -> Awaitable[APIResponse[AsyncPage[T]]]:
+            return self.page(operation, path_ids, {**params, **_next_params(following)}, options, item, meta)
 
         async def pace(info: ResponseInfo) -> None:
             wait = _pacing_wait(info, prepared.options, self._sender.core.clock.now(), operation)
             if wait > 0:
                 await self._sender.core.clock.async_sleep(wait)
 
-        return _response(answer, lambda: AsyncPage(items, cursor, total, decoded_meta, answer.info, fetch, pace))
+        return _response(answer, lambda: AsyncPage(items, cursor, current_page, per_page, last_page, total, decoded_meta, answer.info, fetch, pace))
 
     async def aclose(self) -> None:
         """Release the connections."""
