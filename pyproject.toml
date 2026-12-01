@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "watchtower15"
-version = "1.0.3"
+version = "1.0.4"
 description = "The WatchTower15 SDK for Python: the public API, metrics and log ingest, and framework integrations"
 readme = "README.md"
 requires-python = ">=3.11"
