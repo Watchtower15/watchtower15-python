@@ -45,6 +45,14 @@ metrics.increment("checkout_total")
 logging.getLogger().addHandler(WatchTower15Handler(client))
 ```
 
+## Paging
+
+A list method answers a page: `data`, `total` and `meta`, `has_next_page()` and `get_next_page()`, and iterating it walks every item of every page, fetching the next page only when it reaches it. Most lists page by number: a page carries `current_page`, `per_page` and `last_page`, and the next one is asked for with `page`, the same params kept (`per_page` sets the page size; `limit` is the same). Log search and a service's scans and runs page by time: a page carries `next_cursor`, sent back as `cursor`. `has_next_page()`, `get_next_page()` and iteration follow whichever form the answer has.
+
+### Paging in 1.0.1
+
+The API's page lists moved from `cursor` and `next_cursor` to `page` and `per_page`, and answer `current_page`, `per_page`, `last_page` and `total`; log search and a service's scans and runs keep their cursor. 1.0.1 reads both forms, and a page gains `current_page`, `per_page` and `last_page`. The list methods' params lose `cursor` and gain `page` and `per_page`. 1.0.0 sees no `next_cursor` on a page list and stops after its first page, without an error: upgrade. WatchTower15 ships this as a patch, although the policy below makes a change to the params a major release, because the API changed its lists.
+
 ## The three credentials
 
 | Credential | Argument | Variable | Used for |

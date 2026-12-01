@@ -149,7 +149,7 @@ def test_v4_the_apis_refusals_are_the_typed_errors(client: Client, narrow: Clien
     with pytest.raises(NotFoundError):
         client.servers.view("1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed")
     with pytest.raises(InvalidRequestError):
-        client.servers.list(cursor="not-a-cursor")
+        client.servers.list(page=0)
     with pytest.raises(PermissionDeniedError):
         narrow.domains.list()
 
