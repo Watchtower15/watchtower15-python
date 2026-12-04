@@ -28,6 +28,19 @@ def pages(*cursors: str | None, headers: dict[str, str] | None = None) -> tuple[
     return handler, seen
 
 
+def page_form(last_page: int) -> tuple[Callable[[httpx2.Request], httpx2.Response], list[httpx2.Request]]:
+    """A page list (Plan WT15-API-00031 D8): one item per page, `current_page` taken from the `page` asked for (1 when none), `last_page` as given, no `next_cursor`."""
+    seen: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        seen.append(request)
+        number = int(request.url.params.get("page", "1"))
+        data = [{**ITEM, "name": f"item-{number}"}] if number <= last_page else []
+        return httpx2.Response(200, json={"data": data, "current_page": number, "per_page": 1, "last_page": last_page, "total": last_page})
+
+    return handler, seen
+
+
 def client(handler: Callable[[httpx2.Request], httpx2.Response], clock: FakeClock) -> Client:
     return Client(api_key=API_KEY, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), _clock=clock)
 
@@ -112,5 +125,30 @@ def test_g3_async_pacing_waits_on_the_fake_clock(clock: FakeClock) -> None:
         with pytest.raises(RateLimitError):
             await first.get_next_page()
         assert len(seen) == 1
+
+    asyncio.run(main())
+
+
+def test_g2_a_page_list_is_walked_by_page_to_last_page_with_the_same_parameters(clock: FakeClock) -> None:
+    handler, seen = page_form(3)
+    page = client(handler, clock).alarm_channels.list(per_page=1)
+    assert (page.current_page, page.per_page, page.last_page, page.next_cursor, page.total) == (1, 1, 3, None, 3) and page.has_next_page()
+    assert [m.name for m in page] == ["item-1", "item-2", "item-3"]
+    assert [r.url.query for r in seen] == [b"per_page=1", b"page=2&per_page=1", b"page=3&per_page=1"]
+    last = list(page.iter_pages())[-1]
+    assert not last.has_next_page() and last.current_page == 3
+    with pytest.raises(RuntimeError, match="No next page expected"):
+        last.get_next_page()
+
+
+def test_g2_an_empty_page_list_is_one_call_and_async_follows_page(clock: FakeClock) -> None:
+    handler, seen = page_form(0)
+    assert list(client(handler, clock).alarm_channels.list()) == [] and len(seen) == 1
+
+    async def main() -> None:
+        handler2, seen2 = page_form(2)
+        c = aclient(handler2, clock)
+        assert [m.name async for m in c.alarm_channels.list(per_page=1)] == ["item-1", "item-2"]
+        assert [r.url.query for r in seen2] == [b"per_page=1", b"page=2&per_page=1"]
 
     asyncio.run(main())
