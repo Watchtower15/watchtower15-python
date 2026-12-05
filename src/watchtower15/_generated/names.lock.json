@@ -60,7 +60,7 @@
     "MetricType": "count,level",
     "MinLevel": "critical,error,information,warning",
     "Order": "asc,desc",
-    "OrganisationViewAccountType": "courtesy,courtesy_trial,standard",
+    "OrganisationViewAccountType": "courtesy,courtesy_trial,free,standard",
     "Os": "linux,windows",
     "OsType": "freebsd,linux,other,windows",
     "PoolMode": "active_standby,all_members",

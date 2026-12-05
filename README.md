@@ -69,11 +69,11 @@ The API's page lists moved from `cursor` and `next_cursor` to `page` and `per_pa
 
 **Read-only split: pull requests are not accepted.** This repository is split from a private monorepo on each published release; a change made here would be overwritten. Report a problem by email to contact@watchtower15.com.
 
-## Changes in 1.0.1
+## Changes in 1.0.5
 
-1.0.1 follows the public API's retirement of the single-check path: a Service is judged on its runs alone, and the fields and the
+1.0.5 follows the public API's retirement of the single-check path: a Service is judged on its runs alone, and the fields and the
 endpoint that served the old check results are gone. WatchTower15 chose to ship the removals as a patch, although the policy below
-makes such a change a major release, because the API removed them and 1.0.0's Services types no longer described a Service or a
+makes such a change a major release, because the API removed them and 1.0.4's Services types no longer described a Service or a
 test run.
 
 - **Removed.** `services.scans()` (`GET /v1/services/{service_uuid}/scans`), the `ServicesScansItem` and `ServicesScansMeta` models
@@ -83,6 +83,7 @@ test run.
   `services.collector_preview()`.
 - **Changed.** A Service carries `last_run` instead: `at`, `duration_ms`, `verdict` (`failing`, `passing`, `pending` or `refused`),
   `failed_reason`, `failed_reason_text` and `failed_step` (`name`, `position`, `uuid`).
+- **Added.** `free`, a new value of the `AccountType` enum (the organisation's billing source: the Free plan).
 
 ## Support policy
 
