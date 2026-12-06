@@ -69,6 +69,11 @@ The API's page lists moved from `cursor` and `next_cursor` to `page` and `per_pa
 
 **Read-only split: pull requests are not accepted.** This repository is split from a private monorepo on each published release; a change made here would be overwritten. Report a problem by email to contact@watchtower15.com.
 
+## Changes in 1.0.6
+
+1.0.6 follows the public API's listing and search standard: `domains` loses its `registrar` filter, the Audit list takes `search`, and every `search`
+is 3 characters or more.
+
 ## Changes in 1.0.5
 
 1.0.5 follows the public API's retirement of the single-check path: a Service is judged on its runs alone, and the fields and the
